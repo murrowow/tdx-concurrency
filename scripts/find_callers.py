@@ -186,30 +186,58 @@ def print_caller_levels(results):
 
 
 def add_call_path(tree, path, names, arguments_by_pair):
-    branches = [tree.setdefault(remove_llvm_suffix(names[path[0]]), {})]
+    caller_name = remove_llvm_suffix(names[path[0]])
+    node = tree.setdefault(
+        caller_name,
+        {"arguments": set(), "children": {}},
+    )
     for caller_id, callee_id in zip(path, path[1:]):
         caller_name = remove_llvm_suffix(names[caller_id])
         callee_name = remove_llvm_suffix(names[callee_id])
         argument_lists = arguments_by_pair.get((caller_name, callee_name), {None})
-        next_branches = []
-        for branch in branches:
-            for arguments in sorted(argument_lists, key=lambda args: args or ()):
-                call_name = (
-                    f"{callee_name}({', '.join(arguments)})"
-                    if arguments is not None
-                    else f"{callee_name}(arguments unavailable)"
-                )
-                next_branches.append(branch.setdefault(call_name, {}))
-        branches = next_branches
+        child = node["children"].setdefault(
+            callee_name,
+            {"arguments": set(), "children": {}},
+        )
+        child["arguments"].update(argument_lists)
+        node = child
 
 
 def print_call_tree(tree, path=()):
     for function_name in sorted(tree):
-        current_path = (*path, function_name)
-        if tree[function_name]:
-            print_call_tree(tree[function_name], current_path)
+        node = tree[function_name]
+        if path:
+            argument_lists = sorted(
+                node["arguments"],
+                key=lambda arguments: arguments or (),
+            )
+            formatted_arguments = [
+                "arguments unavailable"
+                if arguments is None
+                else ", ".join(arguments)
+                for arguments in argument_lists
+            ]
+            if len(formatted_arguments) > 1:
+                call_name = (
+                    f"{function_name}("
+                    + " | ".join(f"[{arguments}]" for arguments in formatted_arguments)
+                    + ")"
+                )
+            else:
+                call_name = f"{function_name}({formatted_arguments[0]})"
+        else:
+            call_name = function_name
+
+        current_path = (*path, call_name)
+        if node["children"]:
+            print_call_tree(node["children"], current_path)
         else:
             print(" --> ".join(current_path))
+
+def sort_call_tree_by_callers(call_trees_by_caller):
+    for caller_name in sorted(call_trees_by_caller):
+        print(f"{caller_name}:")
+        print_call_tree(call_trees_by_caller[caller_name])
 
 
 def main():
@@ -247,7 +275,7 @@ def main():
         if caller_id in names and callee_id in names:
             callers_by_callee[callee_id].add(caller_id)
 
-    results = []
+    call_trees_by_caller = defaultdict(dict)
     for target in sorted(targets):
         target_name = remove_llvm_suffix(target)
         target_ids = {
@@ -255,12 +283,9 @@ def main():
             for node_id, name in names.items()
             if remove_llvm_suffix(name) == target_name
         }
-
         if not target_ids:
-            results.append((target_name, None))
             continue
 
-        call_tree = {}
         for target_id in target_ids:
             stack = [(target_id, [target_id], {target_id})]
             while stack:
@@ -272,7 +297,7 @@ def main():
                     caller_name = remove_llvm_suffix(names[caller_id])
                     if caller_name in api_functions:
                         add_call_path(
-                            call_tree,
+                            call_trees_by_caller[caller_name],
                             [caller_id, *reversed(path)],
                             names,
                             arguments_by_pair,
@@ -282,19 +307,10 @@ def main():
                             (caller_id, [*path, caller_id], path_ids | {caller_id})
                         )
 
-        results.append((target_name, call_tree))
-
-    for target_name, call_tree in results:
-        # print(f"{target_name}:")
-        if call_tree is None:
-            # print("  function not found in call graph")
-            continue
-        elif not call_tree:
-            # print("  no API caller path found")
-            continue
-        else:
-            print(f"{target_name}:")
-            print_call_tree(call_tree)
+    if call_trees_by_caller:
+        sort_call_tree_by_callers(call_trees_by_caller)
+    else:
+        print("No API caller paths found")
 
 
 if __name__ == "__main__":

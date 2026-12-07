@@ -21,12 +21,13 @@ fi
 
 #run python script to get direct callers
 python3 scripts/list_file_names.py > api_calls
-python3 scripts/find_callers.py >> direct_callers
+python3 scripts/find_callers.py > direct_callers
 
 if [ ! -d bin/llvm-ir/api-functions ]; then
   mkdir -p bin/llvm-ir/api-functions
 fi
 
+#extract LLVM IR for each API call
 while IFS= read -r api_call_name || [ -n "$api_call_name" ]; do
   [ -n "$api_call_name" ] || continue
   if [ ! -f "bin/llvm-ir/api-functions/${api_call_name}.ll" ]; then
@@ -38,6 +39,41 @@ while IFS= read -r api_call_name || [ -n "$api_call_name" ]; do
     fi
   fi
 done < api_calls
+
+# Create a DOT CFG for each API IR file if one does not already exist
+for ir_file in bin/llvm-ir/api-functions/*.ll; do
+  [ -f "$ir_file" ] || continue
+  api_file=${ir_file##*/}
+  api_call_name=${api_file%.ll}
+  cfg_file="bin/llvm-ir/api-functions/${api_call_name}.dot"
+  llvm_cfg_file="bin/llvm-ir/api-functions/.${api_call_name}.dot"
+
+  if [ ! -f "$cfg_file" ]; then
+    if [ ! -f "$llvm_cfg_file" ]; then
+      if ! opt-18 -passes=dot-cfg -disable-output \
+        --cfg-dot-filename-prefix="bin/llvm-ir/api-functions/" "$ir_file"; then
+        echo "Failed to create CFG for $ir_file" >&2
+        exit 1
+      fi
+    fi
+
+    if [ ! -f "$llvm_cfg_file" ]; then
+      echo "CFG output not found for $ir_file" >&2
+      exit 1
+    fi
+    mv "$llvm_cfg_file" "$cfg_file"
+  fi
+
+  if ! python3 scripts/annotate_cfg_source_lines.py "$ir_file" "$cfg_file"; then
+    echo "Failed to add source labels to $cfg_file" >&2
+    exit 1
+  fi
+done
+
+# how to visualize and open the generated CFG for an API function
+# dot -Tsvg bin/llvm-ir/api-functions/tdh_mng_create.dot \
+#   -o bin/llvm-ir/api-functions/tdh_mng_create.svg
+# open bin/llvm-ir/api-functions/tdh_mng_create.svg
 
 #delete temp files
 rm -f temp api_calls 
