@@ -161,6 +161,13 @@ class PrintAnnotatedCFGPass : public PassInfoMixin<PrintAnnotatedCFGPass> {
                 Label += "\n";
                 Label += Annotation.str();
             }
+            for (const Instruction &I : BB) {
+                std::string InstructionText;
+                raw_string_ostream InstructionOutput(InstructionText);
+                I.print(InstructionOutput);
+                Label += "\n";
+                Label += InstructionOutput.str();
+            }
 
             Output << "\tbb" << BlockIndex << " [label=\""
                    << escapeDot(Label) << "\"];\n";

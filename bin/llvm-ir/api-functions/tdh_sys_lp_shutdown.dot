@@ -1,5 +1,5 @@
 digraph "CFG for 'tdh_sys_lp_shutdown' function" {
 	graph [rankdir=TB];
 	node [shape=box, fontname="Courier"];
-	bb0 [label="BB %0\ntdh_sys_lp_shutdown.c:44"];
+	bb0 [label="BB %0\ntdh_sys_lp_shutdown.c:44\n  ret i64 0, !dbg !2647, !cfg.source !2648"];
 }

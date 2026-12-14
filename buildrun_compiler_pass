@@ -74,3 +74,4 @@ echo "Generated CFG SVGs in bin/llvm-ir/api-functions/"
 
 #delete temp files
 rm -f temp api_calls 
+#open bin/llvm-ir/api-functions/tdh_mng_create.svg

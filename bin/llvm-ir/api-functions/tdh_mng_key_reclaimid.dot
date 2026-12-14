@@ -1,5 +1,5 @@
 digraph "CFG for 'tdh_mng_key_reclaimid' function" {
 	graph [rankdir=TB];
 	node [shape=box, fontname="Courier"];
-	bb0 [label="BB %1\ntdh_mng_key_reclaimid.c:39"];
+	bb0 [label="BB %1\ntdh_mng_key_reclaimid.c:39\n  %2 = alloca i64, align 8\n  store i64 %0, ptr %2, align 8\n  call void @llvm.dbg.declare(metadata ptr %2, metadata !2648, metadata !DIExpression()), !dbg !2649\n  %3 = load i64, ptr %2, align 8, !dbg !2650\n  ret i64 0, !dbg !2651, !cfg.source !2652"];
 }
