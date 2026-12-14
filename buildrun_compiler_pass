@@ -4,6 +4,14 @@ if [ ! -f llvm-tools/getlockfunctions.so ]; then
   llvm-tools/getlockfunctions.cpp \
   -o llvm-tools/getlockfunctions.so $(llvm-config-18 --ldflags --system-libs --link-shared --libs core passes)
 fi
+
+# Build the pass that adds source locations and prints annotated CFGs
+if [ ! -f llvm-tools/cfg_annotations.so ] || \
+  [ llvm-tools/cfg_annotations.cpp -nt llvm-tools/cfg_annotations.so ]; then
+  clang++-18 $(llvm-config-18 --cxxflags) -fPIC -shared \
+    llvm-tools/cfg_annotations.cpp -o llvm-tools/cfg_annotations.so \
+    $(llvm-config-18 --ldflags --system-libs --link-shared --libs core passes)
+fi
 #run llvm pass on an llvm-ir
 #opt-18 -load-pass-plugin=./llvm-tools/getlockfunctions.so -passes='get-function-names' -disable-output bin/llvm-ir/tdx-linked.ll 
 
@@ -40,40 +48,29 @@ while IFS= read -r api_call_name || [ -n "$api_call_name" ]; do
   fi
 done < api_calls
 
-# Create a DOT CFG for each API IR file if one does not already exist
+# Add source-line metadata and generate annotated DOT and SVG CFGs
 for ir_file in bin/llvm-ir/api-functions/*.ll; do
   [ -f "$ir_file" ] || continue
   api_file=${ir_file##*/}
   api_call_name=${api_file%.ll}
-  cfg_file="bin/llvm-ir/api-functions/${api_call_name}.dot"
-  llvm_cfg_file="bin/llvm-ir/api-functions/.${api_call_name}.dot"
+  annotated_ir_file="bin/llvm-ir/api-functions/.${api_call_name}.annotated.ll"
 
-  if [ ! -f "$cfg_file" ]; then
-    if [ ! -f "$llvm_cfg_file" ]; then
-      if ! opt-18 -passes=dot-cfg -disable-output \
-        --cfg-dot-filename-prefix="bin/llvm-ir/api-functions/" "$ir_file"; then
-        echo "Failed to create CFG for $ir_file" >&2
-        exit 1
-      fi
-    fi
-
-    if [ ! -f "$llvm_cfg_file" ]; then
-      echo "CFG output not found for $ir_file" >&2
-      exit 1
-    fi
-    mv "$llvm_cfg_file" "$cfg_file"
+  if ! opt-18 -load-pass-plugin=./llvm-tools/cfg_annotations.so \
+    -passes='add-source-line-metadata,print-annotated-cfg' \
+    --cfg-output-dir="bin/llvm-ir/api-functions/" -S "$ir_file" \
+    -o "$annotated_ir_file"; then
+    rm -f "$annotated_ir_file"
+    echo "Failed to annotate IR or create CFG for $ir_file" >&2
+    exit 1
   fi
 
-  if ! python3 scripts/annotate_cfg_source_lines.py "$ir_file" "$cfg_file"; then
-    echo "Failed to add source labels to $cfg_file" >&2
+  if ! mv "$annotated_ir_file" "$ir_file"; then
+    echo "Failed to save annotated IR to $ir_file" >&2
     exit 1
   fi
 done
 
-# how to visualize and open the generated CFG for an API function
-# dot -Tsvg bin/llvm-ir/api-functions/tdh_mng_create.dot \
-#   -o bin/llvm-ir/api-functions/tdh_mng_create.svg
-# open bin/llvm-ir/api-functions/tdh_mng_create.svg
+echo "Generated CFG SVGs in bin/llvm-ir/api-functions/"
 
 #delete temp files
 rm -f temp api_calls 

@@ -1,4 +1,4 @@
-; ModuleID = 'bin/llvm-ir/tdx-linked.ll'
+; ModuleID = 'bin/llvm-ir/api-functions/tdh_mem_sept_add.ll'
 source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -176,472 +176,472 @@ define hidden i64 @tdh_mem_sept_add(i64 %0, i64 %1, i64 noundef %2, i64 noundef 
   store i64 %48, ptr %49, align 16, !dbg !4793
   %50 = load i64, ptr %8, align 8, !dbg !4794
   %51 = icmp ugt i64 %50, 0, !dbg !4796
-  br i1 %51, label %52, label %68, !dbg !4797
+  br i1 %51, label %52, label %68, !dbg !4797, !cfg.source !4798
 
 52:                                               ; preds = %4
-  %53 = load ptr, ptr %9, align 8, !dbg !4798
-  %54 = getelementptr inbounds %struct.tdx_module_local_s, ptr %53, i32 0, i32 0, !dbg !4800
-  %55 = getelementptr inbounds %struct.anon.11, ptr %54, i32 0, i32 9, !dbg !4801
-  %56 = load i64, ptr %55, align 8, !dbg !4801
-  %57 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 1, !dbg !4802
-  store i64 %56, ptr %57, align 8, !dbg !4803
-  %58 = load ptr, ptr %9, align 8, !dbg !4804
-  %59 = getelementptr inbounds %struct.tdx_module_local_s, ptr %58, i32 0, i32 0, !dbg !4805
-  %60 = getelementptr inbounds %struct.anon.11, ptr %59, i32 0, i32 10, !dbg !4806
-  %61 = load i64, ptr %60, align 8, !dbg !4806
-  %62 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 2, !dbg !4807
-  store i64 %61, ptr %62, align 16, !dbg !4808
-  %63 = load ptr, ptr %9, align 8, !dbg !4809
-  %64 = getelementptr inbounds %struct.tdx_module_local_s, ptr %63, i32 0, i32 0, !dbg !4810
-  %65 = getelementptr inbounds %struct.anon.11, ptr %64, i32 0, i32 11, !dbg !4811
-  %66 = load i64, ptr %65, align 8, !dbg !4811
-  %67 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 3, !dbg !4812
-  store i64 %66, ptr %67, align 8, !dbg !4813
-  br label %68, !dbg !4814
+  %53 = load ptr, ptr %9, align 8, !dbg !4799
+  %54 = getelementptr inbounds %struct.tdx_module_local_s, ptr %53, i32 0, i32 0, !dbg !4801
+  %55 = getelementptr inbounds %struct.anon.11, ptr %54, i32 0, i32 9, !dbg !4802
+  %56 = load i64, ptr %55, align 8, !dbg !4802
+  %57 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 1, !dbg !4803
+  store i64 %56, ptr %57, align 8, !dbg !4804
+  %58 = load ptr, ptr %9, align 8, !dbg !4805
+  %59 = getelementptr inbounds %struct.tdx_module_local_s, ptr %58, i32 0, i32 0, !dbg !4806
+  %60 = getelementptr inbounds %struct.anon.11, ptr %59, i32 0, i32 10, !dbg !4807
+  %61 = load i64, ptr %60, align 8, !dbg !4807
+  %62 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 2, !dbg !4808
+  store i64 %61, ptr %62, align 16, !dbg !4809
+  %63 = load ptr, ptr %9, align 8, !dbg !4810
+  %64 = getelementptr inbounds %struct.tdx_module_local_s, ptr %63, i32 0, i32 0, !dbg !4811
+  %65 = getelementptr inbounds %struct.anon.11, ptr %64, i32 0, i32 11, !dbg !4812
+  %66 = load i64, ptr %65, align 8, !dbg !4812
+  %67 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 3, !dbg !4813
+  store i64 %66, ptr %67, align 8, !dbg !4814
+  br label %68, !dbg !4815, !cfg.source !4816
 
 68:                                               ; preds = %52, %4
-  %69 = load ptr, ptr %9, align 8, !dbg !4815
-  %70 = getelementptr inbounds %struct.tdx_module_local_s, ptr %69, i32 0, i32 0, !dbg !4816
-  %71 = getelementptr inbounds %struct.anon.11, ptr %70, i32 0, i32 1, !dbg !4817
-  store i64 0, ptr %71, align 8, !dbg !4818
-  %72 = load ptr, ptr %9, align 8, !dbg !4819
-  %73 = getelementptr inbounds %struct.tdx_module_local_s, ptr %72, i32 0, i32 0, !dbg !4820
-  %74 = getelementptr inbounds %struct.anon.11, ptr %73, i32 0, i32 2, !dbg !4821
-  store i64 0, ptr %74, align 8, !dbg !4822
-  %75 = load i64, ptr %8, align 8, !dbg !4823
-  %76 = icmp ugt i64 %75, 1, !dbg !4825
-  br i1 %76, label %77, label %79, !dbg !4826
+  %69 = load ptr, ptr %9, align 8, !dbg !4817
+  %70 = getelementptr inbounds %struct.tdx_module_local_s, ptr %69, i32 0, i32 0, !dbg !4818
+  %71 = getelementptr inbounds %struct.anon.11, ptr %70, i32 0, i32 1, !dbg !4819
+  store i64 0, ptr %71, align 8, !dbg !4820
+  %72 = load ptr, ptr %9, align 8, !dbg !4821
+  %73 = getelementptr inbounds %struct.tdx_module_local_s, ptr %72, i32 0, i32 0, !dbg !4822
+  %74 = getelementptr inbounds %struct.anon.11, ptr %73, i32 0, i32 2, !dbg !4823
+  store i64 0, ptr %74, align 8, !dbg !4824
+  %75 = load i64, ptr %8, align 8, !dbg !4825
+  %76 = icmp ugt i64 %75, 1, !dbg !4827
+  br i1 %76, label %77, label %79, !dbg !4828, !cfg.source !4829
 
 77:                                               ; preds = %68
-  %78 = call i64 @api_error_with_operand_id.789(i64 noundef -4611684918915760128, i64 noundef 0) #4, !dbg !4827
-  store i64 %78, ptr %26, align 8, !dbg !4829
-  br label %301, !dbg !4830
+  %78 = call i64 @api_error_with_operand_id.789(i64 noundef -4611684918915760128, i64 noundef 0) #4, !dbg !4830
+  store i64 %78, ptr %26, align 8, !dbg !4832
+  br label %301, !dbg !4833, !cfg.source !4834
 
 79:                                               ; preds = %68
-  call void @llvm.dbg.declare(metadata ptr %29, metadata !4831, metadata !DIExpression()), !dbg !4833
-  store i16 0, ptr %29, align 2, !dbg !4833
-  br label %80, !dbg !4834
+  call void @llvm.dbg.declare(metadata ptr %29, metadata !4835, metadata !DIExpression()), !dbg !4837
+  store i16 0, ptr %29, align 2, !dbg !4837
+  br label %80, !dbg !4838, !cfg.source !4839
 
 80:                                               ; preds = %104, %79
-  %81 = load i16, ptr %29, align 2, !dbg !4835
-  %82 = zext i16 %81 to i32, !dbg !4835
-  %83 = icmp slt i32 %82, 4, !dbg !4837
-  br i1 %83, label %84, label %107, !dbg !4838
+  %81 = load i16, ptr %29, align 2, !dbg !4840
+  %82 = zext i16 %81 to i32, !dbg !4840
+  %83 = icmp slt i32 %82, 4, !dbg !4842
+  br i1 %83, label %84, label %107, !dbg !4843, !cfg.source !4839
 
 84:                                               ; preds = %80
-  %85 = load i16, ptr %29, align 2, !dbg !4839
-  %86 = zext i16 %85 to i64, !dbg !4842
-  %87 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 %86, !dbg !4842
-  %88 = load i64, ptr %87, align 8, !dbg !4843
-  %89 = icmp ne i64 %88, -1, !dbg !4844
-  br i1 %89, label %90, label %96, !dbg !4845
+  %85 = load i16, ptr %29, align 2, !dbg !4844
+  %86 = zext i16 %85 to i64, !dbg !4847
+  %87 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 %86, !dbg !4847
+  %88 = load i64, ptr %87, align 8, !dbg !4848
+  %89 = icmp ne i64 %88, -1, !dbg !4849
+  br i1 %89, label %90, label %96, !dbg !4850, !cfg.source !4851
 
 90:                                               ; preds = %84
-  %91 = load i16, ptr %29, align 2, !dbg !4846
-  %92 = zext i16 %91 to i64, !dbg !4848
-  %93 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 %92, !dbg !4848
-  %94 = load i64, ptr %93, align 8, !dbg !4849
-  %95 = and i64 %94, 9223372036854775807, !dbg !4849
-  store i64 %95, ptr %93, align 8, !dbg !4849
-  br label %96, !dbg !4850
+  %91 = load i16, ptr %29, align 2, !dbg !4852
+  %92 = zext i16 %91 to i64, !dbg !4854
+  %93 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 %92, !dbg !4854
+  %94 = load i64, ptr %93, align 8, !dbg !4855
+  %95 = and i64 %94, 9223372036854775807, !dbg !4855
+  store i64 %95, ptr %93, align 8, !dbg !4855
+  br label %96, !dbg !4856, !cfg.source !4857
 
 96:                                               ; preds = %90, %84
-  %97 = load i16, ptr %29, align 2, !dbg !4851
-  %98 = zext i16 %97 to i64, !dbg !4852
-  %99 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 %98, !dbg !4852
-  %100 = load i64, ptr %99, align 8, !dbg !4853
-  %101 = load i16, ptr %29, align 2, !dbg !4854
-  %102 = zext i16 %101 to i64, !dbg !4855
-  %103 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 %102, !dbg !4855
-  store i64 %100, ptr %103, align 8, !dbg !4856
-  br label %104, !dbg !4857
+  %97 = load i16, ptr %29, align 2, !dbg !4858
+  %98 = zext i16 %97 to i64, !dbg !4859
+  %99 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 %98, !dbg !4859
+  %100 = load i64, ptr %99, align 8, !dbg !4860
+  %101 = load i16, ptr %29, align 2, !dbg !4861
+  %102 = zext i16 %101 to i64, !dbg !4862
+  %103 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 %102, !dbg !4862
+  store i64 %100, ptr %103, align 8, !dbg !4863
+  br label %104, !dbg !4864, !cfg.source !4865
 
 104:                                              ; preds = %96
-  %105 = load i16, ptr %29, align 2, !dbg !4858
-  %106 = add i16 %105, 1, !dbg !4858
-  store i16 %106, ptr %29, align 2, !dbg !4858
-  br label %80, !dbg !4859, !llvm.loop !4860
+  %105 = load i16, ptr %29, align 2, !dbg !4866
+  %106 = add i16 %105, 1, !dbg !4866
+  store i16 %106, ptr %29, align 2, !dbg !4866
+  br label %80, !dbg !4867, !llvm.loop !4868, !cfg.source !4839
 
 107:                                              ; preds = %80
-  %108 = load i64, ptr %6, align 1, !dbg !4863
-  %109 = lshr i64 %108, 1, !dbg !4863
-  %110 = and i64 %109, 2047, !dbg !4863
-  %111 = trunc i64 %110 to i32, !dbg !4865
-  %112 = icmp ne i32 %111, 0, !dbg !4865
-  br i1 %112, label %118, label %113, !dbg !4866
+  %108 = load i64, ptr %6, align 1, !dbg !4871
+  %109 = lshr i64 %108, 1, !dbg !4871
+  %110 = and i64 %109, 2047, !dbg !4871
+  %111 = trunc i64 %110 to i32, !dbg !4873
+  %112 = icmp ne i32 %111, 0, !dbg !4873
+  br i1 %112, label %118, label %113, !dbg !4874, !cfg.source !4875
 
 113:                                              ; preds = %107
-  %114 = load i64, ptr %6, align 1, !dbg !4867
-  %115 = lshr i64 %114, 52, !dbg !4867
-  %116 = trunc i64 %115 to i32, !dbg !4868
-  %117 = icmp ne i32 %116, 0, !dbg !4868
-  br i1 %117, label %118, label %120, !dbg !4869
+  %114 = load i64, ptr %6, align 1, !dbg !4876
+  %115 = lshr i64 %114, 52, !dbg !4876
+  %116 = trunc i64 %115 to i32, !dbg !4877
+  %117 = icmp ne i32 %116, 0, !dbg !4877
+  br i1 %117, label %118, label %120, !dbg !4878, !cfg.source !4875
 
 118:                                              ; preds = %113, %107
-  %119 = call i64 @api_error_with_operand_id.789(i64 noundef -4611684918915760128, i64 noundef 2) #4, !dbg !4870
-  store i64 %119, ptr %26, align 8, !dbg !4872
-  br label %276, !dbg !4873
+  %119 = call i64 @api_error_with_operand_id.789(i64 noundef -4611684918915760128, i64 noundef 2) #4, !dbg !4879
+  store i64 %119, ptr %26, align 8, !dbg !4881
+  br label %276, !dbg !4882, !cfg.source !4883
 
 120:                                              ; preds = %113
-  %121 = load i64, ptr %6, align 1, !dbg !4874
-  %122 = lshr i64 %121, 12, !dbg !4874
-  %123 = and i64 %122, 1099511627775, !dbg !4874
-  %124 = getelementptr inbounds %struct.anon.47, ptr %10, i32 0, i32 0, !dbg !4875
-  %125 = load i64, ptr %124, align 8, !dbg !4876
-  %126 = and i64 %123, 1099511627775, !dbg !4876
-  %127 = shl i64 %126, 12, !dbg !4876
-  %128 = and i64 %125, -4503599627366401, !dbg !4876
-  %129 = or i64 %128, %127, !dbg !4876
-  store i64 %129, ptr %124, align 8, !dbg !4876
-  %130 = getelementptr inbounds %union.pa_u, ptr %10, i32 0, i32 0, !dbg !4877
-  %131 = getelementptr inbounds %struct.anon.47, ptr %130, i32 0, i32 0, !dbg !4877
-  %132 = load i64, ptr %131, align 8, !dbg !4877
-  %133 = call i64 @check_lock_and_map_explicit_tdr(i64 %132, i64 noundef 2, i32 noundef 1, i32 noundef 1, i32 noundef 4, ptr noundef %12, ptr noundef %13, ptr noundef %11) #4, !dbg !4877
-  store i64 %133, ptr %26, align 8, !dbg !4878
-  %134 = load i64, ptr %26, align 8, !dbg !4879
-  %135 = icmp ne i64 %134, 0, !dbg !4881
-  br i1 %135, label %136, label %137, !dbg !4882
+  %121 = load i64, ptr %6, align 1, !dbg !4884
+  %122 = lshr i64 %121, 12, !dbg !4884
+  %123 = and i64 %122, 1099511627775, !dbg !4884
+  %124 = getelementptr inbounds %struct.anon.47, ptr %10, i32 0, i32 0, !dbg !4885
+  %125 = load i64, ptr %124, align 8, !dbg !4886
+  %126 = and i64 %123, 1099511627775, !dbg !4886
+  %127 = shl i64 %126, 12, !dbg !4886
+  %128 = and i64 %125, -4503599627366401, !dbg !4886
+  %129 = or i64 %128, %127, !dbg !4886
+  store i64 %129, ptr %124, align 8, !dbg !4886
+  %130 = getelementptr inbounds %union.pa_u, ptr %10, i32 0, i32 0, !dbg !4887
+  %131 = getelementptr inbounds %struct.anon.47, ptr %130, i32 0, i32 0, !dbg !4887
+  %132 = load i64, ptr %131, align 8, !dbg !4887
+  %133 = call i64 @check_lock_and_map_explicit_tdr(i64 %132, i64 noundef 2, i32 noundef 1, i32 noundef 1, i32 noundef 4, ptr noundef %12, ptr noundef %13, ptr noundef %11) #4, !dbg !4887
+  store i64 %133, ptr %26, align 8, !dbg !4888
+  %134 = load i64, ptr %26, align 8, !dbg !4889
+  %135 = icmp ne i64 %134, 0, !dbg !4891
+  br i1 %135, label %136, label %137, !dbg !4892, !cfg.source !4893
 
 136:                                              ; preds = %120
-  br label %276, !dbg !4883
+  br label %276, !dbg !4894, !cfg.source !4896
 
 137:                                              ; preds = %120
-  %138 = load ptr, ptr %11, align 8, !dbg !4885
-  %139 = call i64 @check_state_map_tdcs_and_lock(ptr noundef %138, i32 noundef 1, i32 noundef 1, i8 noundef zeroext 0, i32 noundef 3, ptr noundef %14) #4, !dbg !4886
-  store i64 %139, ptr %26, align 8, !dbg !4887
-  %140 = load i64, ptr %26, align 8, !dbg !4888
-  %141 = icmp ne i64 %140, 0, !dbg !4890
-  br i1 %141, label %142, label %143, !dbg !4891
+  %138 = load ptr, ptr %11, align 8, !dbg !4897
+  %139 = call i64 @check_state_map_tdcs_and_lock(ptr noundef %138, i32 noundef 1, i32 noundef 1, i8 noundef zeroext 0, i32 noundef 3, ptr noundef %14) #4, !dbg !4898
+  store i64 %139, ptr %26, align 8, !dbg !4899
+  %140 = load i64, ptr %26, align 8, !dbg !4900
+  %141 = icmp ne i64 %140, 0, !dbg !4902
+  br i1 %141, label %142, label %143, !dbg !4903, !cfg.source !4904
 
 142:                                              ; preds = %137
-  br label %276, !dbg !4892
+  br label %276, !dbg !4905, !cfg.source !4907
 
 143:                                              ; preds = %137
-  %144 = load ptr, ptr %14, align 8, !dbg !4894
-  %145 = getelementptr inbounds %struct.tdcs_s, ptr %144, i32 0, i32 1, !dbg !4896
-  %146 = getelementptr inbounds %struct.tdcs_execution_control_fields_s, ptr %145, i32 0, i32 4, !dbg !4897
-  %147 = load i64, ptr %146, align 8, !dbg !4898
-  %148 = lshr i64 %147, 3, !dbg !4898
-  %149 = and i64 %148, 7, !dbg !4898
-  %150 = trunc i64 %149 to i32, !dbg !4894
-  %151 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %16, i32 0, i32 0, !dbg !4899
-  %152 = getelementptr inbounds %struct.anon.1, ptr %151, i32 0, i32 0, !dbg !4899
-  %153 = load i64, ptr %152, align 1, !dbg !4899
-  %154 = call zeroext i8 @verify_page_info_input(i64 %153, i32 noundef 1, i32 noundef %150) #4, !dbg !4899
-  %155 = icmp ne i8 %154, 0, !dbg !4899
-  br i1 %155, label %158, label %156, !dbg !4900
+  %144 = load ptr, ptr %14, align 8, !dbg !4908
+  %145 = getelementptr inbounds %struct.tdcs_s, ptr %144, i32 0, i32 1, !dbg !4910
+  %146 = getelementptr inbounds %struct.tdcs_execution_control_fields_s, ptr %145, i32 0, i32 4, !dbg !4911
+  %147 = load i64, ptr %146, align 8, !dbg !4912
+  %148 = lshr i64 %147, 3, !dbg !4912
+  %149 = and i64 %148, 7, !dbg !4912
+  %150 = trunc i64 %149 to i32, !dbg !4908
+  %151 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %16, i32 0, i32 0, !dbg !4913
+  %152 = getelementptr inbounds %struct.anon.1, ptr %151, i32 0, i32 0, !dbg !4913
+  %153 = load i64, ptr %152, align 1, !dbg !4913
+  %154 = call zeroext i8 @verify_page_info_input(i64 %153, i32 noundef 1, i32 noundef %150) #4, !dbg !4913
+  %155 = icmp ne i8 %154, 0, !dbg !4913
+  br i1 %155, label %158, label %156, !dbg !4914, !cfg.source !4915
 
 156:                                              ; preds = %143
-  %157 = call i64 @api_error_with_operand_id.789(i64 noundef -4611684918915760128, i64 noundef 1) #4, !dbg !4901
-  store i64 %157, ptr %26, align 8, !dbg !4903
-  br label %276, !dbg !4904
+  %157 = call i64 @api_error_with_operand_id.789(i64 noundef -4611684918915760128, i64 noundef 1) #4, !dbg !4916
+  store i64 %157, ptr %26, align 8, !dbg !4918
+  br label %276, !dbg !4919, !cfg.source !4920
 
 158:                                              ; preds = %143
-  %159 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %16, i32 0, i32 0, !dbg !4905
-  %160 = getelementptr inbounds %struct.anon.1, ptr %159, i32 0, i32 0, !dbg !4905
-  %161 = load i64, ptr %160, align 1, !dbg !4905
-  %162 = call i64 @page_info_to_pa.790(i64 %161) #4, !dbg !4905
-  %163 = getelementptr inbounds %union.pa_u, ptr %30, i32 0, i32 0, !dbg !4905
-  %164 = getelementptr inbounds %struct.anon.47, ptr %163, i32 0, i32 0, !dbg !4905
-  store i64 %162, ptr %164, align 8, !dbg !4905
-  call void @llvm.memcpy.p0.p0.i64(ptr align 8 %15, ptr align 8 %30, i64 8, i1 false), !dbg !4905
-  %165 = load ptr, ptr %14, align 8, !dbg !4906
-  %166 = load ptr, ptr %11, align 8, !dbg !4907
-  %167 = getelementptr inbounds %struct.tdr_s, ptr %166, i32 0, i32 1, !dbg !4908
-  %168 = getelementptr inbounds %struct.tdr_key_managment_fields_s, ptr %167, i32 0, i32 0, !dbg !4909
-  %169 = load i16, ptr %168, align 256, !dbg !4909
-  %170 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4910
-  %171 = getelementptr inbounds %union.pa_u, ptr %15, i32 0, i32 0, !dbg !4911
-  %172 = getelementptr inbounds %struct.anon.47, ptr %171, i32 0, i32 0, !dbg !4911
-  %173 = load i64, ptr %172, align 8, !dbg !4911
-  %174 = call i64 @lock_sept_check_and_walk_private_gpa(ptr noundef %165, i64 noundef 1, i64 %173, i16 noundef zeroext %169, i32 noundef 1, ptr noundef %170, ptr noundef %19, ptr noundef %18, ptr noundef %20, i8 noundef zeroext 0) #4, !dbg !4911
-  store i64 %174, ptr %26, align 8, !dbg !4912
-  %175 = load i64, ptr %26, align 8, !dbg !4913
-  %176 = icmp ne i64 %175, 0, !dbg !4915
-  br i1 %176, label %177, label %188, !dbg !4916
+  %159 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %16, i32 0, i32 0, !dbg !4921
+  %160 = getelementptr inbounds %struct.anon.1, ptr %159, i32 0, i32 0, !dbg !4921
+  %161 = load i64, ptr %160, align 1, !dbg !4921
+  %162 = call i64 @page_info_to_pa.790(i64 %161) #4, !dbg !4921
+  %163 = getelementptr inbounds %union.pa_u, ptr %30, i32 0, i32 0, !dbg !4921
+  %164 = getelementptr inbounds %struct.anon.47, ptr %163, i32 0, i32 0, !dbg !4921
+  store i64 %162, ptr %164, align 8, !dbg !4921
+  call void @llvm.memcpy.p0.p0.i64(ptr align 8 %15, ptr align 8 %30, i64 8, i1 false), !dbg !4921
+  %165 = load ptr, ptr %14, align 8, !dbg !4922
+  %166 = load ptr, ptr %11, align 8, !dbg !4923
+  %167 = getelementptr inbounds %struct.tdr_s, ptr %166, i32 0, i32 1, !dbg !4924
+  %168 = getelementptr inbounds %struct.tdr_key_managment_fields_s, ptr %167, i32 0, i32 0, !dbg !4925
+  %169 = load i16, ptr %168, align 256, !dbg !4925
+  %170 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4926
+  %171 = getelementptr inbounds %union.pa_u, ptr %15, i32 0, i32 0, !dbg !4927
+  %172 = getelementptr inbounds %struct.anon.47, ptr %171, i32 0, i32 0, !dbg !4927
+  %173 = load i64, ptr %172, align 8, !dbg !4927
+  %174 = call i64 @lock_sept_check_and_walk_private_gpa(ptr noundef %165, i64 noundef 1, i64 %173, i16 noundef zeroext %169, i32 noundef 1, ptr noundef %170, ptr noundef %19, ptr noundef %18, ptr noundef %20, i8 noundef zeroext 0) #4, !dbg !4927
+  store i64 %174, ptr %26, align 8, !dbg !4928
+  %175 = load i64, ptr %26, align 8, !dbg !4929
+  %176 = icmp ne i64 %175, 0, !dbg !4931
+  br i1 %176, label %177, label %188, !dbg !4932, !cfg.source !4933
 
 177:                                              ; preds = %158
-  %178 = load i64, ptr %26, align 8, !dbg !4917
-  %179 = call i64 @api_error_with_operand_id.789(i64 noundef -4611673923799482368, i64 noundef 1) #4, !dbg !4920
-  %180 = icmp eq i64 %178, %179, !dbg !4921
-  br i1 %180, label %181, label %187, !dbg !4922
+  %178 = load i64, ptr %26, align 8, !dbg !4934
+  %179 = call i64 @api_error_with_operand_id.789(i64 noundef -4611673923799482368, i64 noundef 1) #4, !dbg !4937
+  %180 = icmp eq i64 %178, %179, !dbg !4938
+  br i1 %180, label %181, label %187, !dbg !4939, !cfg.source !4940
 
 181:                                              ; preds = %177
-  %182 = load i32, ptr %19, align 4, !dbg !4923
-  %183 = load ptr, ptr %9, align 8, !dbg !4925
-  %184 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4926
-  %185 = getelementptr inbounds %struct.anon.1, ptr %184, i32 0, i32 0, !dbg !4926
-  %186 = load i64, ptr %185, align 8, !dbg !4926
-  call void @set_arch_septe_details_in_vmm_regs(i64 %186, i32 noundef %182, ptr noundef %183) #4, !dbg !4926
-  br label %187, !dbg !4927
+  %182 = load i32, ptr %19, align 4, !dbg !4941
+  %183 = load ptr, ptr %9, align 8, !dbg !4943
+  %184 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4944
+  %185 = getelementptr inbounds %struct.anon.1, ptr %184, i32 0, i32 0, !dbg !4944
+  %186 = load i64, ptr %185, align 8, !dbg !4944
+  call void @set_arch_septe_details_in_vmm_regs(i64 %186, i32 noundef %182, ptr noundef %183) #4, !dbg !4944
+  br label %187, !dbg !4945, !cfg.source !4946
 
 187:                                              ; preds = %181, %177
-  br label %276, !dbg !4928
+  br label %276, !dbg !4947, !cfg.source !4948
 
 188:                                              ; preds = %158
-  %189 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4929
-  %190 = load ptr, ptr %189, align 16, !dbg !4929
-  %191 = call i64 @sept_lock_acquire_host.791(ptr noundef %190) #4, !dbg !4930
-  store i64 %191, ptr %26, align 8, !dbg !4931
-  %192 = load i64, ptr %26, align 8, !dbg !4932
-  %193 = icmp ne i64 0, %192, !dbg !4934
-  br i1 %193, label %194, label %202, !dbg !4935
+  %189 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4949
+  %190 = load ptr, ptr %189, align 16, !dbg !4949
+  %191 = call i64 @sept_lock_acquire_host.791(ptr noundef %190) #4, !dbg !4950
+  store i64 %191, ptr %26, align 8, !dbg !4951
+  %192 = load i64, ptr %26, align 8, !dbg !4952
+  %193 = icmp ne i64 0, %192, !dbg !4954
+  br i1 %193, label %194, label %202, !dbg !4955, !cfg.source !4956
 
 194:                                              ; preds = %188
-  %195 = load i64, ptr %26, align 8, !dbg !4936
-  %196 = call i64 @api_error_with_operand_id.789(i64 noundef %195, i64 noundef 1) #4, !dbg !4938
-  store i64 %196, ptr %26, align 8, !dbg !4939
-  %197 = load i32, ptr %19, align 4, !dbg !4940
-  %198 = load ptr, ptr %9, align 8, !dbg !4941
-  %199 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4942
-  %200 = getelementptr inbounds %struct.anon.1, ptr %199, i32 0, i32 0, !dbg !4942
-  %201 = load i64, ptr %200, align 8, !dbg !4942
-  call void @set_arch_septe_details_in_vmm_regs(i64 %201, i32 noundef %197, ptr noundef %198) #4, !dbg !4942
-  br label %276, !dbg !4943
+  %195 = load i64, ptr %26, align 8, !dbg !4957
+  %196 = call i64 @api_error_with_operand_id.789(i64 noundef %195, i64 noundef 1) #4, !dbg !4959
+  store i64 %196, ptr %26, align 8, !dbg !4960
+  %197 = load i32, ptr %19, align 4, !dbg !4961
+  %198 = load ptr, ptr %9, align 8, !dbg !4962
+  %199 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4963
+  %200 = getelementptr inbounds %struct.anon.1, ptr %199, i32 0, i32 0, !dbg !4963
+  %201 = load i64, ptr %200, align 8, !dbg !4963
+  call void @set_arch_septe_details_in_vmm_regs(i64 %201, i32 noundef %197, ptr noundef %198) #4, !dbg !4963
+  br label %276, !dbg !4964, !cfg.source !4965
 
 202:                                              ; preds = %188
-  store i8 1, ptr %21, align 1, !dbg !4944
-  %203 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4945
-  %204 = load ptr, ptr %203, align 16, !dbg !4945
-  call void @llvm.memcpy.p0.p0.i64(ptr align 8 %18, ptr align 8 %204, i64 8, i1 false), !dbg !4946
-  %205 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4947
-  %206 = getelementptr inbounds %struct.anon.1, ptr %205, i32 0, i32 0, !dbg !4947
-  %207 = load i64, ptr %206, align 8, !dbg !4947
-  %208 = call zeroext i8 @sept_state_is_seamcall_leaf_allowed.792(i32 noundef 3, i64 %207) #4, !dbg !4947
-  %209 = icmp ne i8 %208, 0, !dbg !4947
-  br i1 %209, label %217, label %210, !dbg !4949
+  store i8 1, ptr %21, align 1, !dbg !4966
+  %203 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4967
+  %204 = load ptr, ptr %203, align 16, !dbg !4967
+  call void @llvm.memcpy.p0.p0.i64(ptr align 8 %18, ptr align 8 %204, i64 8, i1 false), !dbg !4968
+  %205 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4969
+  %206 = getelementptr inbounds %struct.anon.1, ptr %205, i32 0, i32 0, !dbg !4969
+  %207 = load i64, ptr %206, align 8, !dbg !4969
+  %208 = call zeroext i8 @sept_state_is_seamcall_leaf_allowed.792(i32 noundef 3, i64 %207) #4, !dbg !4969
+  %209 = icmp ne i8 %208, 0, !dbg !4969
+  br i1 %209, label %217, label %210, !dbg !4971, !cfg.source !4972
 
 210:                                              ; preds = %202
-  %211 = load i32, ptr %19, align 4, !dbg !4950
-  %212 = load ptr, ptr %9, align 8, !dbg !4952
-  %213 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4953
-  %214 = getelementptr inbounds %struct.anon.1, ptr %213, i32 0, i32 0, !dbg !4953
-  %215 = load i64, ptr %214, align 8, !dbg !4953
-  call void @set_arch_septe_details_in_vmm_regs(i64 %215, i32 noundef %211, ptr noundef %212) #4, !dbg !4953
-  %216 = call i64 @api_error_with_operand_id.789(i64 noundef -4611673867964907520, i64 noundef 1) #4, !dbg !4954
-  store i64 %216, ptr %26, align 8, !dbg !4955
-  br label %276, !dbg !4956
+  %211 = load i32, ptr %19, align 4, !dbg !4973
+  %212 = load ptr, ptr %9, align 8, !dbg !4975
+  %213 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4976
+  %214 = getelementptr inbounds %struct.anon.1, ptr %213, i32 0, i32 0, !dbg !4976
+  %215 = load i64, ptr %214, align 8, !dbg !4976
+  call void @set_arch_septe_details_in_vmm_regs(i64 %215, i32 noundef %211, ptr noundef %212) #4, !dbg !4976
+  %216 = call i64 @api_error_with_operand_id.789(i64 noundef -4611673867964907520, i64 noundef 1) #4, !dbg !4977
+  store i64 %216, ptr %26, align 8, !dbg !4978
+  br label %276, !dbg !4979, !cfg.source !4980
 
 217:                                              ; preds = %202
-  %218 = load ptr, ptr %9, align 8, !dbg !4957
-  %219 = load i64, ptr %8, align 8, !dbg !4958
-  %220 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 0, !dbg !4959
-  %221 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !4960
-  %222 = load i32, ptr %19, align 4, !dbg !4961
-  %223 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 0, !dbg !4962
-  %224 = getelementptr inbounds [4 x i8], ptr %25, i64 0, i64 0, !dbg !4963
-  %225 = load i64, ptr %6, align 1, !dbg !4964
-  %226 = and i64 %225, 1, !dbg !4964
-  %227 = trunc i64 %226 to i8, !dbg !4965
-  %228 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4966
-  %229 = getelementptr inbounds %struct.anon.1, ptr %228, i32 0, i32 0, !dbg !4966
-  %230 = load i64, ptr %229, align 8, !dbg !4966
-  %231 = call i64 @process_l1_page(ptr noundef %218, i64 noundef %219, ptr noundef %220, ptr noundef %221, i32 noundef %222, i64 %230, ptr noundef %223, ptr noundef %224, i8 noundef zeroext %227) #4, !dbg !4966
-  store i64 %231, ptr %26, align 8, !dbg !4967
-  %232 = load i64, ptr %26, align 8, !dbg !4968
-  %233 = icmp ne i64 %232, 0, !dbg !4970
-  br i1 %233, label %234, label %235, !dbg !4971
+  %218 = load ptr, ptr %9, align 8, !dbg !4981
+  %219 = load i64, ptr %8, align 8, !dbg !4982
+  %220 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 0, !dbg !4983
+  %221 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !4984
+  %222 = load i32, ptr %19, align 4, !dbg !4985
+  %223 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 0, !dbg !4986
+  %224 = getelementptr inbounds [4 x i8], ptr %25, i64 0, i64 0, !dbg !4987
+  %225 = load i64, ptr %6, align 1, !dbg !4988
+  %226 = and i64 %225, 1, !dbg !4988
+  %227 = trunc i64 %226 to i8, !dbg !4989
+  %228 = getelementptr inbounds %union.ia32_misc_enable_u, ptr %18, i32 0, i32 0, !dbg !4990
+  %229 = getelementptr inbounds %struct.anon.1, ptr %228, i32 0, i32 0, !dbg !4990
+  %230 = load i64, ptr %229, align 8, !dbg !4990
+  %231 = call i64 @process_l1_page(ptr noundef %218, i64 noundef %219, ptr noundef %220, ptr noundef %221, i32 noundef %222, i64 %230, ptr noundef %223, ptr noundef %224, i8 noundef zeroext %227) #4, !dbg !4990
+  store i64 %231, ptr %26, align 8, !dbg !4991
+  %232 = load i64, ptr %26, align 8, !dbg !4992
+  %233 = icmp ne i64 %232, 0, !dbg !4994
+  br i1 %233, label %234, label %235, !dbg !4995, !cfg.source !4996
 
 234:                                              ; preds = %217
-  br label %276, !dbg !4972
+  br label %276, !dbg !4997, !cfg.source !4999
 
 235:                                              ; preds = %217
-  %236 = load i64, ptr %8, align 8, !dbg !4974
-  %237 = icmp ugt i64 %236, 0, !dbg !4976
-  br i1 %237, label %238, label %258, !dbg !4977
+  %236 = load i64, ptr %8, align 8, !dbg !5000
+  %237 = icmp ugt i64 %236, 0, !dbg !5002
+  br i1 %237, label %238, label %258, !dbg !5003, !cfg.source !5004
 
 238:                                              ; preds = %235
-  %239 = load ptr, ptr %11, align 8, !dbg !4978
-  %240 = load ptr, ptr %14, align 8, !dbg !4980
-  %241 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 0, !dbg !4981
-  %242 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !4982
-  %243 = load i32, ptr %19, align 4, !dbg !4983
-  %244 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 0, !dbg !4984
-  %245 = getelementptr inbounds [4 x i8], ptr %25, i64 0, i64 0, !dbg !4985
-  %246 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !4986
-  %247 = load i64, ptr %6, align 1, !dbg !4987
-  %248 = and i64 %247, 1, !dbg !4987
-  %249 = trunc i64 %248 to i8, !dbg !4988
-  %250 = getelementptr inbounds %union.pa_u, ptr %15, i32 0, i32 0, !dbg !4989
-  %251 = getelementptr inbounds %struct.anon.47, ptr %250, i32 0, i32 0, !dbg !4989
-  %252 = load i64, ptr %251, align 8, !dbg !4989
-  %253 = call i64 @process_l2_pages(ptr noundef %239, ptr noundef %240, ptr noundef %241, ptr noundef %242, i64 %252, i32 noundef %243, ptr noundef %244, ptr noundef %245, ptr noundef %246, i8 noundef zeroext %249) #4, !dbg !4989
-  store i64 %253, ptr %26, align 8, !dbg !4990
-  %254 = load i64, ptr %26, align 8, !dbg !4991
-  %255 = icmp ne i64 %254, 0, !dbg !4993
-  br i1 %255, label %256, label %257, !dbg !4994
+  %239 = load ptr, ptr %11, align 8, !dbg !5005
+  %240 = load ptr, ptr %14, align 8, !dbg !5007
+  %241 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 0, !dbg !5008
+  %242 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !5009
+  %243 = load i32, ptr %19, align 4, !dbg !5010
+  %244 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 0, !dbg !5011
+  %245 = getelementptr inbounds [4 x i8], ptr %25, i64 0, i64 0, !dbg !5012
+  %246 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !5013
+  %247 = load i64, ptr %6, align 1, !dbg !5014
+  %248 = and i64 %247, 1, !dbg !5014
+  %249 = trunc i64 %248 to i8, !dbg !5015
+  %250 = getelementptr inbounds %union.pa_u, ptr %15, i32 0, i32 0, !dbg !5016
+  %251 = getelementptr inbounds %struct.anon.47, ptr %250, i32 0, i32 0, !dbg !5016
+  %252 = load i64, ptr %251, align 8, !dbg !5016
+  %253 = call i64 @process_l2_pages(ptr noundef %239, ptr noundef %240, ptr noundef %241, ptr noundef %242, i64 %252, i32 noundef %243, ptr noundef %244, ptr noundef %245, ptr noundef %246, i8 noundef zeroext %249) #4, !dbg !5016
+  store i64 %253, ptr %26, align 8, !dbg !5017
+  %254 = load i64, ptr %26, align 8, !dbg !5018
+  %255 = icmp ne i64 %254, 0, !dbg !5020
+  br i1 %255, label %256, label %257, !dbg !5021, !cfg.source !5022
 
 256:                                              ; preds = %238
-  br label %276, !dbg !4995
+  br label %276, !dbg !5023, !cfg.source !5025
 
 257:                                              ; preds = %238
-  br label %258, !dbg !4997
+  br label %258, !dbg !5026, !cfg.source !5027
 
 258:                                              ; preds = %257, %235
-  %259 = load i64, ptr %8, align 8, !dbg !4998
-  %260 = load ptr, ptr %11, align 8, !dbg !4999
-  %261 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 0, !dbg !5000
-  %262 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !5001
-  %263 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 0, !dbg !5002
-  %264 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !5003
-  %265 = load ptr, ptr %14, align 8, !dbg !5004
-  %266 = load i64, ptr %27, align 8, !dbg !5005
-  %267 = load i64, ptr %28, align 8, !dbg !5006
-  %268 = getelementptr inbounds %union.pa_u, ptr %10, i32 0, i32 0, !dbg !5007
-  %269 = getelementptr inbounds %struct.anon.47, ptr %268, i32 0, i32 0, !dbg !5007
-  %270 = load i64, ptr %269, align 8, !dbg !5007
-  %271 = call i64 @add_l1_and_l2_pages(i64 noundef %259, ptr noundef %260, i64 %270, ptr noundef %261, ptr noundef %262, ptr noundef %263, ptr noundef %264, ptr noundef %265, i64 noundef %266, i64 noundef %267) #4, !dbg !5007
-  store i64 %271, ptr %26, align 8, !dbg !5008
-  %272 = load i64, ptr %26, align 8, !dbg !5009
-  %273 = icmp ne i64 %272, 0, !dbg !5011
-  br i1 %273, label %274, label %275, !dbg !5012
+  %259 = load i64, ptr %8, align 8, !dbg !5028
+  %260 = load ptr, ptr %11, align 8, !dbg !5029
+  %261 = getelementptr inbounds [4 x %union.pa_u], ptr %23, i64 0, i64 0, !dbg !5030
+  %262 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !5031
+  %263 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 0, !dbg !5032
+  %264 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !5033
+  %265 = load ptr, ptr %14, align 8, !dbg !5034
+  %266 = load i64, ptr %27, align 8, !dbg !5035
+  %267 = load i64, ptr %28, align 8, !dbg !5036
+  %268 = getelementptr inbounds %union.pa_u, ptr %10, i32 0, i32 0, !dbg !5037
+  %269 = getelementptr inbounds %struct.anon.47, ptr %268, i32 0, i32 0, !dbg !5037
+  %270 = load i64, ptr %269, align 8, !dbg !5037
+  %271 = call i64 @add_l1_and_l2_pages(i64 noundef %259, ptr noundef %260, i64 %270, ptr noundef %261, ptr noundef %262, ptr noundef %263, ptr noundef %264, ptr noundef %265, i64 noundef %266, i64 noundef %267) #4, !dbg !5037
+  store i64 %271, ptr %26, align 8, !dbg !5038
+  %272 = load i64, ptr %26, align 8, !dbg !5039
+  %273 = icmp ne i64 %272, 0, !dbg !5041
+  br i1 %273, label %274, label %275, !dbg !5042, !cfg.source !5043
 
 274:                                              ; preds = %258
-  br label %276, !dbg !5013
+  br label %276, !dbg !5044, !cfg.source !5046
 
 275:                                              ; preds = %258
-  store i64 0, ptr %26, align 8, !dbg !5015
-  br label %276, !dbg !5016
+  store i64 0, ptr %26, align 8, !dbg !5047
+  br label %276, !dbg !5048, !cfg.source !5049
 
 276:                                              ; preds = %275, %274, %256, %234, %210, %194, %187, %156, %142, %136, %118
-  call void @llvm.dbg.label(metadata !5017), !dbg !5018
-  %277 = load i64, ptr %8, align 8, !dbg !5019
-  %278 = icmp ugt i64 %277, 0, !dbg !5021
-  br i1 %278, label %279, label %300, !dbg !5022
+  call void @llvm.dbg.label(metadata !5050), !dbg !5051
+  %277 = load i64, ptr %8, align 8, !dbg !5052
+  %278 = icmp ugt i64 %277, 0, !dbg !5054
+  br i1 %278, label %279, label %300, !dbg !5055, !cfg.source !5056
 
 279:                                              ; preds = %276
-  %280 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !5023
-  %281 = load i64, ptr %280, align 16, !dbg !5025
-  %282 = load ptr, ptr %9, align 8, !dbg !5026
-  %283 = getelementptr inbounds %struct.tdx_module_local_s, ptr %282, i32 0, i32 0, !dbg !5027
-  %284 = getelementptr inbounds %struct.anon.11, ptr %283, i32 0, i32 8, !dbg !5028
-  store i64 %281, ptr %284, align 8, !dbg !5029
-  %285 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 1, !dbg !5030
-  %286 = load i64, ptr %285, align 8, !dbg !5031
-  %287 = load ptr, ptr %9, align 8, !dbg !5032
-  %288 = getelementptr inbounds %struct.tdx_module_local_s, ptr %287, i32 0, i32 0, !dbg !5033
-  %289 = getelementptr inbounds %struct.anon.11, ptr %288, i32 0, i32 9, !dbg !5034
-  store i64 %286, ptr %289, align 8, !dbg !5035
-  %290 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 2, !dbg !5036
-  %291 = load i64, ptr %290, align 16, !dbg !5037
-  %292 = load ptr, ptr %9, align 8, !dbg !5038
-  %293 = getelementptr inbounds %struct.tdx_module_local_s, ptr %292, i32 0, i32 0, !dbg !5039
-  %294 = getelementptr inbounds %struct.anon.11, ptr %293, i32 0, i32 10, !dbg !5040
-  store i64 %291, ptr %294, align 8, !dbg !5041
-  %295 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 3, !dbg !5042
-  %296 = load i64, ptr %295, align 8, !dbg !5043
-  %297 = load ptr, ptr %9, align 8, !dbg !5044
-  %298 = getelementptr inbounds %struct.tdx_module_local_s, ptr %297, i32 0, i32 0, !dbg !5045
-  %299 = getelementptr inbounds %struct.anon.11, ptr %298, i32 0, i32 11, !dbg !5046
-  store i64 %296, ptr %299, align 8, !dbg !5047
-  br label %300, !dbg !5048
+  %280 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 0, !dbg !5057
+  %281 = load i64, ptr %280, align 16, !dbg !5059
+  %282 = load ptr, ptr %9, align 8, !dbg !5060
+  %283 = getelementptr inbounds %struct.tdx_module_local_s, ptr %282, i32 0, i32 0, !dbg !5061
+  %284 = getelementptr inbounds %struct.anon.11, ptr %283, i32 0, i32 8, !dbg !5062
+  store i64 %281, ptr %284, align 8, !dbg !5063
+  %285 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 1, !dbg !5064
+  %286 = load i64, ptr %285, align 8, !dbg !5065
+  %287 = load ptr, ptr %9, align 8, !dbg !5066
+  %288 = getelementptr inbounds %struct.tdx_module_local_s, ptr %287, i32 0, i32 0, !dbg !5067
+  %289 = getelementptr inbounds %struct.anon.11, ptr %288, i32 0, i32 9, !dbg !5068
+  store i64 %286, ptr %289, align 8, !dbg !5069
+  %290 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 2, !dbg !5070
+  %291 = load i64, ptr %290, align 16, !dbg !5071
+  %292 = load ptr, ptr %9, align 8, !dbg !5072
+  %293 = getelementptr inbounds %struct.tdx_module_local_s, ptr %292, i32 0, i32 0, !dbg !5073
+  %294 = getelementptr inbounds %struct.anon.11, ptr %293, i32 0, i32 10, !dbg !5074
+  store i64 %291, ptr %294, align 8, !dbg !5075
+  %295 = getelementptr inbounds [4 x %union.pa_u], ptr %22, i64 0, i64 3, !dbg !5076
+  %296 = load i64, ptr %295, align 8, !dbg !5077
+  %297 = load ptr, ptr %9, align 8, !dbg !5078
+  %298 = getelementptr inbounds %struct.tdx_module_local_s, ptr %297, i32 0, i32 0, !dbg !5079
+  %299 = getelementptr inbounds %struct.anon.11, ptr %298, i32 0, i32 11, !dbg !5080
+  store i64 %296, ptr %299, align 8, !dbg !5081
+  br label %300, !dbg !5082, !cfg.source !5083
 
 300:                                              ; preds = %279, %276
-  br label %301, !dbg !5049
+  br label %301, !dbg !5084, !cfg.source !5085
 
 301:                                              ; preds = %300, %77
-  call void @llvm.dbg.label(metadata !5050), !dbg !5051
-  %302 = load i8, ptr %21, align 1, !dbg !5052
-  %303 = icmp ne i8 %302, 0, !dbg !5052
-  br i1 %303, label %304, label %307, !dbg !5054
+  call void @llvm.dbg.label(metadata !5086), !dbg !5087
+  %302 = load i8, ptr %21, align 1, !dbg !5088
+  %303 = icmp ne i8 %302, 0, !dbg !5088
+  br i1 %303, label %304, label %307, !dbg !5090, !cfg.source !5091
 
 304:                                              ; preds = %301
-  %305 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !5055
-  %306 = load ptr, ptr %305, align 16, !dbg !5055
-  call void @sept_lock_release.793(ptr noundef %306) #4, !dbg !5057
-  br label %307, !dbg !5058
+  %305 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 0, !dbg !5092
+  %306 = load ptr, ptr %305, align 16, !dbg !5092
+  call void @sept_lock_release.793(ptr noundef %306) #4, !dbg !5094
+  br label %307, !dbg !5095, !cfg.source !5096
 
 307:                                              ; preds = %304, %301
-  call void @llvm.dbg.declare(metadata ptr %31, metadata !5059, metadata !DIExpression()), !dbg !5061
-  store i16 0, ptr %31, align 2, !dbg !5061
-  br label %308, !dbg !5062
+  call void @llvm.dbg.declare(metadata ptr %31, metadata !5097, metadata !DIExpression()), !dbg !5099
+  store i16 0, ptr %31, align 2, !dbg !5099
+  br label %308, !dbg !5100, !cfg.source !5101
 
 308:                                              ; preds = %334, %307
-  %309 = load i16, ptr %31, align 2, !dbg !5063
-  %310 = zext i16 %309 to i32, !dbg !5063
-  %311 = icmp slt i32 %310, 4, !dbg !5065
-  br i1 %311, label %312, label %337, !dbg !5066
+  %309 = load i16, ptr %31, align 2, !dbg !5102
+  %310 = zext i16 %309 to i32, !dbg !5102
+  %311 = icmp slt i32 %310, 4, !dbg !5104
+  br i1 %311, label %312, label %337, !dbg !5105, !cfg.source !5101
 
 312:                                              ; preds = %308
-  %313 = load i16, ptr %31, align 2, !dbg !5067
-  %314 = zext i16 %313 to i64, !dbg !5070
-  %315 = getelementptr inbounds [4 x i8], ptr %25, i64 0, i64 %314, !dbg !5070
-  %316 = load i8, ptr %315, align 1, !dbg !5070
-  %317 = icmp ne i8 %316, 0, !dbg !5070
-  br i1 %317, label %318, label %322, !dbg !5071
+  %313 = load i16, ptr %31, align 2, !dbg !5106
+  %314 = zext i16 %313 to i64, !dbg !5109
+  %315 = getelementptr inbounds [4 x i8], ptr %25, i64 0, i64 %314, !dbg !5109
+  %316 = load i8, ptr %315, align 1, !dbg !5109
+  %317 = icmp ne i8 %316, 0, !dbg !5109
+  br i1 %317, label %318, label %322, !dbg !5110, !cfg.source !5111
 
 318:                                              ; preds = %312
-  %319 = load i16, ptr %31, align 2, !dbg !5072
-  %320 = zext i16 %319 to i64, !dbg !5074
-  %321 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 %320, !dbg !5074
-  call void @pamt_unwalk(ptr noundef %321) #4, !dbg !5075
-  br label %322, !dbg !5076
+  %319 = load i16, ptr %31, align 2, !dbg !5112
+  %320 = zext i16 %319 to i64, !dbg !5114
+  %321 = getelementptr inbounds [4 x %struct.pamt_walk_result_s], ptr %24, i64 0, i64 %320, !dbg !5114
+  call void @pamt_unwalk(ptr noundef %321) #4, !dbg !5115
+  br label %322, !dbg !5116, !cfg.source !5117
 
 322:                                              ; preds = %318, %312
-  %323 = load i16, ptr %31, align 2, !dbg !5077
-  %324 = zext i16 %323 to i64, !dbg !5079
-  %325 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 %324, !dbg !5079
-  %326 = load ptr, ptr %325, align 8, !dbg !5079
-  %327 = icmp ne ptr %326, null, !dbg !5080
-  br i1 %327, label %328, label %333, !dbg !5081
+  %323 = load i16, ptr %31, align 2, !dbg !5118
+  %324 = zext i16 %323 to i64, !dbg !5120
+  %325 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 %324, !dbg !5120
+  %326 = load ptr, ptr %325, align 8, !dbg !5120
+  %327 = icmp ne ptr %326, null, !dbg !5121
+  br i1 %327, label %328, label %333, !dbg !5122, !cfg.source !5123
 
 328:                                              ; preds = %322
-  %329 = load i16, ptr %31, align 2, !dbg !5082
-  %330 = zext i16 %329 to i64, !dbg !5084
-  %331 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 %330, !dbg !5084
-  %332 = load ptr, ptr %331, align 8, !dbg !5084
-  call void @free_la(ptr noundef %332) #4, !dbg !5085
-  br label %333, !dbg !5086
+  %329 = load i16, ptr %31, align 2, !dbg !5124
+  %330 = zext i16 %329 to i64, !dbg !5126
+  %331 = getelementptr inbounds [4 x ptr], ptr %17, i64 0, i64 %330, !dbg !5126
+  %332 = load ptr, ptr %331, align 8, !dbg !5126
+  call void @free_la(ptr noundef %332) #4, !dbg !5127
+  br label %333, !dbg !5128, !cfg.source !5129
 
 333:                                              ; preds = %328, %322
-  br label %334, !dbg !5087
+  br label %334, !dbg !5130, !cfg.source !5131
 
 334:                                              ; preds = %333
-  %335 = load i16, ptr %31, align 2, !dbg !5088
-  %336 = add i16 %335, 1, !dbg !5088
-  store i16 %336, ptr %31, align 2, !dbg !5088
-  br label %308, !dbg !5089, !llvm.loop !5090
+  %335 = load i16, ptr %31, align 2, !dbg !5132
+  %336 = add i16 %335, 1, !dbg !5132
+  store i16 %336, ptr %31, align 2, !dbg !5132
+  br label %308, !dbg !5133, !llvm.loop !5134, !cfg.source !5101
 
 337:                                              ; preds = %308
-  %338 = load i8, ptr %20, align 1, !dbg !5092
-  %339 = icmp ne i8 %338, 0, !dbg !5092
-  br i1 %339, label %340, label %344, !dbg !5094
+  %338 = load i8, ptr %20, align 1, !dbg !5136
+  %339 = icmp ne i8 %338, 0, !dbg !5136
+  br i1 %339, label %340, label %344, !dbg !5138, !cfg.source !5139
 
 340:                                              ; preds = %337
-  %341 = load ptr, ptr %14, align 8, !dbg !5095
-  %342 = getelementptr inbounds %struct.tdcs_s, ptr %341, i32 0, i32 1, !dbg !5097
-  %343 = getelementptr inbounds %struct.tdcs_execution_control_fields_s, ptr %342, i32 0, i32 5, !dbg !5098
-  call void @release_sharex_lock_hp_sh.794(ptr noundef %343) #4, !dbg !5099
-  br label %344, !dbg !5100
+  %341 = load ptr, ptr %14, align 8, !dbg !5140
+  %342 = getelementptr inbounds %struct.tdcs_s, ptr %341, i32 0, i32 1, !dbg !5142
+  %343 = getelementptr inbounds %struct.tdcs_execution_control_fields_s, ptr %342, i32 0, i32 5, !dbg !5143
+  call void @release_sharex_lock_hp_sh.794(ptr noundef %343) #4, !dbg !5144
+  br label %344, !dbg !5145, !cfg.source !5146
 
 344:                                              ; preds = %340, %337
-  %345 = load ptr, ptr %14, align 8, !dbg !5101
-  %346 = icmp ne ptr %345, null, !dbg !5103
-  br i1 %346, label %347, label %352, !dbg !5104
+  %345 = load ptr, ptr %14, align 8, !dbg !5147
+  %346 = icmp ne ptr %345, null, !dbg !5149
+  br i1 %346, label %347, label %352, !dbg !5150, !cfg.source !5151
 
 347:                                              ; preds = %344
-  %348 = load ptr, ptr %14, align 8, !dbg !5105
-  %349 = getelementptr inbounds %struct.tdcs_s, ptr %348, i32 0, i32 0, !dbg !5107
-  %350 = getelementptr inbounds %struct.tdcs_management_fields_s, ptr %349, i32 0, i32 3, !dbg !5108
-  call void @release_sharex_lock_hp_sh.794(ptr noundef %350) #4, !dbg !5109
-  %351 = load ptr, ptr %14, align 8, !dbg !5110
-  call void @free_la(ptr noundef %351) #4, !dbg !5111
-  br label %352, !dbg !5112
+  %348 = load ptr, ptr %14, align 8, !dbg !5152
+  %349 = getelementptr inbounds %struct.tdcs_s, ptr %348, i32 0, i32 0, !dbg !5154
+  %350 = getelementptr inbounds %struct.tdcs_management_fields_s, ptr %349, i32 0, i32 3, !dbg !5155
+  call void @release_sharex_lock_hp_sh.794(ptr noundef %350) #4, !dbg !5156
+  %351 = load ptr, ptr %14, align 8, !dbg !5157
+  call void @free_la(ptr noundef %351) #4, !dbg !5158
+  br label %352, !dbg !5159, !cfg.source !5160
 
 352:                                              ; preds = %347, %344
-  %353 = load i8, ptr %13, align 1, !dbg !5113
-  %354 = icmp ne i8 %353, 0, !dbg !5113
-  br i1 %354, label %355, label %357, !dbg !5115
+  %353 = load i8, ptr %13, align 1, !dbg !5161
+  %354 = icmp ne i8 %353, 0, !dbg !5161
+  br i1 %354, label %355, label %357, !dbg !5163, !cfg.source !5164
 
 355:                                              ; preds = %352
-  call void @pamt_unwalk(ptr noundef %12) #4, !dbg !5116
-  %356 = load ptr, ptr %11, align 8, !dbg !5118
-  call void @free_la(ptr noundef %356) #4, !dbg !5119
-  br label %357, !dbg !5120
+  call void @pamt_unwalk(ptr noundef %12) #4, !dbg !5165
+  %356 = load ptr, ptr %11, align 8, !dbg !5167
+  call void @free_la(ptr noundef %356) #4, !dbg !5168
+  br label %357, !dbg !5169, !cfg.source !5170
 
 357:                                              ; preds = %355, %352
-  %358 = load i64, ptr %26, align 8, !dbg !5121
-  ret i64 %358, !dbg !5122
+  %358 = load i64, ptr %26, align 8, !dbg !5171
+  ret i64 %358, !dbg !5172, !cfg.source !5173
 }
 
 ; Function Attrs: noinline nounwind optnone sspstrong uwtable
@@ -5482,328 +5482,379 @@ attributes #4 = { "no-builtin-memset" }
 !4795 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 311, column: 9)
 !4796 = !DILocation(line: 311, column: 17, scope: !4795)
 !4797 = !DILocation(line: 311, column: 9, scope: !4578)
-!4798 = !DILocation(line: 313, column: 31, scope: !4799)
-!4799 = distinct !DILexicalBlock(scope: !4795, file: !4579, line: 312, column: 5)
-!4800 = !DILocation(line: 313, column: 47, scope: !4799)
-!4801 = !DILocation(line: 313, column: 56, scope: !4799)
-!4802 = !DILocation(line: 313, column: 9, scope: !4799)
-!4803 = !DILocation(line: 313, column: 29, scope: !4799)
-!4804 = !DILocation(line: 314, column: 31, scope: !4799)
-!4805 = !DILocation(line: 314, column: 47, scope: !4799)
-!4806 = !DILocation(line: 314, column: 56, scope: !4799)
-!4807 = !DILocation(line: 314, column: 9, scope: !4799)
-!4808 = !DILocation(line: 314, column: 29, scope: !4799)
-!4809 = !DILocation(line: 315, column: 31, scope: !4799)
-!4810 = !DILocation(line: 315, column: 47, scope: !4799)
-!4811 = !DILocation(line: 315, column: 56, scope: !4799)
-!4812 = !DILocation(line: 315, column: 9, scope: !4799)
-!4813 = !DILocation(line: 315, column: 29, scope: !4799)
-!4814 = !DILocation(line: 316, column: 5, scope: !4799)
-!4815 = !DILocation(line: 319, column: 5, scope: !4578)
-!4816 = !DILocation(line: 319, column: 21, scope: !4578)
-!4817 = !DILocation(line: 319, column: 30, scope: !4578)
-!4818 = !DILocation(line: 319, column: 34, scope: !4578)
-!4819 = !DILocation(line: 320, column: 5, scope: !4578)
-!4820 = !DILocation(line: 320, column: 21, scope: !4578)
-!4821 = !DILocation(line: 320, column: 30, scope: !4578)
-!4822 = !DILocation(line: 320, column: 34, scope: !4578)
-!4823 = !DILocation(line: 323, column: 9, scope: !4824)
-!4824 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 323, column: 9)
-!4825 = !DILocation(line: 323, column: 17, scope: !4824)
-!4826 = !DILocation(line: 323, column: 9, scope: !4578)
-!4827 = !DILocation(line: 325, column: 22, scope: !4828)
-!4828 = distinct !DILexicalBlock(scope: !4824, file: !4579, line: 324, column: 5)
-!4829 = !DILocation(line: 325, column: 20, scope: !4828)
-!4830 = !DILocation(line: 326, column: 9, scope: !4828)
-!4831 = !DILocalVariable(name: "vm_id", scope: !4832, file: !4579, line: 330, type: !676)
-!4832 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 330, column: 5)
-!4833 = !DILocation(line: 330, column: 19, scope: !4832)
-!4834 = !DILocation(line: 330, column: 10, scope: !4832)
-!4835 = !DILocation(line: 330, column: 30, scope: !4836)
-!4836 = distinct !DILexicalBlock(scope: !4832, file: !4579, line: 330, column: 5)
-!4837 = !DILocation(line: 330, column: 36, scope: !4836)
-!4838 = !DILocation(line: 330, column: 5, scope: !4832)
-!4839 = !DILocation(line: 333, column: 26, scope: !4840)
-!4840 = distinct !DILexicalBlock(scope: !4841, file: !4579, line: 333, column: 13)
-!4841 = distinct !DILexicalBlock(scope: !4836, file: !4579, line: 331, column: 5)
-!4842 = !DILocation(line: 333, column: 13, scope: !4840)
-!4843 = !DILocation(line: 333, column: 33, scope: !4840)
-!4844 = !DILocation(line: 333, column: 37, scope: !4840)
-!4845 = !DILocation(line: 333, column: 13, scope: !4841)
-!4846 = !DILocation(line: 335, column: 26, scope: !4847)
-!4847 = distinct !DILexicalBlock(scope: !4840, file: !4579, line: 334, column: 9)
-!4848 = !DILocation(line: 335, column: 13, scope: !4847)
-!4849 = !DILocation(line: 335, column: 37, scope: !4847)
-!4850 = !DILocation(line: 336, column: 9, scope: !4847)
-!4851 = !DILocation(line: 337, column: 56, scope: !4841)
-!4852 = !DILocation(line: 337, column: 43, scope: !4841)
-!4853 = !DILocation(line: 337, column: 63, scope: !4841)
-!4854 = !DILocation(line: 337, column: 30, scope: !4841)
-!4855 = !DILocation(line: 337, column: 9, scope: !4841)
-!4856 = !DILocation(line: 337, column: 41, scope: !4841)
-!4857 = !DILocation(line: 338, column: 5, scope: !4841)
-!4858 = !DILocation(line: 330, column: 52, scope: !4836)
-!4859 = !DILocation(line: 330, column: 5, scope: !4836)
-!4860 = distinct !{!4860, !4838, !4861, !4862}
-!4861 = !DILocation(line: 338, column: 5, scope: !4832)
-!4862 = !{!"llvm.loop.mustprogress"}
-!4863 = !DILocation(line: 343, column: 30, scope: !4864)
-!4864 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 343, column: 9)
-!4865 = !DILocation(line: 343, column: 9, scope: !4864)
-!4866 = !DILocation(line: 343, column: 41, scope: !4864)
-!4867 = !DILocation(line: 343, column: 65, scope: !4864)
-!4868 = !DILocation(line: 343, column: 44, scope: !4864)
-!4869 = !DILocation(line: 343, column: 9, scope: !4578)
-!4870 = !DILocation(line: 346, column: 22, scope: !4871)
-!4871 = distinct !DILexicalBlock(scope: !4864, file: !4579, line: 344, column: 5)
-!4872 = !DILocation(line: 346, column: 20, scope: !4871)
-!4873 = !DILocation(line: 347, column: 9, scope: !4871)
-!4874 = !DILocation(line: 350, column: 48, scope: !4578)
-!4875 = !DILocation(line: 350, column: 12, scope: !4578)
-!4876 = !DILocation(line: 350, column: 25, scope: !4578)
-!4877 = !DILocation(line: 353, column: 18, scope: !4578)
-!4878 = !DILocation(line: 353, column: 16, scope: !4578)
-!4879 = !DILocation(line: 361, column: 9, scope: !4880)
-!4880 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 361, column: 9)
-!4881 = !DILocation(line: 361, column: 20, scope: !4880)
-!4882 = !DILocation(line: 361, column: 9, scope: !4578)
-!4883 = !DILocation(line: 364, column: 9, scope: !4884)
-!4884 = distinct !DILexicalBlock(scope: !4880, file: !4579, line: 362, column: 5)
-!4885 = !DILocation(line: 368, column: 48, scope: !4578)
-!4886 = !DILocation(line: 368, column: 18, scope: !4578)
-!4887 = !DILocation(line: 368, column: 16, scope: !4578)
-!4888 = !DILocation(line: 371, column: 9, scope: !4889)
-!4889 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 371, column: 9)
-!4890 = !DILocation(line: 371, column: 20, scope: !4889)
-!4891 = !DILocation(line: 371, column: 9, scope: !4578)
-!4892 = !DILocation(line: 374, column: 9, scope: !4893)
-!4893 = distinct !DILexicalBlock(scope: !4889, file: !4579, line: 372, column: 5)
-!4894 = !DILocation(line: 378, column: 55, scope: !4895)
-!4895 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 378, column: 9)
-!4896 = !DILocation(line: 378, column: 65, scope: !4895)
-!4897 = !DILocation(line: 378, column: 87, scope: !4895)
-!4898 = !DILocation(line: 378, column: 99, scope: !4895)
-!4899 = !DILocation(line: 378, column: 10, scope: !4895)
-!4900 = !DILocation(line: 378, column: 9, scope: !4578)
-!4901 = !DILocation(line: 381, column: 22, scope: !4902)
-!4902 = distinct !DILexicalBlock(scope: !4895, file: !4579, line: 379, column: 5)
-!4903 = !DILocation(line: 381, column: 20, scope: !4902)
-!4904 = !DILocation(line: 382, column: 9, scope: !4902)
-!4905 = !DILocation(line: 385, column: 16, scope: !4578)
-!4906 = !DILocation(line: 391, column: 55, scope: !4578)
-!4907 = !DILocation(line: 394, column: 55, scope: !4578)
-!4908 = !DILocation(line: 394, column: 64, scope: !4578)
-!4909 = !DILocation(line: 394, column: 86, scope: !4578)
-!4910 = !DILocation(line: 396, column: 56, scope: !4578)
-!4911 = !DILocation(line: 391, column: 18, scope: !4578)
-!4912 = !DILocation(line: 391, column: 16, scope: !4578)
-!4913 = !DILocation(line: 401, column: 9, scope: !4914)
-!4914 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 401, column: 9)
-!4915 = !DILocation(line: 401, column: 20, scope: !4914)
-!4916 = !DILocation(line: 401, column: 9, scope: !4578)
-!4917 = !DILocation(line: 403, column: 13, scope: !4918)
-!4918 = distinct !DILexicalBlock(scope: !4919, file: !4579, line: 403, column: 13)
-!4919 = distinct !DILexicalBlock(scope: !4914, file: !4579, line: 402, column: 5)
-!4920 = !DILocation(line: 403, column: 27, scope: !4918)
-!4921 = !DILocation(line: 403, column: 24, scope: !4918)
-!4922 = !DILocation(line: 403, column: 13, scope: !4919)
-!4923 = !DILocation(line: 406, column: 70, scope: !4924)
-!4924 = distinct !DILexicalBlock(scope: !4918, file: !4579, line: 404, column: 9)
-!4925 = !DILocation(line: 406, column: 88, scope: !4924)
-!4926 = !DILocation(line: 406, column: 13, scope: !4924)
-!4927 = !DILocation(line: 407, column: 9, scope: !4924)
-!4928 = !DILocation(line: 410, column: 9, scope: !4919)
-!4929 = !DILocation(line: 414, column: 41, scope: !4578)
-!4930 = !DILocation(line: 414, column: 18, scope: !4578)
-!4931 = !DILocation(line: 414, column: 16, scope: !4578)
-!4932 = !DILocation(line: 415, column: 24, scope: !4933)
-!4933 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 415, column: 9)
-!4934 = !DILocation(line: 415, column: 21, scope: !4933)
-!4935 = !DILocation(line: 415, column: 9, scope: !4578)
-!4936 = !DILocation(line: 417, column: 48, scope: !4937)
-!4937 = distinct !DILexicalBlock(scope: !4933, file: !4579, line: 416, column: 5)
-!4938 = !DILocation(line: 417, column: 22, scope: !4937)
-!4939 = !DILocation(line: 417, column: 20, scope: !4937)
-!4940 = !DILocation(line: 418, column: 66, scope: !4937)
-!4941 = !DILocation(line: 418, column: 84, scope: !4937)
-!4942 = !DILocation(line: 418, column: 9, scope: !4937)
-!4943 = !DILocation(line: 420, column: 9, scope: !4937)
-!4944 = !DILocation(line: 422, column: 23, scope: !4578)
-!4945 = !DILocation(line: 425, column: 29, scope: !4578)
-!4946 = !DILocation(line: 425, column: 28, scope: !4578)
-!4947 = !DILocation(line: 428, column: 10, scope: !4948)
-!4948 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 428, column: 9)
-!4949 = !DILocation(line: 428, column: 9, scope: !4578)
-!4950 = !DILocation(line: 431, column: 66, scope: !4951)
-!4951 = distinct !DILexicalBlock(scope: !4948, file: !4579, line: 429, column: 5)
-!4952 = !DILocation(line: 431, column: 84, scope: !4951)
-!4953 = !DILocation(line: 431, column: 9, scope: !4951)
-!4954 = !DILocation(line: 432, column: 22, scope: !4951)
-!4955 = !DILocation(line: 432, column: 20, scope: !4951)
-!4956 = !DILocation(line: 433, column: 9, scope: !4951)
-!4957 = !DILocation(line: 440, column: 34, scope: !4578)
-!4958 = !DILocation(line: 440, column: 50, scope: !4578)
-!4959 = !DILocation(line: 440, column: 59, scope: !4578)
-!4960 = !DILocation(line: 440, column: 73, scope: !4578)
-!4961 = !DILocation(line: 441, column: 34, scope: !4578)
-!4962 = !DILocation(line: 442, column: 34, scope: !4578)
-!4963 = !DILocation(line: 442, column: 62, scope: !4578)
-!4964 = !DILocation(line: 443, column: 55, scope: !4578)
-!4965 = !DILocation(line: 443, column: 34, scope: !4578)
-!4966 = !DILocation(line: 440, column: 18, scope: !4578)
-!4967 = !DILocation(line: 440, column: 16, scope: !4578)
-!4968 = !DILocation(line: 445, column: 9, scope: !4969)
-!4969 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 445, column: 9)
-!4970 = !DILocation(line: 445, column: 20, scope: !4969)
-!4971 = !DILocation(line: 445, column: 9, scope: !4578)
-!4972 = !DILocation(line: 447, column: 9, scope: !4973)
-!4973 = distinct !DILexicalBlock(scope: !4969, file: !4579, line: 446, column: 5)
-!4974 = !DILocation(line: 451, column: 9, scope: !4975)
-!4975 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 451, column: 9)
-!4976 = !DILocation(line: 451, column: 17, scope: !4975)
-!4977 = !DILocation(line: 451, column: 9, scope: !4578)
-!4978 = !DILocation(line: 453, column: 39, scope: !4979)
-!4979 = distinct !DILexicalBlock(scope: !4975, file: !4579, line: 452, column: 5)
-!4980 = !DILocation(line: 453, column: 48, scope: !4979)
-!4981 = !DILocation(line: 453, column: 58, scope: !4979)
-!4982 = !DILocation(line: 453, column: 72, scope: !4979)
-!4983 = !DILocation(line: 453, column: 104, scope: !4979)
-!4984 = !DILocation(line: 454, column: 39, scope: !4979)
-!4985 = !DILocation(line: 454, column: 67, scope: !4979)
-!4986 = !DILocation(line: 455, column: 39, scope: !4979)
-!4987 = !DILocation(line: 455, column: 81, scope: !4979)
-!4988 = !DILocation(line: 455, column: 60, scope: !4979)
-!4989 = !DILocation(line: 453, column: 22, scope: !4979)
-!4990 = !DILocation(line: 453, column: 20, scope: !4979)
-!4991 = !DILocation(line: 457, column: 13, scope: !4992)
-!4992 = distinct !DILexicalBlock(scope: !4979, file: !4579, line: 457, column: 13)
-!4993 = !DILocation(line: 457, column: 24, scope: !4992)
-!4994 = !DILocation(line: 457, column: 13, scope: !4979)
-!4995 = !DILocation(line: 459, column: 13, scope: !4996)
-!4996 = distinct !DILexicalBlock(scope: !4992, file: !4579, line: 458, column: 9)
-!4997 = !DILocation(line: 461, column: 5, scope: !4979)
-!4998 = !DILocation(line: 465, column: 38, scope: !4578)
-!4999 = !DILocation(line: 465, column: 47, scope: !4578)
-!5000 = !DILocation(line: 465, column: 64, scope: !4578)
-!5001 = !DILocation(line: 465, column: 78, scope: !4578)
-!5002 = !DILocation(line: 466, column: 38, scope: !4578)
-!5003 = !DILocation(line: 466, column: 66, scope: !4578)
-!5004 = !DILocation(line: 466, column: 87, scope: !4578)
-!5005 = !DILocation(line: 466, column: 97, scope: !4578)
-!5006 = !DILocation(line: 466, column: 111, scope: !4578)
-!5007 = !DILocation(line: 465, column: 18, scope: !4578)
-!5008 = !DILocation(line: 465, column: 16, scope: !4578)
-!5009 = !DILocation(line: 468, column: 9, scope: !5010)
-!5010 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 468, column: 9)
-!5011 = !DILocation(line: 468, column: 20, scope: !5010)
-!5012 = !DILocation(line: 468, column: 9, scope: !4578)
-!5013 = !DILocation(line: 470, column: 9, scope: !5014)
-!5014 = distinct !DILexicalBlock(scope: !5010, file: !4579, line: 469, column: 5)
-!5015 = !DILocation(line: 473, column: 16, scope: !4578)
-!5016 = !DILocation(line: 473, column: 5, scope: !4578)
-!5017 = !DILabel(scope: !4578, name: "EXIT", file: !4579, line: 475)
-!5018 = !DILocation(line: 475, column: 1, scope: !4578)
-!5019 = !DILocation(line: 477, column: 9, scope: !5020)
-!5020 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 477, column: 9)
-!5021 = !DILocation(line: 477, column: 17, scope: !5020)
-!5022 = !DILocation(line: 477, column: 9, scope: !4578)
-!5023 = !DILocation(line: 479, column: 40, scope: !5024)
-!5024 = distinct !DILexicalBlock(scope: !5020, file: !4579, line: 478, column: 5)
-!5025 = !DILocation(line: 479, column: 64, scope: !5024)
-!5026 = !DILocation(line: 479, column: 9, scope: !5024)
-!5027 = !DILocation(line: 479, column: 25, scope: !5024)
-!5028 = !DILocation(line: 479, column: 34, scope: !5024)
-!5029 = !DILocation(line: 479, column: 38, scope: !5024)
-!5030 = !DILocation(line: 480, column: 40, scope: !5024)
-!5031 = !DILocation(line: 480, column: 64, scope: !5024)
-!5032 = !DILocation(line: 480, column: 9, scope: !5024)
-!5033 = !DILocation(line: 480, column: 25, scope: !5024)
-!5034 = !DILocation(line: 480, column: 34, scope: !5024)
-!5035 = !DILocation(line: 480, column: 38, scope: !5024)
-!5036 = !DILocation(line: 481, column: 40, scope: !5024)
-!5037 = !DILocation(line: 481, column: 64, scope: !5024)
-!5038 = !DILocation(line: 481, column: 9, scope: !5024)
-!5039 = !DILocation(line: 481, column: 25, scope: !5024)
-!5040 = !DILocation(line: 481, column: 34, scope: !5024)
-!5041 = !DILocation(line: 481, column: 38, scope: !5024)
-!5042 = !DILocation(line: 482, column: 40, scope: !5024)
-!5043 = !DILocation(line: 482, column: 64, scope: !5024)
-!5044 = !DILocation(line: 482, column: 9, scope: !5024)
-!5045 = !DILocation(line: 482, column: 25, scope: !5024)
-!5046 = !DILocation(line: 482, column: 34, scope: !5024)
-!5047 = !DILocation(line: 482, column: 38, scope: !5024)
-!5048 = !DILocation(line: 483, column: 5, scope: !5024)
-!5049 = !DILocation(line: 477, column: 19, scope: !5020)
-!5050 = !DILabel(scope: !4578, name: "EXIT_NO_GPR_CHANGE", file: !4579, line: 485)
-!5051 = !DILocation(line: 485, column: 1, scope: !4578)
-!5052 = !DILocation(line: 489, column: 9, scope: !5053)
-!5053 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 489, column: 9)
-!5054 = !DILocation(line: 489, column: 9, scope: !4578)
-!5055 = !DILocation(line: 491, column: 27, scope: !5056)
-!5056 = distinct !DILexicalBlock(scope: !5053, file: !4579, line: 490, column: 5)
-!5057 = !DILocation(line: 491, column: 9, scope: !5056)
-!5058 = !DILocation(line: 492, column: 5, scope: !5056)
-!5059 = !DILocalVariable(name: "vm_id", scope: !5060, file: !4579, line: 494, type: !676)
-!5060 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 494, column: 5)
-!5061 = !DILocation(line: 494, column: 19, scope: !5060)
-!5062 = !DILocation(line: 494, column: 10, scope: !5060)
-!5063 = !DILocation(line: 494, column: 30, scope: !5064)
-!5064 = distinct !DILexicalBlock(scope: !5060, file: !4579, line: 494, column: 5)
-!5065 = !DILocation(line: 494, column: 36, scope: !5064)
-!5066 = !DILocation(line: 494, column: 5, scope: !5060)
-!5067 = !DILocation(line: 496, column: 35, scope: !5068)
-!5068 = distinct !DILexicalBlock(scope: !5069, file: !4579, line: 496, column: 13)
-!5069 = distinct !DILexicalBlock(scope: !5064, file: !4579, line: 495, column: 5)
-!5070 = !DILocation(line: 496, column: 13, scope: !5068)
-!5071 = !DILocation(line: 496, column: 13, scope: !5069)
-!5072 = !DILocation(line: 498, column: 53, scope: !5073)
-!5073 = distinct !DILexicalBlock(scope: !5068, file: !4579, line: 497, column: 9)
-!5074 = !DILocation(line: 498, column: 26, scope: !5073)
-!5075 = !DILocation(line: 498, column: 13, scope: !5073)
-!5076 = !DILocation(line: 499, column: 9, scope: !5073)
-!5077 = !DILocation(line: 501, column: 33, scope: !5078)
-!5078 = distinct !DILexicalBlock(scope: !5069, file: !4579, line: 501, column: 13)
-!5079 = !DILocation(line: 501, column: 13, scope: !5078)
-!5080 = !DILocation(line: 501, column: 40, scope: !5078)
-!5081 = !DILocation(line: 501, column: 13, scope: !5069)
-!5082 = !DILocation(line: 503, column: 41, scope: !5083)
-!5083 = distinct !DILexicalBlock(scope: !5078, file: !4579, line: 502, column: 9)
-!5084 = !DILocation(line: 503, column: 21, scope: !5083)
-!5085 = !DILocation(line: 503, column: 13, scope: !5083)
-!5086 = !DILocation(line: 504, column: 9, scope: !5083)
-!5087 = !DILocation(line: 505, column: 5, scope: !5069)
-!5088 = !DILocation(line: 494, column: 52, scope: !5064)
-!5089 = !DILocation(line: 494, column: 5, scope: !5064)
-!5090 = distinct !{!5090, !5066, !5091, !4862}
-!5091 = !DILocation(line: 505, column: 5, scope: !5060)
-!5092 = !DILocation(line: 507, column: 9, scope: !5093)
-!5093 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 507, column: 9)
-!5094 = !DILocation(line: 507, column: 9, scope: !4578)
-!5095 = !DILocation(line: 509, column: 36, scope: !5096)
-!5096 = distinct !DILexicalBlock(scope: !5093, file: !4579, line: 508, column: 5)
-!5097 = !DILocation(line: 509, column: 46, scope: !5096)
-!5098 = !DILocation(line: 509, column: 68, scope: !5096)
-!5099 = !DILocation(line: 509, column: 9, scope: !5096)
-!5100 = !DILocation(line: 510, column: 5, scope: !5096)
-!5101 = !DILocation(line: 512, column: 9, scope: !5102)
-!5102 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 512, column: 9)
-!5103 = !DILocation(line: 512, column: 18, scope: !5102)
-!5104 = !DILocation(line: 512, column: 9, scope: !4578)
-!5105 = !DILocation(line: 514, column: 36, scope: !5106)
-!5106 = distinct !DILexicalBlock(scope: !5102, file: !4579, line: 513, column: 5)
-!5107 = !DILocation(line: 514, column: 46, scope: !5106)
-!5108 = !DILocation(line: 514, column: 64, scope: !5106)
-!5109 = !DILocation(line: 514, column: 9, scope: !5106)
-!5110 = !DILocation(line: 515, column: 17, scope: !5106)
-!5111 = !DILocation(line: 515, column: 9, scope: !5106)
-!5112 = !DILocation(line: 516, column: 5, scope: !5106)
-!5113 = !DILocation(line: 518, column: 9, scope: !5114)
-!5114 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 518, column: 9)
-!5115 = !DILocation(line: 518, column: 9, scope: !4578)
-!5116 = !DILocation(line: 520, column: 9, scope: !5117)
-!5117 = distinct !DILexicalBlock(scope: !5114, file: !4579, line: 519, column: 5)
-!5118 = !DILocation(line: 521, column: 17, scope: !5117)
-!5119 = !DILocation(line: 521, column: 9, scope: !5117)
-!5120 = !DILocation(line: 522, column: 5, scope: !5117)
-!5121 = !DILocation(line: 524, column: 12, scope: !4578)
-!5122 = !DILocation(line: 524, column: 5, scope: !4578)
+!4798 = !{!"tdh_mem_sept_add.c:274"}
+!4799 = !DILocation(line: 313, column: 31, scope: !4800)
+!4800 = distinct !DILexicalBlock(scope: !4795, file: !4579, line: 312, column: 5)
+!4801 = !DILocation(line: 313, column: 47, scope: !4800)
+!4802 = !DILocation(line: 313, column: 56, scope: !4800)
+!4803 = !DILocation(line: 313, column: 9, scope: !4800)
+!4804 = !DILocation(line: 313, column: 29, scope: !4800)
+!4805 = !DILocation(line: 314, column: 31, scope: !4800)
+!4806 = !DILocation(line: 314, column: 47, scope: !4800)
+!4807 = !DILocation(line: 314, column: 56, scope: !4800)
+!4808 = !DILocation(line: 314, column: 9, scope: !4800)
+!4809 = !DILocation(line: 314, column: 29, scope: !4800)
+!4810 = !DILocation(line: 315, column: 31, scope: !4800)
+!4811 = !DILocation(line: 315, column: 47, scope: !4800)
+!4812 = !DILocation(line: 315, column: 56, scope: !4800)
+!4813 = !DILocation(line: 315, column: 9, scope: !4800)
+!4814 = !DILocation(line: 315, column: 29, scope: !4800)
+!4815 = !DILocation(line: 316, column: 5, scope: !4800)
+!4816 = !{!"tdh_mem_sept_add.c:313"}
+!4817 = !DILocation(line: 319, column: 5, scope: !4578)
+!4818 = !DILocation(line: 319, column: 21, scope: !4578)
+!4819 = !DILocation(line: 319, column: 30, scope: !4578)
+!4820 = !DILocation(line: 319, column: 34, scope: !4578)
+!4821 = !DILocation(line: 320, column: 5, scope: !4578)
+!4822 = !DILocation(line: 320, column: 21, scope: !4578)
+!4823 = !DILocation(line: 320, column: 30, scope: !4578)
+!4824 = !DILocation(line: 320, column: 34, scope: !4578)
+!4825 = !DILocation(line: 323, column: 9, scope: !4826)
+!4826 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 323, column: 9)
+!4827 = !DILocation(line: 323, column: 17, scope: !4826)
+!4828 = !DILocation(line: 323, column: 9, scope: !4578)
+!4829 = !{!"tdh_mem_sept_add.c:319"}
+!4830 = !DILocation(line: 325, column: 22, scope: !4831)
+!4831 = distinct !DILexicalBlock(scope: !4826, file: !4579, line: 324, column: 5)
+!4832 = !DILocation(line: 325, column: 20, scope: !4831)
+!4833 = !DILocation(line: 326, column: 9, scope: !4831)
+!4834 = !{!"tdh_mem_sept_add.c:325"}
+!4835 = !DILocalVariable(name: "vm_id", scope: !4836, file: !4579, line: 330, type: !676)
+!4836 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 330, column: 5)
+!4837 = !DILocation(line: 330, column: 19, scope: !4836)
+!4838 = !DILocation(line: 330, column: 10, scope: !4836)
+!4839 = !{!"tdh_mem_sept_add.c:330"}
+!4840 = !DILocation(line: 330, column: 30, scope: !4841)
+!4841 = distinct !DILexicalBlock(scope: !4836, file: !4579, line: 330, column: 5)
+!4842 = !DILocation(line: 330, column: 36, scope: !4841)
+!4843 = !DILocation(line: 330, column: 5, scope: !4836)
+!4844 = !DILocation(line: 333, column: 26, scope: !4845)
+!4845 = distinct !DILexicalBlock(scope: !4846, file: !4579, line: 333, column: 13)
+!4846 = distinct !DILexicalBlock(scope: !4841, file: !4579, line: 331, column: 5)
+!4847 = !DILocation(line: 333, column: 13, scope: !4845)
+!4848 = !DILocation(line: 333, column: 33, scope: !4845)
+!4849 = !DILocation(line: 333, column: 37, scope: !4845)
+!4850 = !DILocation(line: 333, column: 13, scope: !4846)
+!4851 = !{!"tdh_mem_sept_add.c:333"}
+!4852 = !DILocation(line: 335, column: 26, scope: !4853)
+!4853 = distinct !DILexicalBlock(scope: !4845, file: !4579, line: 334, column: 9)
+!4854 = !DILocation(line: 335, column: 13, scope: !4853)
+!4855 = !DILocation(line: 335, column: 37, scope: !4853)
+!4856 = !DILocation(line: 336, column: 9, scope: !4853)
+!4857 = !{!"tdh_mem_sept_add.c:335"}
+!4858 = !DILocation(line: 337, column: 56, scope: !4846)
+!4859 = !DILocation(line: 337, column: 43, scope: !4846)
+!4860 = !DILocation(line: 337, column: 63, scope: !4846)
+!4861 = !DILocation(line: 337, column: 30, scope: !4846)
+!4862 = !DILocation(line: 337, column: 9, scope: !4846)
+!4863 = !DILocation(line: 337, column: 41, scope: !4846)
+!4864 = !DILocation(line: 338, column: 5, scope: !4846)
+!4865 = !{!"tdh_mem_sept_add.c:337"}
+!4866 = !DILocation(line: 330, column: 52, scope: !4841)
+!4867 = !DILocation(line: 330, column: 5, scope: !4841)
+!4868 = distinct !{!4868, !4843, !4869, !4870}
+!4869 = !DILocation(line: 338, column: 5, scope: !4836)
+!4870 = !{!"llvm.loop.mustprogress"}
+!4871 = !DILocation(line: 343, column: 30, scope: !4872)
+!4872 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 343, column: 9)
+!4873 = !DILocation(line: 343, column: 9, scope: !4872)
+!4874 = !DILocation(line: 343, column: 41, scope: !4872)
+!4875 = !{!"tdh_mem_sept_add.c:343"}
+!4876 = !DILocation(line: 343, column: 65, scope: !4872)
+!4877 = !DILocation(line: 343, column: 44, scope: !4872)
+!4878 = !DILocation(line: 343, column: 9, scope: !4578)
+!4879 = !DILocation(line: 346, column: 22, scope: !4880)
+!4880 = distinct !DILexicalBlock(scope: !4872, file: !4579, line: 344, column: 5)
+!4881 = !DILocation(line: 346, column: 20, scope: !4880)
+!4882 = !DILocation(line: 347, column: 9, scope: !4880)
+!4883 = !{!"tdh_mem_sept_add.c:346"}
+!4884 = !DILocation(line: 350, column: 48, scope: !4578)
+!4885 = !DILocation(line: 350, column: 12, scope: !4578)
+!4886 = !DILocation(line: 350, column: 25, scope: !4578)
+!4887 = !DILocation(line: 353, column: 18, scope: !4578)
+!4888 = !DILocation(line: 353, column: 16, scope: !4578)
+!4889 = !DILocation(line: 361, column: 9, scope: !4890)
+!4890 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 361, column: 9)
+!4891 = !DILocation(line: 361, column: 20, scope: !4890)
+!4892 = !DILocation(line: 361, column: 9, scope: !4578)
+!4893 = !{!"tdh_mem_sept_add.c:350"}
+!4894 = !DILocation(line: 364, column: 9, scope: !4895)
+!4895 = distinct !DILexicalBlock(scope: !4890, file: !4579, line: 362, column: 5)
+!4896 = !{!"tdh_mem_sept_add.c:364"}
+!4897 = !DILocation(line: 368, column: 48, scope: !4578)
+!4898 = !DILocation(line: 368, column: 18, scope: !4578)
+!4899 = !DILocation(line: 368, column: 16, scope: !4578)
+!4900 = !DILocation(line: 371, column: 9, scope: !4901)
+!4901 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 371, column: 9)
+!4902 = !DILocation(line: 371, column: 20, scope: !4901)
+!4903 = !DILocation(line: 371, column: 9, scope: !4578)
+!4904 = !{!"tdh_mem_sept_add.c:368"}
+!4905 = !DILocation(line: 374, column: 9, scope: !4906)
+!4906 = distinct !DILexicalBlock(scope: !4901, file: !4579, line: 372, column: 5)
+!4907 = !{!"tdh_mem_sept_add.c:374"}
+!4908 = !DILocation(line: 378, column: 55, scope: !4909)
+!4909 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 378, column: 9)
+!4910 = !DILocation(line: 378, column: 65, scope: !4909)
+!4911 = !DILocation(line: 378, column: 87, scope: !4909)
+!4912 = !DILocation(line: 378, column: 99, scope: !4909)
+!4913 = !DILocation(line: 378, column: 10, scope: !4909)
+!4914 = !DILocation(line: 378, column: 9, scope: !4578)
+!4915 = !{!"tdh_mem_sept_add.c:378"}
+!4916 = !DILocation(line: 381, column: 22, scope: !4917)
+!4917 = distinct !DILexicalBlock(scope: !4909, file: !4579, line: 379, column: 5)
+!4918 = !DILocation(line: 381, column: 20, scope: !4917)
+!4919 = !DILocation(line: 382, column: 9, scope: !4917)
+!4920 = !{!"tdh_mem_sept_add.c:381"}
+!4921 = !DILocation(line: 385, column: 16, scope: !4578)
+!4922 = !DILocation(line: 391, column: 55, scope: !4578)
+!4923 = !DILocation(line: 394, column: 55, scope: !4578)
+!4924 = !DILocation(line: 394, column: 64, scope: !4578)
+!4925 = !DILocation(line: 394, column: 86, scope: !4578)
+!4926 = !DILocation(line: 396, column: 56, scope: !4578)
+!4927 = !DILocation(line: 391, column: 18, scope: !4578)
+!4928 = !DILocation(line: 391, column: 16, scope: !4578)
+!4929 = !DILocation(line: 401, column: 9, scope: !4930)
+!4930 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 401, column: 9)
+!4931 = !DILocation(line: 401, column: 20, scope: !4930)
+!4932 = !DILocation(line: 401, column: 9, scope: !4578)
+!4933 = !{!"tdh_mem_sept_add.c:385"}
+!4934 = !DILocation(line: 403, column: 13, scope: !4935)
+!4935 = distinct !DILexicalBlock(scope: !4936, file: !4579, line: 403, column: 13)
+!4936 = distinct !DILexicalBlock(scope: !4930, file: !4579, line: 402, column: 5)
+!4937 = !DILocation(line: 403, column: 27, scope: !4935)
+!4938 = !DILocation(line: 403, column: 24, scope: !4935)
+!4939 = !DILocation(line: 403, column: 13, scope: !4936)
+!4940 = !{!"tdh_mem_sept_add.c:403"}
+!4941 = !DILocation(line: 406, column: 70, scope: !4942)
+!4942 = distinct !DILexicalBlock(scope: !4935, file: !4579, line: 404, column: 9)
+!4943 = !DILocation(line: 406, column: 88, scope: !4942)
+!4944 = !DILocation(line: 406, column: 13, scope: !4942)
+!4945 = !DILocation(line: 407, column: 9, scope: !4942)
+!4946 = !{!"tdh_mem_sept_add.c:406"}
+!4947 = !DILocation(line: 410, column: 9, scope: !4936)
+!4948 = !{!"tdh_mem_sept_add.c:410"}
+!4949 = !DILocation(line: 414, column: 41, scope: !4578)
+!4950 = !DILocation(line: 414, column: 18, scope: !4578)
+!4951 = !DILocation(line: 414, column: 16, scope: !4578)
+!4952 = !DILocation(line: 415, column: 24, scope: !4953)
+!4953 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 415, column: 9)
+!4954 = !DILocation(line: 415, column: 21, scope: !4953)
+!4955 = !DILocation(line: 415, column: 9, scope: !4578)
+!4956 = !{!"tdh_mem_sept_add.c:414"}
+!4957 = !DILocation(line: 417, column: 48, scope: !4958)
+!4958 = distinct !DILexicalBlock(scope: !4953, file: !4579, line: 416, column: 5)
+!4959 = !DILocation(line: 417, column: 22, scope: !4958)
+!4960 = !DILocation(line: 417, column: 20, scope: !4958)
+!4961 = !DILocation(line: 418, column: 66, scope: !4958)
+!4962 = !DILocation(line: 418, column: 84, scope: !4958)
+!4963 = !DILocation(line: 418, column: 9, scope: !4958)
+!4964 = !DILocation(line: 420, column: 9, scope: !4958)
+!4965 = !{!"tdh_mem_sept_add.c:417"}
+!4966 = !DILocation(line: 422, column: 23, scope: !4578)
+!4967 = !DILocation(line: 425, column: 29, scope: !4578)
+!4968 = !DILocation(line: 425, column: 28, scope: !4578)
+!4969 = !DILocation(line: 428, column: 10, scope: !4970)
+!4970 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 428, column: 9)
+!4971 = !DILocation(line: 428, column: 9, scope: !4578)
+!4972 = !{!"tdh_mem_sept_add.c:422"}
+!4973 = !DILocation(line: 431, column: 66, scope: !4974)
+!4974 = distinct !DILexicalBlock(scope: !4970, file: !4579, line: 429, column: 5)
+!4975 = !DILocation(line: 431, column: 84, scope: !4974)
+!4976 = !DILocation(line: 431, column: 9, scope: !4974)
+!4977 = !DILocation(line: 432, column: 22, scope: !4974)
+!4978 = !DILocation(line: 432, column: 20, scope: !4974)
+!4979 = !DILocation(line: 433, column: 9, scope: !4974)
+!4980 = !{!"tdh_mem_sept_add.c:431"}
+!4981 = !DILocation(line: 440, column: 34, scope: !4578)
+!4982 = !DILocation(line: 440, column: 50, scope: !4578)
+!4983 = !DILocation(line: 440, column: 59, scope: !4578)
+!4984 = !DILocation(line: 440, column: 73, scope: !4578)
+!4985 = !DILocation(line: 441, column: 34, scope: !4578)
+!4986 = !DILocation(line: 442, column: 34, scope: !4578)
+!4987 = !DILocation(line: 442, column: 62, scope: !4578)
+!4988 = !DILocation(line: 443, column: 55, scope: !4578)
+!4989 = !DILocation(line: 443, column: 34, scope: !4578)
+!4990 = !DILocation(line: 440, column: 18, scope: !4578)
+!4991 = !DILocation(line: 440, column: 16, scope: !4578)
+!4992 = !DILocation(line: 445, column: 9, scope: !4993)
+!4993 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 445, column: 9)
+!4994 = !DILocation(line: 445, column: 20, scope: !4993)
+!4995 = !DILocation(line: 445, column: 9, scope: !4578)
+!4996 = !{!"tdh_mem_sept_add.c:440"}
+!4997 = !DILocation(line: 447, column: 9, scope: !4998)
+!4998 = distinct !DILexicalBlock(scope: !4993, file: !4579, line: 446, column: 5)
+!4999 = !{!"tdh_mem_sept_add.c:447"}
+!5000 = !DILocation(line: 451, column: 9, scope: !5001)
+!5001 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 451, column: 9)
+!5002 = !DILocation(line: 451, column: 17, scope: !5001)
+!5003 = !DILocation(line: 451, column: 9, scope: !4578)
+!5004 = !{!"tdh_mem_sept_add.c:451"}
+!5005 = !DILocation(line: 453, column: 39, scope: !5006)
+!5006 = distinct !DILexicalBlock(scope: !5001, file: !4579, line: 452, column: 5)
+!5007 = !DILocation(line: 453, column: 48, scope: !5006)
+!5008 = !DILocation(line: 453, column: 58, scope: !5006)
+!5009 = !DILocation(line: 453, column: 72, scope: !5006)
+!5010 = !DILocation(line: 453, column: 104, scope: !5006)
+!5011 = !DILocation(line: 454, column: 39, scope: !5006)
+!5012 = !DILocation(line: 454, column: 67, scope: !5006)
+!5013 = !DILocation(line: 455, column: 39, scope: !5006)
+!5014 = !DILocation(line: 455, column: 81, scope: !5006)
+!5015 = !DILocation(line: 455, column: 60, scope: !5006)
+!5016 = !DILocation(line: 453, column: 22, scope: !5006)
+!5017 = !DILocation(line: 453, column: 20, scope: !5006)
+!5018 = !DILocation(line: 457, column: 13, scope: !5019)
+!5019 = distinct !DILexicalBlock(scope: !5006, file: !4579, line: 457, column: 13)
+!5020 = !DILocation(line: 457, column: 24, scope: !5019)
+!5021 = !DILocation(line: 457, column: 13, scope: !5006)
+!5022 = !{!"tdh_mem_sept_add.c:453"}
+!5023 = !DILocation(line: 459, column: 13, scope: !5024)
+!5024 = distinct !DILexicalBlock(scope: !5019, file: !4579, line: 458, column: 9)
+!5025 = !{!"tdh_mem_sept_add.c:459"}
+!5026 = !DILocation(line: 461, column: 5, scope: !5006)
+!5027 = !{!"tdh_mem_sept_add.c:461"}
+!5028 = !DILocation(line: 465, column: 38, scope: !4578)
+!5029 = !DILocation(line: 465, column: 47, scope: !4578)
+!5030 = !DILocation(line: 465, column: 64, scope: !4578)
+!5031 = !DILocation(line: 465, column: 78, scope: !4578)
+!5032 = !DILocation(line: 466, column: 38, scope: !4578)
+!5033 = !DILocation(line: 466, column: 66, scope: !4578)
+!5034 = !DILocation(line: 466, column: 87, scope: !4578)
+!5035 = !DILocation(line: 466, column: 97, scope: !4578)
+!5036 = !DILocation(line: 466, column: 111, scope: !4578)
+!5037 = !DILocation(line: 465, column: 18, scope: !4578)
+!5038 = !DILocation(line: 465, column: 16, scope: !4578)
+!5039 = !DILocation(line: 468, column: 9, scope: !5040)
+!5040 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 468, column: 9)
+!5041 = !DILocation(line: 468, column: 20, scope: !5040)
+!5042 = !DILocation(line: 468, column: 9, scope: !4578)
+!5043 = !{!"tdh_mem_sept_add.c:465"}
+!5044 = !DILocation(line: 470, column: 9, scope: !5045)
+!5045 = distinct !DILexicalBlock(scope: !5040, file: !4579, line: 469, column: 5)
+!5046 = !{!"tdh_mem_sept_add.c:470"}
+!5047 = !DILocation(line: 473, column: 16, scope: !4578)
+!5048 = !DILocation(line: 473, column: 5, scope: !4578)
+!5049 = !{!"tdh_mem_sept_add.c:473"}
+!5050 = !DILabel(scope: !4578, name: "EXIT", file: !4579, line: 475)
+!5051 = !DILocation(line: 475, column: 1, scope: !4578)
+!5052 = !DILocation(line: 477, column: 9, scope: !5053)
+!5053 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 477, column: 9)
+!5054 = !DILocation(line: 477, column: 17, scope: !5053)
+!5055 = !DILocation(line: 477, column: 9, scope: !4578)
+!5056 = !{!"tdh_mem_sept_add.c:475"}
+!5057 = !DILocation(line: 479, column: 40, scope: !5058)
+!5058 = distinct !DILexicalBlock(scope: !5053, file: !4579, line: 478, column: 5)
+!5059 = !DILocation(line: 479, column: 64, scope: !5058)
+!5060 = !DILocation(line: 479, column: 9, scope: !5058)
+!5061 = !DILocation(line: 479, column: 25, scope: !5058)
+!5062 = !DILocation(line: 479, column: 34, scope: !5058)
+!5063 = !DILocation(line: 479, column: 38, scope: !5058)
+!5064 = !DILocation(line: 480, column: 40, scope: !5058)
+!5065 = !DILocation(line: 480, column: 64, scope: !5058)
+!5066 = !DILocation(line: 480, column: 9, scope: !5058)
+!5067 = !DILocation(line: 480, column: 25, scope: !5058)
+!5068 = !DILocation(line: 480, column: 34, scope: !5058)
+!5069 = !DILocation(line: 480, column: 38, scope: !5058)
+!5070 = !DILocation(line: 481, column: 40, scope: !5058)
+!5071 = !DILocation(line: 481, column: 64, scope: !5058)
+!5072 = !DILocation(line: 481, column: 9, scope: !5058)
+!5073 = !DILocation(line: 481, column: 25, scope: !5058)
+!5074 = !DILocation(line: 481, column: 34, scope: !5058)
+!5075 = !DILocation(line: 481, column: 38, scope: !5058)
+!5076 = !DILocation(line: 482, column: 40, scope: !5058)
+!5077 = !DILocation(line: 482, column: 64, scope: !5058)
+!5078 = !DILocation(line: 482, column: 9, scope: !5058)
+!5079 = !DILocation(line: 482, column: 25, scope: !5058)
+!5080 = !DILocation(line: 482, column: 34, scope: !5058)
+!5081 = !DILocation(line: 482, column: 38, scope: !5058)
+!5082 = !DILocation(line: 483, column: 5, scope: !5058)
+!5083 = !{!"tdh_mem_sept_add.c:479"}
+!5084 = !DILocation(line: 477, column: 19, scope: !5053)
+!5085 = !{!"tdh_mem_sept_add.c:477"}
+!5086 = !DILabel(scope: !4578, name: "EXIT_NO_GPR_CHANGE", file: !4579, line: 485)
+!5087 = !DILocation(line: 485, column: 1, scope: !4578)
+!5088 = !DILocation(line: 489, column: 9, scope: !5089)
+!5089 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 489, column: 9)
+!5090 = !DILocation(line: 489, column: 9, scope: !4578)
+!5091 = !{!"tdh_mem_sept_add.c:485"}
+!5092 = !DILocation(line: 491, column: 27, scope: !5093)
+!5093 = distinct !DILexicalBlock(scope: !5089, file: !4579, line: 490, column: 5)
+!5094 = !DILocation(line: 491, column: 9, scope: !5093)
+!5095 = !DILocation(line: 492, column: 5, scope: !5093)
+!5096 = !{!"tdh_mem_sept_add.c:491"}
+!5097 = !DILocalVariable(name: "vm_id", scope: !5098, file: !4579, line: 494, type: !676)
+!5098 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 494, column: 5)
+!5099 = !DILocation(line: 494, column: 19, scope: !5098)
+!5100 = !DILocation(line: 494, column: 10, scope: !5098)
+!5101 = !{!"tdh_mem_sept_add.c:494"}
+!5102 = !DILocation(line: 494, column: 30, scope: !5103)
+!5103 = distinct !DILexicalBlock(scope: !5098, file: !4579, line: 494, column: 5)
+!5104 = !DILocation(line: 494, column: 36, scope: !5103)
+!5105 = !DILocation(line: 494, column: 5, scope: !5098)
+!5106 = !DILocation(line: 496, column: 35, scope: !5107)
+!5107 = distinct !DILexicalBlock(scope: !5108, file: !4579, line: 496, column: 13)
+!5108 = distinct !DILexicalBlock(scope: !5103, file: !4579, line: 495, column: 5)
+!5109 = !DILocation(line: 496, column: 13, scope: !5107)
+!5110 = !DILocation(line: 496, column: 13, scope: !5108)
+!5111 = !{!"tdh_mem_sept_add.c:496"}
+!5112 = !DILocation(line: 498, column: 53, scope: !5113)
+!5113 = distinct !DILexicalBlock(scope: !5107, file: !4579, line: 497, column: 9)
+!5114 = !DILocation(line: 498, column: 26, scope: !5113)
+!5115 = !DILocation(line: 498, column: 13, scope: !5113)
+!5116 = !DILocation(line: 499, column: 9, scope: !5113)
+!5117 = !{!"tdh_mem_sept_add.c:498"}
+!5118 = !DILocation(line: 501, column: 33, scope: !5119)
+!5119 = distinct !DILexicalBlock(scope: !5108, file: !4579, line: 501, column: 13)
+!5120 = !DILocation(line: 501, column: 13, scope: !5119)
+!5121 = !DILocation(line: 501, column: 40, scope: !5119)
+!5122 = !DILocation(line: 501, column: 13, scope: !5108)
+!5123 = !{!"tdh_mem_sept_add.c:501"}
+!5124 = !DILocation(line: 503, column: 41, scope: !5125)
+!5125 = distinct !DILexicalBlock(scope: !5119, file: !4579, line: 502, column: 9)
+!5126 = !DILocation(line: 503, column: 21, scope: !5125)
+!5127 = !DILocation(line: 503, column: 13, scope: !5125)
+!5128 = !DILocation(line: 504, column: 9, scope: !5125)
+!5129 = !{!"tdh_mem_sept_add.c:503"}
+!5130 = !DILocation(line: 505, column: 5, scope: !5108)
+!5131 = !{!"tdh_mem_sept_add.c:505"}
+!5132 = !DILocation(line: 494, column: 52, scope: !5103)
+!5133 = !DILocation(line: 494, column: 5, scope: !5103)
+!5134 = distinct !{!5134, !5105, !5135, !4870}
+!5135 = !DILocation(line: 505, column: 5, scope: !5098)
+!5136 = !DILocation(line: 507, column: 9, scope: !5137)
+!5137 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 507, column: 9)
+!5138 = !DILocation(line: 507, column: 9, scope: !4578)
+!5139 = !{!"tdh_mem_sept_add.c:507"}
+!5140 = !DILocation(line: 509, column: 36, scope: !5141)
+!5141 = distinct !DILexicalBlock(scope: !5137, file: !4579, line: 508, column: 5)
+!5142 = !DILocation(line: 509, column: 46, scope: !5141)
+!5143 = !DILocation(line: 509, column: 68, scope: !5141)
+!5144 = !DILocation(line: 509, column: 9, scope: !5141)
+!5145 = !DILocation(line: 510, column: 5, scope: !5141)
+!5146 = !{!"tdh_mem_sept_add.c:509"}
+!5147 = !DILocation(line: 512, column: 9, scope: !5148)
+!5148 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 512, column: 9)
+!5149 = !DILocation(line: 512, column: 18, scope: !5148)
+!5150 = !DILocation(line: 512, column: 9, scope: !4578)
+!5151 = !{!"tdh_mem_sept_add.c:512"}
+!5152 = !DILocation(line: 514, column: 36, scope: !5153)
+!5153 = distinct !DILexicalBlock(scope: !5148, file: !4579, line: 513, column: 5)
+!5154 = !DILocation(line: 514, column: 46, scope: !5153)
+!5155 = !DILocation(line: 514, column: 64, scope: !5153)
+!5156 = !DILocation(line: 514, column: 9, scope: !5153)
+!5157 = !DILocation(line: 515, column: 17, scope: !5153)
+!5158 = !DILocation(line: 515, column: 9, scope: !5153)
+!5159 = !DILocation(line: 516, column: 5, scope: !5153)
+!5160 = !{!"tdh_mem_sept_add.c:514"}
+!5161 = !DILocation(line: 518, column: 9, scope: !5162)
+!5162 = distinct !DILexicalBlock(scope: !4578, file: !4579, line: 518, column: 9)
+!5163 = !DILocation(line: 518, column: 9, scope: !4578)
+!5164 = !{!"tdh_mem_sept_add.c:518"}
+!5165 = !DILocation(line: 520, column: 9, scope: !5166)
+!5166 = distinct !DILexicalBlock(scope: !5162, file: !4579, line: 519, column: 5)
+!5167 = !DILocation(line: 521, column: 17, scope: !5166)
+!5168 = !DILocation(line: 521, column: 9, scope: !5166)
+!5169 = !DILocation(line: 522, column: 5, scope: !5166)
+!5170 = !{!"tdh_mem_sept_add.c:520"}
+!5171 = !DILocation(line: 524, column: 12, scope: !4578)
+!5172 = !DILocation(line: 524, column: 5, scope: !4578)
+!5173 = !{!"tdh_mem_sept_add.c:524"}

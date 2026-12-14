@@ -1,4 +1,4 @@
-; ModuleID = 'bin/llvm-ir/tdx-linked.ll'
+; ModuleID = 'bin/llvm-ir/api-functions/tdh_phymem_page_wbinvd.ll'
 source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -94,44 +94,44 @@ define hidden i64 @tdh_phymem_page_wbinvd(i64 noundef %0) #1 !dbg !3326 {
   store i64 %24, ptr %9, align 8, !dbg !3500
   %25 = load i64, ptr %9, align 8, !dbg !3501
   %26 = icmp ne i64 %25, 0, !dbg !3503
-  br i1 %26, label %27, label %28, !dbg !3504
+  br i1 %26, label %27, label %28, !dbg !3504, !cfg.source !3505
 
 27:                                               ; preds = %1
-  br label %34, !dbg !3505
+  br label %34, !dbg !3506, !cfg.source !3508
 
 28:                                               ; preds = %1
-  %29 = load ptr, ptr %3, align 8, !dbg !3507
-  %30 = load i16, ptr %7, align 2, !dbg !3508
-  %31 = call ptr @map_pa_with_hkid.1016(ptr noundef %29, i16 noundef zeroext %30, i32 noundef 0) #2, !dbg !3509
-  store ptr %31, ptr %4, align 8, !dbg !3510
-  %32 = load ptr, ptr %4, align 8, !dbg !3511
-  %33 = ptrtoint ptr %32 to i64, !dbg !3512
-  call void @invalidate_cache_lines(i64 noundef %33, i64 noundef 4096) #2, !dbg !3513
-  br label %34, !dbg !3513
+  %29 = load ptr, ptr %3, align 8, !dbg !3509
+  %30 = load i16, ptr %7, align 2, !dbg !3510
+  %31 = call ptr @map_pa_with_hkid.1016(ptr noundef %29, i16 noundef zeroext %30, i32 noundef 0) #2, !dbg !3511
+  store ptr %31, ptr %4, align 8, !dbg !3512
+  %32 = load ptr, ptr %4, align 8, !dbg !3513
+  %33 = ptrtoint ptr %32 to i64, !dbg !3514
+  call void @invalidate_cache_lines(i64 noundef %33, i64 noundef 4096) #2, !dbg !3515
+  br label %34, !dbg !3515, !cfg.source !3516
 
 34:                                               ; preds = %28, %27
-  call void @llvm.dbg.label(metadata !3514), !dbg !3515
-  %35 = load i8, ptr %6, align 1, !dbg !3516
-  %36 = icmp ne i8 %35, 0, !dbg !3516
-  br i1 %36, label %37, label %43, !dbg !3518
+  call void @llvm.dbg.label(metadata !3517), !dbg !3518
+  %35 = load i8, ptr %6, align 1, !dbg !3519
+  %36 = icmp ne i8 %35, 0, !dbg !3519
+  br i1 %36, label %37, label %43, !dbg !3521, !cfg.source !3522
 
 37:                                               ; preds = %34
-  call void @pamt_unwalk(ptr noundef %5) #2, !dbg !3519
-  %38 = load ptr, ptr %4, align 8, !dbg !3521
-  %39 = icmp ne ptr %38, null, !dbg !3523
-  br i1 %39, label %40, label %42, !dbg !3524
+  call void @pamt_unwalk(ptr noundef %5) #2, !dbg !3523
+  %38 = load ptr, ptr %4, align 8, !dbg !3525
+  %39 = icmp ne ptr %38, null, !dbg !3527
+  br i1 %39, label %40, label %42, !dbg !3528, !cfg.source !3529
 
 40:                                               ; preds = %37
-  %41 = load ptr, ptr %4, align 8, !dbg !3525
-  call void @free_la(ptr noundef %41) #2, !dbg !3527
-  br label %42, !dbg !3528
+  %41 = load ptr, ptr %4, align 8, !dbg !3530
+  call void @free_la(ptr noundef %41) #2, !dbg !3532
+  br label %42, !dbg !3533, !cfg.source !3534
 
 42:                                               ; preds = %40, %37
-  br label %43, !dbg !3529
+  br label %43, !dbg !3535, !cfg.source !3536
 
 43:                                               ; preds = %42, %34
-  %44 = load i64, ptr %9, align 8, !dbg !3530
-  ret i64 %44, !dbg !3531
+  %44 = load i64, ptr %9, align 8, !dbg !3537
+  ret i64 %44, !dbg !3538, !cfg.source !3539
 }
 
 ; Function Attrs: noinline nounwind optnone sspstrong uwtable
@@ -3659,30 +3659,38 @@ attributes #2 = { "no-builtin-memset" }
 !3502 = distinct !DILexicalBlock(scope: !3326, file: !3327, line: 66, column: 9)
 !3503 = !DILocation(line: 66, column: 20, scope: !3502)
 !3504 = !DILocation(line: 66, column: 9, scope: !3326)
-!3505 = !DILocation(line: 69, column: 9, scope: !3506)
-!3506 = distinct !DILexicalBlock(scope: !3502, file: !3327, line: 67, column: 5)
-!3507 = !DILocation(line: 75, column: 55, scope: !3326)
-!3508 = !DILocation(line: 75, column: 65, scope: !3326)
-!3509 = !DILocation(line: 75, column: 23, scope: !3326)
-!3510 = !DILocation(line: 75, column: 21, scope: !3326)
-!3511 = !DILocation(line: 78, column: 38, scope: !3326)
-!3512 = !DILocation(line: 78, column: 28, scope: !3326)
-!3513 = !DILocation(line: 78, column: 5, scope: !3326)
-!3514 = !DILabel(scope: !3326, name: "EXIT", file: !3327, line: 80)
-!3515 = !DILocation(line: 80, column: 1, scope: !3326)
-!3516 = !DILocation(line: 82, column: 9, scope: !3517)
-!3517 = distinct !DILexicalBlock(scope: !3326, file: !3327, line: 82, column: 9)
-!3518 = !DILocation(line: 82, column: 9, scope: !3326)
-!3519 = !DILocation(line: 84, column: 9, scope: !3520)
-!3520 = distinct !DILexicalBlock(scope: !3517, file: !3327, line: 83, column: 5)
-!3521 = !DILocation(line: 86, column: 13, scope: !3522)
-!3522 = distinct !DILexicalBlock(scope: !3520, file: !3327, line: 86, column: 13)
-!3523 = !DILocation(line: 86, column: 29, scope: !3522)
-!3524 = !DILocation(line: 86, column: 13, scope: !3520)
-!3525 = !DILocation(line: 88, column: 21, scope: !3526)
-!3526 = distinct !DILexicalBlock(scope: !3522, file: !3327, line: 87, column: 9)
-!3527 = !DILocation(line: 88, column: 13, scope: !3526)
-!3528 = !DILocation(line: 89, column: 9, scope: !3526)
-!3529 = !DILocation(line: 90, column: 5, scope: !3520)
-!3530 = !DILocation(line: 91, column: 12, scope: !3326)
-!3531 = !DILocation(line: 91, column: 5, scope: !3326)
+!3505 = !{!"tdh_phymem_page_wbinvd.c:38"}
+!3506 = !DILocation(line: 69, column: 9, scope: !3507)
+!3507 = distinct !DILexicalBlock(scope: !3502, file: !3327, line: 67, column: 5)
+!3508 = !{!"tdh_phymem_page_wbinvd.c:69"}
+!3509 = !DILocation(line: 75, column: 55, scope: !3326)
+!3510 = !DILocation(line: 75, column: 65, scope: !3326)
+!3511 = !DILocation(line: 75, column: 23, scope: !3326)
+!3512 = !DILocation(line: 75, column: 21, scope: !3326)
+!3513 = !DILocation(line: 78, column: 38, scope: !3326)
+!3514 = !DILocation(line: 78, column: 28, scope: !3326)
+!3515 = !DILocation(line: 78, column: 5, scope: !3326)
+!3516 = !{!"tdh_phymem_page_wbinvd.c:75"}
+!3517 = !DILabel(scope: !3326, name: "EXIT", file: !3327, line: 80)
+!3518 = !DILocation(line: 80, column: 1, scope: !3326)
+!3519 = !DILocation(line: 82, column: 9, scope: !3520)
+!3520 = distinct !DILexicalBlock(scope: !3326, file: !3327, line: 82, column: 9)
+!3521 = !DILocation(line: 82, column: 9, scope: !3326)
+!3522 = !{!"tdh_phymem_page_wbinvd.c:80"}
+!3523 = !DILocation(line: 84, column: 9, scope: !3524)
+!3524 = distinct !DILexicalBlock(scope: !3520, file: !3327, line: 83, column: 5)
+!3525 = !DILocation(line: 86, column: 13, scope: !3526)
+!3526 = distinct !DILexicalBlock(scope: !3524, file: !3327, line: 86, column: 13)
+!3527 = !DILocation(line: 86, column: 29, scope: !3526)
+!3528 = !DILocation(line: 86, column: 13, scope: !3524)
+!3529 = !{!"tdh_phymem_page_wbinvd.c:84"}
+!3530 = !DILocation(line: 88, column: 21, scope: !3531)
+!3531 = distinct !DILexicalBlock(scope: !3526, file: !3327, line: 87, column: 9)
+!3532 = !DILocation(line: 88, column: 13, scope: !3531)
+!3533 = !DILocation(line: 89, column: 9, scope: !3531)
+!3534 = !{!"tdh_phymem_page_wbinvd.c:88"}
+!3535 = !DILocation(line: 90, column: 5, scope: !3524)
+!3536 = !{!"tdh_phymem_page_wbinvd.c:90"}
+!3537 = !DILocation(line: 91, column: 12, scope: !3326)
+!3538 = !DILocation(line: 91, column: 5, scope: !3326)
+!3539 = !{!"tdh_phymem_page_wbinvd.c:91"}

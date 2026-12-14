@@ -48,6 +48,7 @@ RUN if [ -f /etc/apt/sources.list ]; then sed -i 's|http://ports.ubuntu.com/ubun
     lld \
     llvm \
     llvm-18-dev \
+    graphviz \
     cmake \
     ninja-build \
     python3 \

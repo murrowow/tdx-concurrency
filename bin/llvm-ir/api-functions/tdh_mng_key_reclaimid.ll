@@ -1,4 +1,4 @@
-; ModuleID = 'bin/llvm-ir/tdx-linked.ll'
+; ModuleID = 'bin/llvm-ir/api-functions/tdh_mng_key_reclaimid.ll'
 source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -12,7 +12,7 @@ define hidden i64 @tdh_mng_key_reclaimid(i64 noundef %0) #1 !dbg !2642 {
   store i64 %0, ptr %2, align 8
   call void @llvm.dbg.declare(metadata ptr %2, metadata !2648, metadata !DIExpression()), !dbg !2649
   %3 = load i64, ptr %2, align 8, !dbg !2650
-  ret i64 0, !dbg !2651
+  ret i64 0, !dbg !2651, !cfg.source !2652
 }
 
 attributes #0 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
@@ -2674,3 +2674,4 @@ attributes #1 = { noinline nounwind optnone sspstrong uwtable "disable-tail-call
 !2649 = !DILocation(line: 39, column: 47, scope: !2642)
 !2650 = !DILocation(line: 44, column: 5, scope: !2642)
 !2651 = !DILocation(line: 46, column: 5, scope: !2642)
+!2652 = !{!"tdh_mng_key_reclaimid.c:39"}

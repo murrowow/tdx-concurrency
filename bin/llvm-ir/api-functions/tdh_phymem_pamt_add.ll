@@ -1,4 +1,4 @@
-; ModuleID = 'bin/llvm-ir/tdx-linked.ll'
+; ModuleID = 'bin/llvm-ir/api-functions/tdh_phymem_pamt_add.ll'
 source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -116,405 +116,405 @@ define hidden i64 @tdh_phymem_pamt_add(i64 %0, i64 noundef %1, i64 noundef %2) #
   %26 = getelementptr inbounds %struct.tdx_module_global_s, ptr %25, i32 0, i32 87, !dbg !3520
   %27 = load i8, ptr %26, align 1024, !dbg !3520
   %28 = icmp ne i8 %27, 0, !dbg !3518
-  br i1 %28, label %31, label %29, !dbg !3521
+  br i1 %28, label %31, label %29, !dbg !3521, !cfg.source !3522
 
 29:                                               ; preds = %3
-  %30 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 0) #3, !dbg !3522
-  store i64 %30, ptr %15, align 8, !dbg !3524
-  br label %273, !dbg !3525
+  %30 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 0) #3, !dbg !3523
+  store i64 %30, ptr %15, align 8, !dbg !3525
+  br label %273, !dbg !3526, !cfg.source !3527
 
 31:                                               ; preds = %3
-  %32 = load i64, ptr %4, align 1, !dbg !3526
-  %33 = and i64 %32, 7, !dbg !3526
-  %34 = trunc i64 %33 to i32, !dbg !3528
-  %35 = icmp ne i32 %34, 1, !dbg !3529
-  br i1 %35, label %58, label %36, !dbg !3530
+  %32 = load i64, ptr %4, align 1, !dbg !3528
+  %33 = and i64 %32, 7, !dbg !3528
+  %34 = trunc i64 %33 to i32, !dbg !3530
+  %35 = icmp ne i32 %34, 1, !dbg !3531
+  br i1 %35, label %58, label %36, !dbg !3532, !cfg.source !3533
 
 36:                                               ; preds = %31
-  %37 = load i64, ptr %4, align 1, !dbg !3531
-  %38 = lshr i64 %37, 3, !dbg !3531
-  %39 = and i64 %38, 511, !dbg !3531
-  %40 = trunc i64 %39 to i32, !dbg !3532
-  %41 = icmp ne i32 %40, 0, !dbg !3532
-  br i1 %41, label %58, label %42, !dbg !3533
+  %37 = load i64, ptr %4, align 1, !dbg !3534
+  %38 = lshr i64 %37, 3, !dbg !3534
+  %39 = and i64 %38, 511, !dbg !3534
+  %40 = trunc i64 %39 to i32, !dbg !3535
+  %41 = icmp ne i32 %40, 0, !dbg !3535
+  br i1 %41, label %58, label %42, !dbg !3536, !cfg.source !3533
 
 42:                                               ; preds = %36
-  %43 = getelementptr inbounds %union.pa_u, ptr %7, i32 0, i32 0, !dbg !3534
-  %44 = getelementptr inbounds %struct.anon.47, ptr %43, i32 0, i32 0, !dbg !3534
-  %45 = load i64, ptr %44, align 8, !dbg !3534
-  %46 = call zeroext i16 @get_hkid_from_pa.1024(i64 %45) #3, !dbg !3534
-  %47 = zext i16 %46 to i32, !dbg !3534
-  %48 = icmp ne i32 %47, 0, !dbg !3535
-  br i1 %48, label %58, label %49, !dbg !3536
+  %43 = getelementptr inbounds %union.pa_u, ptr %7, i32 0, i32 0, !dbg !3537
+  %44 = getelementptr inbounds %struct.anon.47, ptr %43, i32 0, i32 0, !dbg !3537
+  %45 = load i64, ptr %44, align 8, !dbg !3537
+  %46 = call zeroext i16 @get_hkid_from_pa.1024(i64 %45) #3, !dbg !3537
+  %47 = zext i16 %46 to i32, !dbg !3537
+  %48 = icmp ne i32 %47, 0, !dbg !3538
+  br i1 %48, label %58, label %49, !dbg !3539, !cfg.source !3533
 
 49:                                               ; preds = %42
-  %50 = load i64, ptr %4, align 1, !dbg !3537
-  %51 = lshr i64 %50, 52, !dbg !3537
-  %52 = trunc i64 %51 to i32, !dbg !3538
-  %53 = icmp ne i32 %52, 0, !dbg !3538
-  br i1 %53, label %58, label %54, !dbg !3539
+  %50 = load i64, ptr %4, align 1, !dbg !3540
+  %51 = lshr i64 %50, 52, !dbg !3540
+  %52 = trunc i64 %51 to i32, !dbg !3541
+  %53 = icmp ne i32 %52, 0, !dbg !3541
+  br i1 %53, label %58, label %54, !dbg !3542, !cfg.source !3543
 
 54:                                               ; preds = %49
-  %55 = load i64, ptr %7, align 8, !dbg !3540
-  %56 = call zeroext i8 @is_addr_aligned_pwr_of_2.1025(i64 noundef %55, i64 noundef 2097152) #3, !dbg !3541
-  %57 = icmp ne i8 %56, 0, !dbg !3541
-  br i1 %57, label %60, label %58, !dbg !3542
+  %55 = load i64, ptr %7, align 8, !dbg !3544
+  %56 = call zeroext i8 @is_addr_aligned_pwr_of_2.1025(i64 noundef %55, i64 noundef 2097152) #3, !dbg !3545
+  %57 = icmp ne i8 %56, 0, !dbg !3545
+  br i1 %57, label %60, label %58, !dbg !3546, !cfg.source !3543
 
 58:                                               ; preds = %54, %49, %42, %36, %31
-  %59 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 1) #3, !dbg !3543
-  store i64 %59, ptr %15, align 8, !dbg !3545
-  br label %273, !dbg !3546
+  %59 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 1) #3, !dbg !3547
+  store i64 %59, ptr %15, align 8, !dbg !3549
+  br label %273, !dbg !3550, !cfg.source !3551
 
 60:                                               ; preds = %54
-  %61 = getelementptr inbounds %union.pa_u, ptr %8, i32 0, i32 0, !dbg !3547
-  %62 = getelementptr inbounds %struct.anon.47, ptr %61, i32 0, i32 0, !dbg !3547
-  %63 = load i64, ptr %62, align 8, !dbg !3547
-  %64 = call zeroext i16 @get_hkid_from_pa.1024(i64 %63) #3, !dbg !3547
-  %65 = zext i16 %64 to i32, !dbg !3547
-  %66 = icmp ne i32 %65, 0, !dbg !3549
-  br i1 %66, label %75, label %67, !dbg !3550
+  %61 = getelementptr inbounds %union.pa_u, ptr %8, i32 0, i32 0, !dbg !3552
+  %62 = getelementptr inbounds %struct.anon.47, ptr %61, i32 0, i32 0, !dbg !3552
+  %63 = load i64, ptr %62, align 8, !dbg !3552
+  %64 = call zeroext i16 @get_hkid_from_pa.1024(i64 %63) #3, !dbg !3552
+  %65 = zext i16 %64 to i32, !dbg !3552
+  %66 = icmp ne i32 %65, 0, !dbg !3554
+  br i1 %66, label %75, label %67, !dbg !3555, !cfg.source !3556
 
 67:                                               ; preds = %60
-  %68 = load i64, ptr %8, align 8, !dbg !3551
-  %69 = call zeroext i8 @is_addr_aligned_pwr_of_2.1025(i64 noundef %68, i64 noundef 4096) #3, !dbg !3552
-  %70 = icmp ne i8 %69, 0, !dbg !3552
-  br i1 %70, label %71, label %75, !dbg !3553
+  %68 = load i64, ptr %8, align 8, !dbg !3557
+  %69 = call zeroext i8 @is_addr_aligned_pwr_of_2.1025(i64 noundef %68, i64 noundef 4096) #3, !dbg !3558
+  %70 = icmp ne i8 %69, 0, !dbg !3558
+  br i1 %70, label %71, label %75, !dbg !3559, !cfg.source !3556
 
 71:                                               ; preds = %67
-  %72 = load i64, ptr %8, align 8, !dbg !3554
-  %73 = call zeroext i8 @is_pa_smaller_than_max_pa.1026(i64 noundef %72) #3, !dbg !3555
-  %74 = icmp ne i8 %73, 0, !dbg !3555
-  br i1 %74, label %77, label %75, !dbg !3556
+  %72 = load i64, ptr %8, align 8, !dbg !3560
+  %73 = call zeroext i8 @is_pa_smaller_than_max_pa.1026(i64 noundef %72) #3, !dbg !3561
+  %74 = icmp ne i8 %73, 0, !dbg !3561
+  br i1 %74, label %77, label %75, !dbg !3562, !cfg.source !3563
 
 75:                                               ; preds = %71, %67, %60
-  %76 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 2) #3, !dbg !3557
-  store i64 %76, ptr %15, align 8, !dbg !3559
-  br label %273, !dbg !3560
+  %76 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 2) #3, !dbg !3564
+  store i64 %76, ptr %15, align 8, !dbg !3566
+  br label %273, !dbg !3567, !cfg.source !3568
 
 77:                                               ; preds = %71
-  %78 = getelementptr inbounds %union.pa_u, ptr %8, i32 0, i32 0, !dbg !3561
-  %79 = getelementptr inbounds %struct.anon.47, ptr %78, i32 0, i32 0, !dbg !3561
-  %80 = load i64, ptr %79, align 8, !dbg !3561
-  %81 = call zeroext i8 @pamt_get_block(i64 %80, ptr noundef %11) #3, !dbg !3561
-  %82 = icmp ne i8 %81, 0, !dbg !3561
-  br i1 %82, label %85, label %83, !dbg !3563
+  %78 = getelementptr inbounds %union.pa_u, ptr %8, i32 0, i32 0, !dbg !3569
+  %79 = getelementptr inbounds %struct.anon.47, ptr %78, i32 0, i32 0, !dbg !3569
+  %80 = load i64, ptr %79, align 8, !dbg !3569
+  %81 = call zeroext i8 @pamt_get_block(i64 %80, ptr noundef %11) #3, !dbg !3569
+  %82 = icmp ne i8 %81, 0, !dbg !3569
+  br i1 %82, label %85, label %83, !dbg !3571, !cfg.source !3572
 
 83:                                               ; preds = %77
-  %84 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684914620792832, i64 noundef 2) #3, !dbg !3564
-  store i64 %84, ptr %15, align 8, !dbg !3566
-  br label %273, !dbg !3567
+  %84 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684914620792832, i64 noundef 2) #3, !dbg !3573
+  store i64 %84, ptr %15, align 8, !dbg !3575
+  br label %273, !dbg !3576, !cfg.source !3577
 
 85:                                               ; preds = %77
-  %86 = getelementptr inbounds %union.pa_u, ptr %9, i32 0, i32 0, !dbg !3568
-  %87 = getelementptr inbounds %struct.anon.47, ptr %86, i32 0, i32 0, !dbg !3568
-  %88 = load i64, ptr %87, align 8, !dbg !3568
-  %89 = call zeroext i16 @get_hkid_from_pa.1024(i64 %88) #3, !dbg !3568
-  %90 = zext i16 %89 to i32, !dbg !3568
-  %91 = icmp ne i32 %90, 0, !dbg !3570
-  br i1 %91, label %100, label %92, !dbg !3571
+  %86 = getelementptr inbounds %union.pa_u, ptr %9, i32 0, i32 0, !dbg !3578
+  %87 = getelementptr inbounds %struct.anon.47, ptr %86, i32 0, i32 0, !dbg !3578
+  %88 = load i64, ptr %87, align 8, !dbg !3578
+  %89 = call zeroext i16 @get_hkid_from_pa.1024(i64 %88) #3, !dbg !3578
+  %90 = zext i16 %89 to i32, !dbg !3578
+  %91 = icmp ne i32 %90, 0, !dbg !3580
+  br i1 %91, label %100, label %92, !dbg !3581, !cfg.source !3582
 
 92:                                               ; preds = %85
-  %93 = load i64, ptr %9, align 8, !dbg !3572
-  %94 = call zeroext i8 @is_addr_aligned_pwr_of_2.1025(i64 noundef %93, i64 noundef 4096) #3, !dbg !3573
-  %95 = icmp ne i8 %94, 0, !dbg !3573
-  br i1 %95, label %96, label %100, !dbg !3574
+  %93 = load i64, ptr %9, align 8, !dbg !3583
+  %94 = call zeroext i8 @is_addr_aligned_pwr_of_2.1025(i64 noundef %93, i64 noundef 4096) #3, !dbg !3584
+  %95 = icmp ne i8 %94, 0, !dbg !3584
+  br i1 %95, label %96, label %100, !dbg !3585, !cfg.source !3582
 
 96:                                               ; preds = %92
-  %97 = load i64, ptr %9, align 8, !dbg !3575
-  %98 = call zeroext i8 @is_pa_smaller_than_max_pa.1026(i64 noundef %97) #3, !dbg !3576
-  %99 = icmp ne i8 %98, 0, !dbg !3576
-  br i1 %99, label %102, label %100, !dbg !3577
+  %97 = load i64, ptr %9, align 8, !dbg !3586
+  %98 = call zeroext i8 @is_pa_smaller_than_max_pa.1026(i64 noundef %97) #3, !dbg !3587
+  %99 = icmp ne i8 %98, 0, !dbg !3587
+  br i1 %99, label %102, label %100, !dbg !3588, !cfg.source !3589
 
 100:                                              ; preds = %96, %92, %85
-  %101 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 8) #3, !dbg !3578
-  store i64 %101, ptr %15, align 8, !dbg !3580
-  br label %273, !dbg !3581
+  %101 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684918915760128, i64 noundef 8) #3, !dbg !3590
+  store i64 %101, ptr %15, align 8, !dbg !3592
+  br label %273, !dbg !3593, !cfg.source !3594
 
 102:                                              ; preds = %96
-  %103 = getelementptr inbounds %union.pa_u, ptr %9, i32 0, i32 0, !dbg !3582
-  %104 = getelementptr inbounds %struct.anon.47, ptr %103, i32 0, i32 0, !dbg !3582
-  %105 = load i64, ptr %104, align 8, !dbg !3582
-  %106 = call zeroext i8 @pamt_get_block(i64 %105, ptr noundef %12) #3, !dbg !3582
-  %107 = icmp ne i8 %106, 0, !dbg !3582
-  br i1 %107, label %110, label %108, !dbg !3584
+  %103 = getelementptr inbounds %union.pa_u, ptr %9, i32 0, i32 0, !dbg !3595
+  %104 = getelementptr inbounds %struct.anon.47, ptr %103, i32 0, i32 0, !dbg !3595
+  %105 = load i64, ptr %104, align 8, !dbg !3595
+  %106 = call zeroext i8 @pamt_get_block(i64 %105, ptr noundef %12) #3, !dbg !3595
+  %107 = icmp ne i8 %106, 0, !dbg !3595
+  br i1 %107, label %110, label %108, !dbg !3597, !cfg.source !3598
 
 108:                                              ; preds = %102
-  %109 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684914620792832, i64 noundef 8) #3, !dbg !3585
-  store i64 %109, ptr %15, align 8, !dbg !3587
-  br label %273, !dbg !3588
+  %109 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684914620792832, i64 noundef 8) #3, !dbg !3599
+  store i64 %109, ptr %15, align 8, !dbg !3601
+  br label %273, !dbg !3602, !cfg.source !3603
 
 110:                                              ; preds = %102
-  call void @llvm.dbg.declare(metadata ptr %16, metadata !3589, metadata !DIExpression()), !dbg !3590
-  %111 = getelementptr inbounds %union.pa_u, ptr %7, i32 0, i32 0, !dbg !3591
-  %112 = getelementptr inbounds %struct.anon.47, ptr %111, i32 0, i32 0, !dbg !3591
-  %113 = load i64, ptr %112, align 8, !dbg !3591
-  %114 = call zeroext i8 @pamt_get_block(i64 %113, ptr noundef %16) #3, !dbg !3591
-  %115 = icmp ne i8 %114, 0, !dbg !3591
-  br i1 %115, label %118, label %116, !dbg !3593
+  call void @llvm.dbg.declare(metadata ptr %16, metadata !3604, metadata !DIExpression()), !dbg !3605
+  %111 = getelementptr inbounds %union.pa_u, ptr %7, i32 0, i32 0, !dbg !3606
+  %112 = getelementptr inbounds %struct.anon.47, ptr %111, i32 0, i32 0, !dbg !3606
+  %113 = load i64, ptr %112, align 8, !dbg !3606
+  %114 = call zeroext i8 @pamt_get_block(i64 %113, ptr noundef %16) #3, !dbg !3606
+  %115 = icmp ne i8 %114, 0, !dbg !3606
+  br i1 %115, label %118, label %116, !dbg !3608, !cfg.source !3609
 
 116:                                              ; preds = %110
-  %117 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684914620792832, i64 noundef 1) #3, !dbg !3594
-  store i64 %117, ptr %15, align 8, !dbg !3596
-  br label %273, !dbg !3597
+  %117 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611684914620792832, i64 noundef 1) #3, !dbg !3610
+  store i64 %117, ptr %15, align 8, !dbg !3612
+  br label %273, !dbg !3613, !cfg.source !3614
 
 118:                                              ; preds = %110
-  %119 = getelementptr inbounds %union.pa_u, ptr %7, i32 0, i32 0, !dbg !3598
-  %120 = getelementptr inbounds %struct.anon.47, ptr %119, i32 0, i32 0, !dbg !3598
-  %121 = load i64, ptr %120, align 8, !dbg !3598
-  %122 = call i64 @pamt_walk(i64 %121, ptr noundef byval(%struct.pamt_block_s) align 8 %16, i32 noundef 2, i32 noundef 1, i8 noundef zeroext 1, i8 noundef zeroext 0, ptr noundef %10) #3, !dbg !3598
-  store i64 %122, ptr %15, align 8, !dbg !3599
-  %123 = load i64, ptr %15, align 8, !dbg !3600
-  %124 = icmp ne i64 %123, 0, !dbg !3602
-  br i1 %124, label %125, label %128, !dbg !3603
+  %119 = getelementptr inbounds %union.pa_u, ptr %7, i32 0, i32 0, !dbg !3615
+  %120 = getelementptr inbounds %struct.anon.47, ptr %119, i32 0, i32 0, !dbg !3615
+  %121 = load i64, ptr %120, align 8, !dbg !3615
+  %122 = call i64 @pamt_walk(i64 %121, ptr noundef byval(%struct.pamt_block_s) align 8 %16, i32 noundef 2, i32 noundef 1, i8 noundef zeroext 1, i8 noundef zeroext 0, ptr noundef %10) #3, !dbg !3615
+  store i64 %122, ptr %15, align 8, !dbg !3616
+  %123 = load i64, ptr %15, align 8, !dbg !3617
+  %124 = icmp ne i64 %123, 0, !dbg !3619
+  br i1 %124, label %125, label %128, !dbg !3620, !cfg.source !3621
 
 125:                                              ; preds = %118
-  %126 = load i64, ptr %15, align 8, !dbg !3604
-  %127 = call i64 @api_error_with_operand_id.1023(i64 noundef %126, i64 noundef 1) #3, !dbg !3606
-  store i64 %127, ptr %15, align 8, !dbg !3607
-  br label %273, !dbg !3608
+  %126 = load i64, ptr %15, align 8, !dbg !3622
+  %127 = call i64 @api_error_with_operand_id.1023(i64 noundef %126, i64 noundef 1) #3, !dbg !3624
+  store i64 %127, ptr %15, align 8, !dbg !3625
+  br label %273, !dbg !3626, !cfg.source !3627
 
 128:                                              ; preds = %118
-  call void @llvm.dbg.declare(metadata ptr %17, metadata !3609, metadata !DIExpression()), !dbg !3610
-  %129 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %10, i32 0, i32 4, !dbg !3611
-  %130 = load ptr, ptr %129, align 8, !dbg !3611
-  store ptr %130, ptr %17, align 8, !dbg !3610
-  %131 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %10, i32 0, i32 1, !dbg !3612
-  %132 = load i32, ptr %131, align 4, !dbg !3612
-  %133 = icmp ne i32 %132, 1, !dbg !3614
-  br i1 %133, label %142, label %134, !dbg !3615
+  call void @llvm.dbg.declare(metadata ptr %17, metadata !3628, metadata !DIExpression()), !dbg !3629
+  %129 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %10, i32 0, i32 4, !dbg !3630
+  %130 = load ptr, ptr %129, align 8, !dbg !3630
+  store ptr %130, ptr %17, align 8, !dbg !3629
+  %131 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %10, i32 0, i32 1, !dbg !3631
+  %132 = load i32, ptr %131, align 4, !dbg !3631
+  %133 = icmp ne i32 %132, 1, !dbg !3633
+  br i1 %133, label %142, label %134, !dbg !3634, !cfg.source !3635
 
 134:                                              ; preds = %128
-  %135 = load ptr, ptr %17, align 8, !dbg !3616
-  %136 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %135, i32 0, i32 0, !dbg !3617
-  %137 = getelementptr inbounds %struct.anon.44, ptr %136, i32 0, i32 1, !dbg !3617
-  %138 = load i48, ptr %137, align 2, !dbg !3617
-  %139 = and i48 %138, 31, !dbg !3617
-  %140 = trunc i48 %139 to i32, !dbg !3617
-  %141 = icmp ne i32 %140, 0, !dbg !3618
-  br i1 %141, label %142, label %144, !dbg !3619
+  %135 = load ptr, ptr %17, align 8, !dbg !3636
+  %136 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %135, i32 0, i32 0, !dbg !3637
+  %137 = getelementptr inbounds %struct.anon.44, ptr %136, i32 0, i32 1, !dbg !3637
+  %138 = load i48, ptr %137, align 2, !dbg !3637
+  %139 = and i48 %138, 31, !dbg !3637
+  %140 = trunc i48 %139 to i32, !dbg !3637
+  %141 = icmp ne i32 %140, 0, !dbg !3638
+  br i1 %141, label %142, label %144, !dbg !3639, !cfg.source !3640
 
 142:                                              ; preds = %134, %128
-  %143 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682702712635392, i64 noundef 1) #3, !dbg !3620
-  store i64 %143, ptr %15, align 8, !dbg !3622
-  br label %273, !dbg !3623
+  %143 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682702712635392, i64 noundef 1) #3, !dbg !3641
+  store i64 %143, ptr %15, align 8, !dbg !3643
+  br label %273, !dbg !3644, !cfg.source !3645
 
 144:                                              ; preds = %134
-  %145 = getelementptr inbounds %struct.anon.47, ptr %8, i32 0, i32 0, !dbg !3624
-  %146 = load i64, ptr %145, align 8, !dbg !3624
-  %147 = lshr i64 %146, 21, !dbg !3624
-  %148 = and i64 %147, 2147483647, !dbg !3624
-  %149 = trunc i64 %148 to i32, !dbg !3626
-  %150 = getelementptr inbounds %struct.anon.47, ptr %7, i32 0, i32 0, !dbg !3627
-  %151 = load i64, ptr %150, align 8, !dbg !3627
-  %152 = lshr i64 %151, 21, !dbg !3627
-  %153 = and i64 %152, 2147483647, !dbg !3627
-  %154 = trunc i64 %153 to i32, !dbg !3628
-  %155 = icmp ne i32 %149, %154, !dbg !3629
-  br i1 %155, label %156, label %178, !dbg !3630
+  %145 = getelementptr inbounds %struct.anon.47, ptr %8, i32 0, i32 0, !dbg !3646
+  %146 = load i64, ptr %145, align 8, !dbg !3646
+  %147 = lshr i64 %146, 21, !dbg !3646
+  %148 = and i64 %147, 2147483647, !dbg !3646
+  %149 = trunc i64 %148 to i32, !dbg !3648
+  %150 = getelementptr inbounds %struct.anon.47, ptr %7, i32 0, i32 0, !dbg !3649
+  %151 = load i64, ptr %150, align 8, !dbg !3649
+  %152 = lshr i64 %151, 21, !dbg !3649
+  %153 = and i64 %152, 2147483647, !dbg !3649
+  %154 = trunc i64 %153 to i32, !dbg !3650
+  %155 = icmp ne i32 %149, %154, !dbg !3651
+  br i1 %155, label %156, label %178, !dbg !3652, !cfg.source !3653
 
 156:                                              ; preds = %144
-  %157 = getelementptr inbounds %union.pa_u, ptr %8, i32 0, i32 0, !dbg !3631
-  %158 = getelementptr inbounds %struct.anon.47, ptr %157, i32 0, i32 0, !dbg !3631
-  %159 = load i64, ptr %158, align 8, !dbg !3631
-  %160 = call i64 @pamt_walk(i64 %159, ptr noundef byval(%struct.pamt_block_s) align 8 %11, i32 noundef 1, i32 noundef 0, i8 noundef zeroext 1, i8 noundef zeroext 0, ptr noundef %13) #3, !dbg !3631
-  store i64 %160, ptr %15, align 8, !dbg !3633
-  %161 = load i64, ptr %15, align 8, !dbg !3634
-  %162 = icmp ne i64 %161, 0, !dbg !3636
-  br i1 %162, label %163, label %166, !dbg !3637
+  %157 = getelementptr inbounds %union.pa_u, ptr %8, i32 0, i32 0, !dbg !3654
+  %158 = getelementptr inbounds %struct.anon.47, ptr %157, i32 0, i32 0, !dbg !3654
+  %159 = load i64, ptr %158, align 8, !dbg !3654
+  %160 = call i64 @pamt_walk(i64 %159, ptr noundef byval(%struct.pamt_block_s) align 8 %11, i32 noundef 1, i32 noundef 0, i8 noundef zeroext 1, i8 noundef zeroext 0, ptr noundef %13) #3, !dbg !3654
+  store i64 %160, ptr %15, align 8, !dbg !3656
+  %161 = load i64, ptr %15, align 8, !dbg !3657
+  %162 = icmp ne i64 %161, 0, !dbg !3659
+  br i1 %162, label %163, label %166, !dbg !3660, !cfg.source !3661
 
 163:                                              ; preds = %156
-  %164 = load i64, ptr %15, align 8, !dbg !3638
-  %165 = call i64 @api_error_with_operand_id.1023(i64 noundef %164, i64 noundef 2) #3, !dbg !3640
-  store i64 %165, ptr %15, align 8, !dbg !3641
-  br label %273, !dbg !3642
+  %164 = load i64, ptr %15, align 8, !dbg !3662
+  %165 = call i64 @api_error_with_operand_id.1023(i64 noundef %164, i64 noundef 2) #3, !dbg !3664
+  store i64 %165, ptr %15, align 8, !dbg !3665
+  br label %273, !dbg !3666, !cfg.source !3667
 
 166:                                              ; preds = %156
-  %167 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %13, i32 0, i32 4, !dbg !3643
-  %168 = load ptr, ptr %167, align 8, !dbg !3643
-  %169 = getelementptr inbounds %struct.pamt_entry_s, ptr %168, i32 0, i32 0, !dbg !3645
-  %170 = getelementptr inbounds %struct.anon.44, ptr %169, i32 0, i32 1, !dbg !3645
-  %171 = load i48, ptr %170, align 2, !dbg !3645
-  %172 = and i48 %171, 31, !dbg !3645
-  %173 = trunc i48 %172 to i32, !dbg !3645
-  %174 = icmp ne i32 %173, 0, !dbg !3646
-  br i1 %174, label %175, label %177, !dbg !3647
+  %167 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %13, i32 0, i32 4, !dbg !3668
+  %168 = load ptr, ptr %167, align 8, !dbg !3668
+  %169 = getelementptr inbounds %struct.pamt_entry_s, ptr %168, i32 0, i32 0, !dbg !3670
+  %170 = getelementptr inbounds %struct.anon.44, ptr %169, i32 0, i32 1, !dbg !3670
+  %171 = load i48, ptr %170, align 2, !dbg !3670
+  %172 = and i48 %171, 31, !dbg !3670
+  %173 = trunc i48 %172 to i32, !dbg !3670
+  %174 = icmp ne i32 %173, 0, !dbg !3671
+  br i1 %174, label %175, label %177, !dbg !3672, !cfg.source !3673
 
 175:                                              ; preds = %166
-  %176 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 2) #3, !dbg !3648
-  store i64 %176, ptr %15, align 8, !dbg !3650
-  br label %273, !dbg !3651
+  %176 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 2) #3, !dbg !3674
+  store i64 %176, ptr %15, align 8, !dbg !3676
+  br label %273, !dbg !3677, !cfg.source !3678
 
 177:                                              ; preds = %166
-  br label %178, !dbg !3652
+  br label %178, !dbg !3679, !cfg.source !3680
 
 178:                                              ; preds = %177, %144
-  %179 = getelementptr inbounds %struct.anon.47, ptr %9, i32 0, i32 0, !dbg !3653
-  %180 = load i64, ptr %179, align 8, !dbg !3653
-  %181 = lshr i64 %180, 21, !dbg !3653
-  %182 = and i64 %181, 2147483647, !dbg !3653
-  %183 = trunc i64 %182 to i32, !dbg !3655
-  %184 = getelementptr inbounds %struct.anon.47, ptr %7, i32 0, i32 0, !dbg !3656
-  %185 = load i64, ptr %184, align 8, !dbg !3656
-  %186 = lshr i64 %185, 21, !dbg !3656
-  %187 = and i64 %186, 2147483647, !dbg !3656
-  %188 = trunc i64 %187 to i32, !dbg !3657
-  %189 = icmp ne i32 %183, %188, !dbg !3658
-  br i1 %189, label %190, label %212, !dbg !3659
+  %179 = getelementptr inbounds %struct.anon.47, ptr %9, i32 0, i32 0, !dbg !3681
+  %180 = load i64, ptr %179, align 8, !dbg !3681
+  %181 = lshr i64 %180, 21, !dbg !3681
+  %182 = and i64 %181, 2147483647, !dbg !3681
+  %183 = trunc i64 %182 to i32, !dbg !3683
+  %184 = getelementptr inbounds %struct.anon.47, ptr %7, i32 0, i32 0, !dbg !3684
+  %185 = load i64, ptr %184, align 8, !dbg !3684
+  %186 = lshr i64 %185, 21, !dbg !3684
+  %187 = and i64 %186, 2147483647, !dbg !3684
+  %188 = trunc i64 %187 to i32, !dbg !3685
+  %189 = icmp ne i32 %183, %188, !dbg !3686
+  br i1 %189, label %190, label %212, !dbg !3687, !cfg.source !3688
 
 190:                                              ; preds = %178
-  %191 = getelementptr inbounds %union.pa_u, ptr %9, i32 0, i32 0, !dbg !3660
-  %192 = getelementptr inbounds %struct.anon.47, ptr %191, i32 0, i32 0, !dbg !3660
-  %193 = load i64, ptr %192, align 8, !dbg !3660
-  %194 = call i64 @pamt_walk(i64 %193, ptr noundef byval(%struct.pamt_block_s) align 8 %12, i32 noundef 1, i32 noundef 0, i8 noundef zeroext 1, i8 noundef zeroext 0, ptr noundef %14) #3, !dbg !3660
-  store i64 %194, ptr %15, align 8, !dbg !3662
-  %195 = load i64, ptr %15, align 8, !dbg !3663
-  %196 = icmp ne i64 %195, 0, !dbg !3665
-  br i1 %196, label %197, label %200, !dbg !3666
+  %191 = getelementptr inbounds %union.pa_u, ptr %9, i32 0, i32 0, !dbg !3689
+  %192 = getelementptr inbounds %struct.anon.47, ptr %191, i32 0, i32 0, !dbg !3689
+  %193 = load i64, ptr %192, align 8, !dbg !3689
+  %194 = call i64 @pamt_walk(i64 %193, ptr noundef byval(%struct.pamt_block_s) align 8 %12, i32 noundef 1, i32 noundef 0, i8 noundef zeroext 1, i8 noundef zeroext 0, ptr noundef %14) #3, !dbg !3689
+  store i64 %194, ptr %15, align 8, !dbg !3691
+  %195 = load i64, ptr %15, align 8, !dbg !3692
+  %196 = icmp ne i64 %195, 0, !dbg !3694
+  br i1 %196, label %197, label %200, !dbg !3695, !cfg.source !3696
 
 197:                                              ; preds = %190
-  %198 = load i64, ptr %15, align 8, !dbg !3667
-  %199 = call i64 @api_error_with_operand_id.1023(i64 noundef %198, i64 noundef 8) #3, !dbg !3669
-  store i64 %199, ptr %15, align 8, !dbg !3670
-  br label %273, !dbg !3671
+  %198 = load i64, ptr %15, align 8, !dbg !3697
+  %199 = call i64 @api_error_with_operand_id.1023(i64 noundef %198, i64 noundef 8) #3, !dbg !3699
+  store i64 %199, ptr %15, align 8, !dbg !3700
+  br label %273, !dbg !3701, !cfg.source !3702
 
 200:                                              ; preds = %190
-  %201 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %14, i32 0, i32 4, !dbg !3672
-  %202 = load ptr, ptr %201, align 8, !dbg !3672
-  %203 = getelementptr inbounds %struct.pamt_entry_s, ptr %202, i32 0, i32 0, !dbg !3674
-  %204 = getelementptr inbounds %struct.anon.44, ptr %203, i32 0, i32 1, !dbg !3674
-  %205 = load i48, ptr %204, align 2, !dbg !3674
-  %206 = and i48 %205, 31, !dbg !3674
-  %207 = trunc i48 %206 to i32, !dbg !3674
-  %208 = icmp ne i32 %207, 0, !dbg !3675
-  br i1 %208, label %209, label %211, !dbg !3676
+  %201 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %14, i32 0, i32 4, !dbg !3703
+  %202 = load ptr, ptr %201, align 8, !dbg !3703
+  %203 = getelementptr inbounds %struct.pamt_entry_s, ptr %202, i32 0, i32 0, !dbg !3705
+  %204 = getelementptr inbounds %struct.anon.44, ptr %203, i32 0, i32 1, !dbg !3705
+  %205 = load i48, ptr %204, align 2, !dbg !3705
+  %206 = and i48 %205, 31, !dbg !3705
+  %207 = trunc i48 %206 to i32, !dbg !3705
+  %208 = icmp ne i32 %207, 0, !dbg !3706
+  br i1 %208, label %209, label %211, !dbg !3707, !cfg.source !3708
 
 209:                                              ; preds = %200
-  %210 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 8) #3, !dbg !3677
-  store i64 %210, ptr %15, align 8, !dbg !3679
-  br label %273, !dbg !3680
+  %210 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 8) #3, !dbg !3709
+  store i64 %210, ptr %15, align 8, !dbg !3711
+  br label %273, !dbg !3712, !cfg.source !3713
 
 211:                                              ; preds = %200
-  br label %212, !dbg !3681
+  br label %212, !dbg !3714, !cfg.source !3715
 
 212:                                              ; preds = %211, %178
-  %213 = load i64, ptr %8, align 8, !dbg !3682
-  %214 = call zeroext i8 @dynamic_pamt_4k_bitmap_set(ptr noundef %11, i64 noundef %213) #3, !dbg !3684
-  %215 = icmp ne i8 %214, 0, !dbg !3684
-  br i1 %215, label %218, label %216, !dbg !3685
+  %213 = load i64, ptr %8, align 8, !dbg !3716
+  %214 = call zeroext i8 @dynamic_pamt_4k_bitmap_set(ptr noundef %11, i64 noundef %213) #3, !dbg !3718
+  %215 = icmp ne i8 %214, 0, !dbg !3718
+  br i1 %215, label %218, label %216, !dbg !3719, !cfg.source !3720
 
 216:                                              ; preds = %212
-  %217 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 2) #3, !dbg !3686
-  store i64 %217, ptr %15, align 8, !dbg !3688
-  br label %273, !dbg !3689
+  %217 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 2) #3, !dbg !3721
+  store i64 %217, ptr %15, align 8, !dbg !3723
+  br label %273, !dbg !3724, !cfg.source !3725
 
 218:                                              ; preds = %212
-  %219 = load i64, ptr %9, align 8, !dbg !3690
-  %220 = call zeroext i8 @dynamic_pamt_4k_bitmap_set(ptr noundef %12, i64 noundef %219) #3, !dbg !3692
-  %221 = icmp ne i8 %220, 0, !dbg !3692
-  br i1 %221, label %225, label %222, !dbg !3693
+  %219 = load i64, ptr %9, align 8, !dbg !3726
+  %220 = call zeroext i8 @dynamic_pamt_4k_bitmap_set(ptr noundef %12, i64 noundef %219) #3, !dbg !3728
+  %221 = icmp ne i8 %220, 0, !dbg !3728
+  br i1 %221, label %225, label %222, !dbg !3729, !cfg.source !3730
 
 222:                                              ; preds = %218
-  %223 = load i64, ptr %8, align 8, !dbg !3694
-  call void @dynamic_pamt_4k_bitmap_clear(ptr noundef %11, i64 noundef %223) #3, !dbg !3696
-  %224 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 8) #3, !dbg !3697
-  store i64 %224, ptr %15, align 8, !dbg !3698
-  br label %273, !dbg !3699
+  %223 = load i64, ptr %8, align 8, !dbg !3731
+  call void @dynamic_pamt_4k_bitmap_clear(ptr noundef %11, i64 noundef %223) #3, !dbg !3733
+  %224 = call i64 @api_error_with_operand_id.1023(i64 noundef -4611682707007602688, i64 noundef 8) #3, !dbg !3734
+  store i64 %224, ptr %15, align 8, !dbg !3735
+  br label %273, !dbg !3736, !cfg.source !3737
 
 225:                                              ; preds = %218
-  call void @llvm.dbg.declare(metadata ptr %18, metadata !3700, metadata !DIExpression()), !dbg !3702
-  %226 = load ptr, ptr %8, align 8, !dbg !3703
-  %227 = call ptr @map_pa_with_global_hkid.1027(ptr noundef %226, i32 noundef 1) #3, !dbg !3704
-  %228 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 0, !dbg !3705
-  store ptr %227, ptr %228, align 16, !dbg !3706
-  %229 = load ptr, ptr %9, align 8, !dbg !3707
-  %230 = call ptr @map_pa_with_global_hkid.1027(ptr noundef %229, i32 noundef 1) #3, !dbg !3708
-  %231 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 1, !dbg !3709
-  store ptr %230, ptr %231, align 8, !dbg !3710
-  %232 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 0, !dbg !3711
-  %233 = load ptr, ptr %232, align 16, !dbg !3711
-  call void @zero_area_cacheline.1028(ptr noundef %233, i64 noundef 4096) #3, !dbg !3712
-  %234 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 1, !dbg !3713
-  %235 = load ptr, ptr %234, align 8, !dbg !3713
-  call void @zero_area_cacheline.1028(ptr noundef %235, i64 noundef 4096) #3, !dbg !3714
-  %236 = load ptr, ptr %17, align 8, !dbg !3715
-  %237 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %236, i32 0, i32 0, !dbg !3716
-  %238 = getelementptr inbounds %struct.anon.44, ptr %237, i32 0, i32 1, !dbg !3716
-  %239 = load i48, ptr %238, align 2, !dbg !3717
-  %240 = and i48 %239, -32, !dbg !3717
-  %241 = or i48 %240, 15, !dbg !3717
-  store i48 %241, ptr %238, align 2, !dbg !3717
-  %242 = load ptr, ptr %17, align 8, !dbg !3718
-  %243 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %242, i32 0, i32 1, !dbg !3719
-  store i64 0, ptr %243, align 8, !dbg !3720
-  %244 = getelementptr inbounds %struct.anon.47, ptr %8, i32 0, i32 0, !dbg !3721
-  %245 = load i64, ptr %244, align 8, !dbg !3721
-  %246 = lshr i64 %245, 12, !dbg !3721
-  %247 = and i64 %246, 1099511627775, !dbg !3721
-  %248 = load ptr, ptr %17, align 8, !dbg !3722
-  %249 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %248, i32 0, i32 0, !dbg !3723
-  %250 = getelementptr inbounds %struct.anon.44, ptr %249, i32 0, i32 1, !dbg !3723
-  %251 = trunc i64 %247 to i48, !dbg !3724
-  %252 = load i48, ptr %250, align 2, !dbg !3724
-  %253 = and i48 %251, 68719476735, !dbg !3724
-  %254 = shl i48 %253, 12, !dbg !3724
-  %255 = and i48 %252, 4095, !dbg !3724
-  %256 = or i48 %255, %254, !dbg !3724
-  store i48 %256, ptr %250, align 2, !dbg !3724
-  %257 = zext i48 %253 to i64, !dbg !3724
-  %258 = getelementptr inbounds %struct.anon.47, ptr %9, i32 0, i32 0, !dbg !3725
-  %259 = load i64, ptr %258, align 8, !dbg !3725
-  %260 = lshr i64 %259, 12, !dbg !3725
-  %261 = and i64 %260, 1099511627775, !dbg !3725
-  %262 = load ptr, ptr %17, align 8, !dbg !3726
-  %263 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %262, i32 0, i32 1, !dbg !3727
-  %264 = load i64, ptr %263, align 8, !dbg !3728
-  %265 = and i64 %261, 68719476735, !dbg !3728
-  %266 = shl i64 %265, 28, !dbg !3728
-  %267 = and i64 %264, 268435455, !dbg !3728
-  %268 = or i64 %267, %266, !dbg !3728
-  store i64 %268, ptr %263, align 8, !dbg !3728
-  %269 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 0, !dbg !3729
-  %270 = load ptr, ptr %269, align 16, !dbg !3729
-  call void @free_la(ptr noundef %270) #3, !dbg !3730
-  %271 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 1, !dbg !3731
-  %272 = load ptr, ptr %271, align 8, !dbg !3731
-  call void @free_la(ptr noundef %272) #3, !dbg !3732
-  br label %273, !dbg !3732
+  call void @llvm.dbg.declare(metadata ptr %18, metadata !3738, metadata !DIExpression()), !dbg !3740
+  %226 = load ptr, ptr %8, align 8, !dbg !3741
+  %227 = call ptr @map_pa_with_global_hkid.1027(ptr noundef %226, i32 noundef 1) #3, !dbg !3742
+  %228 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 0, !dbg !3743
+  store ptr %227, ptr %228, align 16, !dbg !3744
+  %229 = load ptr, ptr %9, align 8, !dbg !3745
+  %230 = call ptr @map_pa_with_global_hkid.1027(ptr noundef %229, i32 noundef 1) #3, !dbg !3746
+  %231 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 1, !dbg !3747
+  store ptr %230, ptr %231, align 8, !dbg !3748
+  %232 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 0, !dbg !3749
+  %233 = load ptr, ptr %232, align 16, !dbg !3749
+  call void @zero_area_cacheline.1028(ptr noundef %233, i64 noundef 4096) #3, !dbg !3750
+  %234 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 1, !dbg !3751
+  %235 = load ptr, ptr %234, align 8, !dbg !3751
+  call void @zero_area_cacheline.1028(ptr noundef %235, i64 noundef 4096) #3, !dbg !3752
+  %236 = load ptr, ptr %17, align 8, !dbg !3753
+  %237 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %236, i32 0, i32 0, !dbg !3754
+  %238 = getelementptr inbounds %struct.anon.44, ptr %237, i32 0, i32 1, !dbg !3754
+  %239 = load i48, ptr %238, align 2, !dbg !3755
+  %240 = and i48 %239, -32, !dbg !3755
+  %241 = or i48 %240, 15, !dbg !3755
+  store i48 %241, ptr %238, align 2, !dbg !3755
+  %242 = load ptr, ptr %17, align 8, !dbg !3756
+  %243 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %242, i32 0, i32 1, !dbg !3757
+  store i64 0, ptr %243, align 8, !dbg !3758
+  %244 = getelementptr inbounds %struct.anon.47, ptr %8, i32 0, i32 0, !dbg !3759
+  %245 = load i64, ptr %244, align 8, !dbg !3759
+  %246 = lshr i64 %245, 12, !dbg !3759
+  %247 = and i64 %246, 1099511627775, !dbg !3759
+  %248 = load ptr, ptr %17, align 8, !dbg !3760
+  %249 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %248, i32 0, i32 0, !dbg !3761
+  %250 = getelementptr inbounds %struct.anon.44, ptr %249, i32 0, i32 1, !dbg !3761
+  %251 = trunc i64 %247 to i48, !dbg !3762
+  %252 = load i48, ptr %250, align 2, !dbg !3762
+  %253 = and i48 %251, 68719476735, !dbg !3762
+  %254 = shl i48 %253, 12, !dbg !3762
+  %255 = and i48 %252, 4095, !dbg !3762
+  %256 = or i48 %255, %254, !dbg !3762
+  store i48 %256, ptr %250, align 2, !dbg !3762
+  %257 = zext i48 %253 to i64, !dbg !3762
+  %258 = getelementptr inbounds %struct.anon.47, ptr %9, i32 0, i32 0, !dbg !3763
+  %259 = load i64, ptr %258, align 8, !dbg !3763
+  %260 = lshr i64 %259, 12, !dbg !3763
+  %261 = and i64 %260, 1099511627775, !dbg !3763
+  %262 = load ptr, ptr %17, align 8, !dbg !3764
+  %263 = getelementptr inbounds %struct.pamt_non_leaf_entry_s, ptr %262, i32 0, i32 1, !dbg !3765
+  %264 = load i64, ptr %263, align 8, !dbg !3766
+  %265 = and i64 %261, 68719476735, !dbg !3766
+  %266 = shl i64 %265, 28, !dbg !3766
+  %267 = and i64 %264, 268435455, !dbg !3766
+  %268 = or i64 %267, %266, !dbg !3766
+  store i64 %268, ptr %263, align 8, !dbg !3766
+  %269 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 0, !dbg !3767
+  %270 = load ptr, ptr %269, align 16, !dbg !3767
+  call void @free_la(ptr noundef %270) #3, !dbg !3768
+  %271 = getelementptr inbounds [2 x ptr], ptr %18, i64 0, i64 1, !dbg !3769
+  %272 = load ptr, ptr %271, align 8, !dbg !3769
+  call void @free_la(ptr noundef %272) #3, !dbg !3770
+  br label %273, !dbg !3770, !cfg.source !3771
 
 273:                                              ; preds = %225, %222, %216, %209, %197, %175, %163, %142, %125, %116, %108, %100, %83, %75, %58, %29
-  call void @llvm.dbg.label(metadata !3733), !dbg !3734
-  %274 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %14, i32 0, i32 0, !dbg !3735
-  %275 = load i8, ptr %274, align 8, !dbg !3735
-  %276 = icmp ne i8 %275, 0, !dbg !3737
-  br i1 %276, label %277, label %278, !dbg !3738
+  call void @llvm.dbg.label(metadata !3772), !dbg !3773
+  %274 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %14, i32 0, i32 0, !dbg !3774
+  %275 = load i8, ptr %274, align 8, !dbg !3774
+  %276 = icmp ne i8 %275, 0, !dbg !3776
+  br i1 %276, label %277, label %278, !dbg !3777, !cfg.source !3778
 
 277:                                              ; preds = %273
-  call void @pamt_unwalk(ptr noundef %14) #3, !dbg !3739
-  br label %278, !dbg !3741
+  call void @pamt_unwalk(ptr noundef %14) #3, !dbg !3779
+  br label %278, !dbg !3781, !cfg.source !3782
 
 278:                                              ; preds = %277, %273
-  %279 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %13, i32 0, i32 0, !dbg !3742
-  %280 = load i8, ptr %279, align 8, !dbg !3742
-  %281 = icmp ne i8 %280, 0, !dbg !3744
-  br i1 %281, label %282, label %283, !dbg !3745
+  %279 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %13, i32 0, i32 0, !dbg !3783
+  %280 = load i8, ptr %279, align 8, !dbg !3783
+  %281 = icmp ne i8 %280, 0, !dbg !3785
+  br i1 %281, label %282, label %283, !dbg !3786, !cfg.source !3787
 
 282:                                              ; preds = %278
-  call void @pamt_unwalk(ptr noundef %13) #3, !dbg !3746
-  br label %283, !dbg !3748
+  call void @pamt_unwalk(ptr noundef %13) #3, !dbg !3788
+  br label %283, !dbg !3790, !cfg.source !3791
 
 283:                                              ; preds = %282, %278
-  %284 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %10, i32 0, i32 0, !dbg !3749
-  %285 = load i8, ptr %284, align 8, !dbg !3749
-  %286 = icmp ne i8 %285, 0, !dbg !3751
-  br i1 %286, label %287, label %288, !dbg !3752
+  %284 = getelementptr inbounds %struct.pamt_walk_result_s, ptr %10, i32 0, i32 0, !dbg !3792
+  %285 = load i8, ptr %284, align 8, !dbg !3792
+  %286 = icmp ne i8 %285, 0, !dbg !3794
+  br i1 %286, label %287, label %288, !dbg !3795, !cfg.source !3796
 
 287:                                              ; preds = %283
-  call void @pamt_unwalk(ptr noundef %10) #3, !dbg !3753
-  br label %288, !dbg !3755
+  call void @pamt_unwalk(ptr noundef %10) #3, !dbg !3797
+  br label %288, !dbg !3799, !cfg.source !3800
 
 288:                                              ; preds = %287, %283
-  %289 = load i64, ptr %15, align 8, !dbg !3756
-  ret i64 %289, !dbg !3757
+  %289 = load i64, ptr %15, align 8, !dbg !3801
+  ret i64 %289, !dbg !3802, !cfg.source !3803
 }
 
 ; Function Attrs: noinline nounwind optnone sspstrong uwtable
@@ -4069,239 +4069,285 @@ attributes #3 = { "no-builtin-memset" }
 !3519 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 60, column: 9)
 !3520 = !DILocation(line: 60, column: 29, scope: !3519)
 !3521 = !DILocation(line: 60, column: 9, scope: !3358)
-!3522 = !DILocation(line: 63, column: 22, scope: !3523)
-!3523 = distinct !DILexicalBlock(scope: !3519, file: !3359, line: 61, column: 5)
-!3524 = !DILocation(line: 63, column: 20, scope: !3523)
-!3525 = !DILocation(line: 64, column: 9, scope: !3523)
-!3526 = !DILocation(line: 68, column: 20, scope: !3527)
-!3527 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 68, column: 9)
-!3528 = !DILocation(line: 68, column: 10, scope: !3527)
-!3529 = !DILocation(line: 68, column: 26, scope: !3527)
-!3530 = !DILocation(line: 68, column: 37, scope: !3527)
-!3531 = !DILocation(line: 68, column: 50, scope: !3527)
-!3532 = !DILocation(line: 68, column: 40, scope: !3527)
-!3533 = !DILocation(line: 68, column: 60, scope: !3527)
-!3534 = !DILocation(line: 68, column: 64, scope: !3527)
-!3535 = !DILocation(line: 68, column: 90, scope: !3527)
-!3536 = !DILocation(line: 68, column: 96, scope: !3527)
-!3537 = !DILocation(line: 69, column: 20, scope: !3527)
-!3538 = !DILocation(line: 69, column: 10, scope: !3527)
-!3539 = !DILocation(line: 69, column: 30, scope: !3527)
-!3540 = !DILocation(line: 69, column: 67, scope: !3527)
-!3541 = !DILocation(line: 69, column: 34, scope: !3527)
-!3542 = !DILocation(line: 68, column: 9, scope: !3358)
-!3543 = !DILocation(line: 72, column: 22, scope: !3544)
-!3544 = distinct !DILexicalBlock(scope: !3527, file: !3359, line: 70, column: 5)
-!3545 = !DILocation(line: 72, column: 20, scope: !3544)
-!3546 = !DILocation(line: 73, column: 9, scope: !3544)
-!3547 = !DILocation(line: 76, column: 10, scope: !3548)
-!3548 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 76, column: 9)
-!3549 = !DILocation(line: 76, column: 38, scope: !3548)
-!3550 = !DILocation(line: 76, column: 44, scope: !3548)
-!3551 = !DILocation(line: 76, column: 83, scope: !3548)
-!3552 = !DILocation(line: 76, column: 48, scope: !3548)
-!3553 = !DILocation(line: 76, column: 112, scope: !3548)
-!3554 = !DILocation(line: 77, column: 46, scope: !3548)
-!3555 = !DILocation(line: 77, column: 10, scope: !3548)
-!3556 = !DILocation(line: 76, column: 9, scope: !3358)
-!3557 = !DILocation(line: 80, column: 22, scope: !3558)
-!3558 = distinct !DILexicalBlock(scope: !3548, file: !3359, line: 78, column: 5)
-!3559 = !DILocation(line: 80, column: 20, scope: !3558)
-!3560 = !DILocation(line: 81, column: 9, scope: !3558)
-!3561 = !DILocation(line: 84, column: 10, scope: !3562)
-!3562 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 84, column: 9)
-!3563 = !DILocation(line: 84, column: 9, scope: !3358)
-!3564 = !DILocation(line: 87, column: 22, scope: !3565)
-!3565 = distinct !DILexicalBlock(scope: !3562, file: !3359, line: 85, column: 5)
-!3566 = !DILocation(line: 87, column: 20, scope: !3565)
-!3567 = !DILocation(line: 88, column: 9, scope: !3565)
-!3568 = !DILocation(line: 91, column: 10, scope: !3569)
-!3569 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 91, column: 9)
-!3570 = !DILocation(line: 91, column: 38, scope: !3569)
-!3571 = !DILocation(line: 91, column: 44, scope: !3569)
-!3572 = !DILocation(line: 91, column: 83, scope: !3569)
-!3573 = !DILocation(line: 91, column: 48, scope: !3569)
-!3574 = !DILocation(line: 91, column: 112, scope: !3569)
-!3575 = !DILocation(line: 92, column: 46, scope: !3569)
-!3576 = !DILocation(line: 92, column: 10, scope: !3569)
-!3577 = !DILocation(line: 91, column: 9, scope: !3358)
-!3578 = !DILocation(line: 95, column: 22, scope: !3579)
-!3579 = distinct !DILexicalBlock(scope: !3569, file: !3359, line: 93, column: 5)
-!3580 = !DILocation(line: 95, column: 20, scope: !3579)
-!3581 = !DILocation(line: 96, column: 9, scope: !3579)
-!3582 = !DILocation(line: 99, column: 10, scope: !3583)
-!3583 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 99, column: 9)
-!3584 = !DILocation(line: 99, column: 9, scope: !3358)
-!3585 = !DILocation(line: 102, column: 22, scope: !3586)
-!3586 = distinct !DILexicalBlock(scope: !3583, file: !3359, line: 100, column: 5)
-!3587 = !DILocation(line: 102, column: 20, scope: !3586)
-!3588 = !DILocation(line: 103, column: 9, scope: !3586)
-!3589 = !DILocalVariable(name: "pamt_block", scope: !3358, file: !3359, line: 106, type: !3502)
-!3590 = !DILocation(line: 106, column: 18, scope: !3358)
-!3591 = !DILocation(line: 108, column: 10, scope: !3592)
-!3592 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 108, column: 9)
-!3593 = !DILocation(line: 108, column: 9, scope: !3358)
-!3594 = !DILocation(line: 111, column: 22, scope: !3595)
-!3595 = distinct !DILexicalBlock(scope: !3592, file: !3359, line: 109, column: 5)
-!3596 = !DILocation(line: 111, column: 20, scope: !3595)
-!3597 = !DILocation(line: 112, column: 9, scope: !3595)
-!3598 = !DILocation(line: 115, column: 18, scope: !3358)
-!3599 = !DILocation(line: 115, column: 16, scope: !3358)
-!3600 = !DILocation(line: 117, column: 9, scope: !3601)
-!3601 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 117, column: 9)
-!3602 = !DILocation(line: 117, column: 20, scope: !3601)
-!3603 = !DILocation(line: 117, column: 9, scope: !3358)
-!3604 = !DILocation(line: 120, column: 48, scope: !3605)
-!3605 = distinct !DILexicalBlock(scope: !3601, file: !3359, line: 118, column: 5)
-!3606 = !DILocation(line: 120, column: 22, scope: !3605)
-!3607 = !DILocation(line: 120, column: 20, scope: !3605)
-!3608 = !DILocation(line: 121, column: 9, scope: !3605)
-!3609 = !DILocalVariable(name: "pamt_node_p", scope: !3358, file: !3359, line: 124, type: !36)
-!3610 = !DILocation(line: 124, column: 28, scope: !3358)
-!3611 = !DILocation(line: 124, column: 83, scope: !3358)
-!3612 = !DILocation(line: 126, column: 27, scope: !3613)
-!3613 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 126, column: 9)
-!3614 = !DILocation(line: 126, column: 41, scope: !3613)
-!3615 = !DILocation(line: 126, column: 52, scope: !3613)
-!3616 = !DILocation(line: 126, column: 56, scope: !3613)
-!3617 = !DILocation(line: 126, column: 69, scope: !3613)
-!3618 = !DILocation(line: 126, column: 72, scope: !3613)
-!3619 = !DILocation(line: 126, column: 9, scope: !3358)
-!3620 = !DILocation(line: 129, column: 22, scope: !3621)
-!3621 = distinct !DILexicalBlock(scope: !3613, file: !3359, line: 127, column: 5)
-!3622 = !DILocation(line: 129, column: 20, scope: !3621)
-!3623 = !DILocation(line: 130, column: 9, scope: !3621)
-!3624 = !DILocation(line: 134, column: 19, scope: !3625)
-!3625 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 134, column: 9)
-!3626 = !DILocation(line: 134, column: 9, scope: !3625)
-!3627 = !DILocation(line: 134, column: 42, scope: !3625)
-!3628 = !DILocation(line: 134, column: 34, scope: !3625)
-!3629 = !DILocation(line: 134, column: 31, scope: !3625)
-!3630 = !DILocation(line: 134, column: 9, scope: !3358)
-!3631 = !DILocation(line: 136, column: 22, scope: !3632)
-!3632 = distinct !DILexicalBlock(scope: !3625, file: !3359, line: 135, column: 5)
-!3633 = !DILocation(line: 136, column: 20, scope: !3632)
-!3634 = !DILocation(line: 137, column: 13, scope: !3635)
-!3635 = distinct !DILexicalBlock(scope: !3632, file: !3359, line: 137, column: 13)
-!3636 = !DILocation(line: 137, column: 24, scope: !3635)
-!3637 = !DILocation(line: 137, column: 13, scope: !3632)
-!3638 = !DILocation(line: 139, column: 52, scope: !3639)
-!3639 = distinct !DILexicalBlock(scope: !3635, file: !3359, line: 138, column: 9)
-!3640 = !DILocation(line: 139, column: 26, scope: !3639)
-!3641 = !DILocation(line: 139, column: 24, scope: !3639)
-!3642 = !DILocation(line: 140, column: 13, scope: !3639)
-!3643 = !DILocation(line: 143, column: 31, scope: !3644)
-!3644 = distinct !DILexicalBlock(scope: !3632, file: !3359, line: 143, column: 13)
-!3645 = !DILocation(line: 143, column: 45, scope: !3644)
-!3646 = !DILocation(line: 143, column: 48, scope: !3644)
-!3647 = !DILocation(line: 143, column: 13, scope: !3632)
-!3648 = !DILocation(line: 146, column: 26, scope: !3649)
-!3649 = distinct !DILexicalBlock(scope: !3644, file: !3359, line: 144, column: 9)
-!3650 = !DILocation(line: 146, column: 24, scope: !3649)
-!3651 = !DILocation(line: 147, column: 13, scope: !3649)
-!3652 = !DILocation(line: 149, column: 5, scope: !3632)
-!3653 = !DILocation(line: 151, column: 19, scope: !3654)
-!3654 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 151, column: 9)
-!3655 = !DILocation(line: 151, column: 9, scope: !3654)
-!3656 = !DILocation(line: 151, column: 42, scope: !3654)
-!3657 = !DILocation(line: 151, column: 34, scope: !3654)
-!3658 = !DILocation(line: 151, column: 31, scope: !3654)
-!3659 = !DILocation(line: 151, column: 9, scope: !3358)
-!3660 = !DILocation(line: 153, column: 22, scope: !3661)
-!3661 = distinct !DILexicalBlock(scope: !3654, file: !3359, line: 152, column: 5)
-!3662 = !DILocation(line: 153, column: 20, scope: !3661)
-!3663 = !DILocation(line: 154, column: 13, scope: !3664)
-!3664 = distinct !DILexicalBlock(scope: !3661, file: !3359, line: 154, column: 13)
-!3665 = !DILocation(line: 154, column: 24, scope: !3664)
-!3666 = !DILocation(line: 154, column: 13, scope: !3661)
-!3667 = !DILocation(line: 156, column: 52, scope: !3668)
-!3668 = distinct !DILexicalBlock(scope: !3664, file: !3359, line: 155, column: 9)
-!3669 = !DILocation(line: 156, column: 26, scope: !3668)
-!3670 = !DILocation(line: 156, column: 24, scope: !3668)
-!3671 = !DILocation(line: 157, column: 13, scope: !3668)
-!3672 = !DILocation(line: 160, column: 31, scope: !3673)
-!3673 = distinct !DILexicalBlock(scope: !3661, file: !3359, line: 160, column: 13)
-!3674 = !DILocation(line: 160, column: 45, scope: !3673)
-!3675 = !DILocation(line: 160, column: 48, scope: !3673)
-!3676 = !DILocation(line: 160, column: 13, scope: !3661)
-!3677 = !DILocation(line: 163, column: 26, scope: !3678)
-!3678 = distinct !DILexicalBlock(scope: !3673, file: !3359, line: 161, column: 9)
-!3679 = !DILocation(line: 163, column: 24, scope: !3678)
-!3680 = !DILocation(line: 164, column: 13, scope: !3678)
-!3681 = !DILocation(line: 166, column: 5, scope: !3661)
-!3682 = !DILocation(line: 169, column: 61, scope: !3683)
-!3683 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 169, column: 9)
-!3684 = !DILocation(line: 169, column: 10, scope: !3683)
-!3685 = !DILocation(line: 169, column: 9, scope: !3358)
-!3686 = !DILocation(line: 172, column: 22, scope: !3687)
-!3687 = distinct !DILexicalBlock(scope: !3683, file: !3359, line: 170, column: 5)
-!3688 = !DILocation(line: 172, column: 20, scope: !3687)
-!3689 = !DILocation(line: 173, column: 9, scope: !3687)
-!3690 = !DILocation(line: 176, column: 61, scope: !3691)
-!3691 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 176, column: 9)
-!3692 = !DILocation(line: 176, column: 10, scope: !3691)
-!3693 = !DILocation(line: 176, column: 9, scope: !3358)
-!3694 = !DILocation(line: 178, column: 62, scope: !3695)
-!3695 = distinct !DILexicalBlock(scope: !3691, file: !3359, line: 177, column: 5)
-!3696 = !DILocation(line: 178, column: 9, scope: !3695)
-!3697 = !DILocation(line: 181, column: 22, scope: !3695)
-!3698 = !DILocation(line: 181, column: 20, scope: !3695)
-!3699 = !DILocation(line: 182, column: 9, scope: !3695)
-!3700 = !DILocalVariable(name: "pamt_page_la", scope: !3358, file: !3359, line: 185, type: !3701)
-!3701 = !DICompositeType(tag: DW_TAG_array_type, baseType: !3471, size: 128, elements: !103)
-!3702 = !DILocation(line: 185, column: 19, scope: !3358)
-!3703 = !DILocation(line: 187, column: 57, scope: !3358)
-!3704 = !DILocation(line: 187, column: 23, scope: !3358)
-!3705 = !DILocation(line: 187, column: 5, scope: !3358)
-!3706 = !DILocation(line: 187, column: 21, scope: !3358)
-!3707 = !DILocation(line: 188, column: 57, scope: !3358)
-!3708 = !DILocation(line: 188, column: 23, scope: !3358)
-!3709 = !DILocation(line: 188, column: 5, scope: !3358)
-!3710 = !DILocation(line: 188, column: 21, scope: !3358)
-!3711 = !DILocation(line: 190, column: 25, scope: !3358)
-!3712 = !DILocation(line: 190, column: 5, scope: !3358)
-!3713 = !DILocation(line: 191, column: 25, scope: !3358)
-!3714 = !DILocation(line: 191, column: 5, scope: !3358)
-!3715 = !DILocation(line: 193, column: 5, scope: !3358)
-!3716 = !DILocation(line: 193, column: 18, scope: !3358)
-!3717 = !DILocation(line: 193, column: 21, scope: !3358)
-!3718 = !DILocation(line: 194, column: 5, scope: !3358)
-!3719 = !DILocation(line: 194, column: 18, scope: !3358)
-!3720 = !DILocation(line: 194, column: 34, scope: !3358)
-!3721 = !DILocation(line: 195, column: 48, scope: !3358)
-!3722 = !DILocation(line: 195, column: 5, scope: !3358)
-!3723 = !DILocation(line: 195, column: 18, scope: !3358)
-!3724 = !DILocation(line: 195, column: 28, scope: !3358)
-!3725 = !DILocation(line: 196, column: 48, scope: !3358)
-!3726 = !DILocation(line: 196, column: 5, scope: !3358)
-!3727 = !DILocation(line: 196, column: 18, scope: !3358)
-!3728 = !DILocation(line: 196, column: 28, scope: !3358)
-!3729 = !DILocation(line: 198, column: 13, scope: !3358)
-!3730 = !DILocation(line: 198, column: 5, scope: !3358)
-!3731 = !DILocation(line: 199, column: 13, scope: !3358)
-!3732 = !DILocation(line: 199, column: 5, scope: !3358)
-!3733 = !DILabel(scope: !3358, name: "EXIT", file: !3359, line: 201)
-!3734 = !DILocation(line: 201, column: 1, scope: !3358)
-!3735 = !DILocation(line: 203, column: 27, scope: !3736)
-!3736 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 203, column: 9)
-!3737 = !DILocation(line: 203, column: 9, scope: !3736)
-!3738 = !DILocation(line: 203, column: 9, scope: !3358)
-!3739 = !DILocation(line: 205, column: 9, scope: !3740)
-!3740 = distinct !DILexicalBlock(scope: !3736, file: !3359, line: 204, column: 5)
-!3741 = !DILocation(line: 206, column: 5, scope: !3740)
-!3742 = !DILocation(line: 208, column: 27, scope: !3743)
-!3743 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 208, column: 9)
-!3744 = !DILocation(line: 208, column: 9, scope: !3743)
-!3745 = !DILocation(line: 208, column: 9, scope: !3358)
-!3746 = !DILocation(line: 210, column: 9, scope: !3747)
-!3747 = distinct !DILexicalBlock(scope: !3743, file: !3359, line: 209, column: 5)
-!3748 = !DILocation(line: 211, column: 5, scope: !3747)
-!3749 = !DILocation(line: 213, column: 26, scope: !3750)
-!3750 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 213, column: 9)
-!3751 = !DILocation(line: 213, column: 9, scope: !3750)
-!3752 = !DILocation(line: 213, column: 9, scope: !3358)
-!3753 = !DILocation(line: 215, column: 9, scope: !3754)
-!3754 = distinct !DILexicalBlock(scope: !3750, file: !3359, line: 214, column: 5)
-!3755 = !DILocation(line: 216, column: 5, scope: !3754)
-!3756 = !DILocation(line: 218, column: 12, scope: !3358)
-!3757 = !DILocation(line: 218, column: 5, scope: !3358)
+!3522 = !{!"tdh_phymem_pamt_add.c:41"}
+!3523 = !DILocation(line: 63, column: 22, scope: !3524)
+!3524 = distinct !DILexicalBlock(scope: !3519, file: !3359, line: 61, column: 5)
+!3525 = !DILocation(line: 63, column: 20, scope: !3524)
+!3526 = !DILocation(line: 64, column: 9, scope: !3524)
+!3527 = !{!"tdh_phymem_pamt_add.c:63"}
+!3528 = !DILocation(line: 68, column: 20, scope: !3529)
+!3529 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 68, column: 9)
+!3530 = !DILocation(line: 68, column: 10, scope: !3529)
+!3531 = !DILocation(line: 68, column: 26, scope: !3529)
+!3532 = !DILocation(line: 68, column: 37, scope: !3529)
+!3533 = !{!"tdh_phymem_pamt_add.c:68"}
+!3534 = !DILocation(line: 68, column: 50, scope: !3529)
+!3535 = !DILocation(line: 68, column: 40, scope: !3529)
+!3536 = !DILocation(line: 68, column: 60, scope: !3529)
+!3537 = !DILocation(line: 68, column: 64, scope: !3529)
+!3538 = !DILocation(line: 68, column: 90, scope: !3529)
+!3539 = !DILocation(line: 68, column: 96, scope: !3529)
+!3540 = !DILocation(line: 69, column: 20, scope: !3529)
+!3541 = !DILocation(line: 69, column: 10, scope: !3529)
+!3542 = !DILocation(line: 69, column: 30, scope: !3529)
+!3543 = !{!"tdh_phymem_pamt_add.c:69"}
+!3544 = !DILocation(line: 69, column: 67, scope: !3529)
+!3545 = !DILocation(line: 69, column: 34, scope: !3529)
+!3546 = !DILocation(line: 68, column: 9, scope: !3358)
+!3547 = !DILocation(line: 72, column: 22, scope: !3548)
+!3548 = distinct !DILexicalBlock(scope: !3529, file: !3359, line: 70, column: 5)
+!3549 = !DILocation(line: 72, column: 20, scope: !3548)
+!3550 = !DILocation(line: 73, column: 9, scope: !3548)
+!3551 = !{!"tdh_phymem_pamt_add.c:72"}
+!3552 = !DILocation(line: 76, column: 10, scope: !3553)
+!3553 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 76, column: 9)
+!3554 = !DILocation(line: 76, column: 38, scope: !3553)
+!3555 = !DILocation(line: 76, column: 44, scope: !3553)
+!3556 = !{!"tdh_phymem_pamt_add.c:76"}
+!3557 = !DILocation(line: 76, column: 83, scope: !3553)
+!3558 = !DILocation(line: 76, column: 48, scope: !3553)
+!3559 = !DILocation(line: 76, column: 112, scope: !3553)
+!3560 = !DILocation(line: 77, column: 46, scope: !3553)
+!3561 = !DILocation(line: 77, column: 10, scope: !3553)
+!3562 = !DILocation(line: 76, column: 9, scope: !3358)
+!3563 = !{!"tdh_phymem_pamt_add.c:77"}
+!3564 = !DILocation(line: 80, column: 22, scope: !3565)
+!3565 = distinct !DILexicalBlock(scope: !3553, file: !3359, line: 78, column: 5)
+!3566 = !DILocation(line: 80, column: 20, scope: !3565)
+!3567 = !DILocation(line: 81, column: 9, scope: !3565)
+!3568 = !{!"tdh_phymem_pamt_add.c:80"}
+!3569 = !DILocation(line: 84, column: 10, scope: !3570)
+!3570 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 84, column: 9)
+!3571 = !DILocation(line: 84, column: 9, scope: !3358)
+!3572 = !{!"tdh_phymem_pamt_add.c:84"}
+!3573 = !DILocation(line: 87, column: 22, scope: !3574)
+!3574 = distinct !DILexicalBlock(scope: !3570, file: !3359, line: 85, column: 5)
+!3575 = !DILocation(line: 87, column: 20, scope: !3574)
+!3576 = !DILocation(line: 88, column: 9, scope: !3574)
+!3577 = !{!"tdh_phymem_pamt_add.c:87"}
+!3578 = !DILocation(line: 91, column: 10, scope: !3579)
+!3579 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 91, column: 9)
+!3580 = !DILocation(line: 91, column: 38, scope: !3579)
+!3581 = !DILocation(line: 91, column: 44, scope: !3579)
+!3582 = !{!"tdh_phymem_pamt_add.c:91"}
+!3583 = !DILocation(line: 91, column: 83, scope: !3579)
+!3584 = !DILocation(line: 91, column: 48, scope: !3579)
+!3585 = !DILocation(line: 91, column: 112, scope: !3579)
+!3586 = !DILocation(line: 92, column: 46, scope: !3579)
+!3587 = !DILocation(line: 92, column: 10, scope: !3579)
+!3588 = !DILocation(line: 91, column: 9, scope: !3358)
+!3589 = !{!"tdh_phymem_pamt_add.c:92"}
+!3590 = !DILocation(line: 95, column: 22, scope: !3591)
+!3591 = distinct !DILexicalBlock(scope: !3579, file: !3359, line: 93, column: 5)
+!3592 = !DILocation(line: 95, column: 20, scope: !3591)
+!3593 = !DILocation(line: 96, column: 9, scope: !3591)
+!3594 = !{!"tdh_phymem_pamt_add.c:95"}
+!3595 = !DILocation(line: 99, column: 10, scope: !3596)
+!3596 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 99, column: 9)
+!3597 = !DILocation(line: 99, column: 9, scope: !3358)
+!3598 = !{!"tdh_phymem_pamt_add.c:99"}
+!3599 = !DILocation(line: 102, column: 22, scope: !3600)
+!3600 = distinct !DILexicalBlock(scope: !3596, file: !3359, line: 100, column: 5)
+!3601 = !DILocation(line: 102, column: 20, scope: !3600)
+!3602 = !DILocation(line: 103, column: 9, scope: !3600)
+!3603 = !{!"tdh_phymem_pamt_add.c:102"}
+!3604 = !DILocalVariable(name: "pamt_block", scope: !3358, file: !3359, line: 106, type: !3502)
+!3605 = !DILocation(line: 106, column: 18, scope: !3358)
+!3606 = !DILocation(line: 108, column: 10, scope: !3607)
+!3607 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 108, column: 9)
+!3608 = !DILocation(line: 108, column: 9, scope: !3358)
+!3609 = !{!"tdh_phymem_pamt_add.c:106"}
+!3610 = !DILocation(line: 111, column: 22, scope: !3611)
+!3611 = distinct !DILexicalBlock(scope: !3607, file: !3359, line: 109, column: 5)
+!3612 = !DILocation(line: 111, column: 20, scope: !3611)
+!3613 = !DILocation(line: 112, column: 9, scope: !3611)
+!3614 = !{!"tdh_phymem_pamt_add.c:111"}
+!3615 = !DILocation(line: 115, column: 18, scope: !3358)
+!3616 = !DILocation(line: 115, column: 16, scope: !3358)
+!3617 = !DILocation(line: 117, column: 9, scope: !3618)
+!3618 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 117, column: 9)
+!3619 = !DILocation(line: 117, column: 20, scope: !3618)
+!3620 = !DILocation(line: 117, column: 9, scope: !3358)
+!3621 = !{!"tdh_phymem_pamt_add.c:115"}
+!3622 = !DILocation(line: 120, column: 48, scope: !3623)
+!3623 = distinct !DILexicalBlock(scope: !3618, file: !3359, line: 118, column: 5)
+!3624 = !DILocation(line: 120, column: 22, scope: !3623)
+!3625 = !DILocation(line: 120, column: 20, scope: !3623)
+!3626 = !DILocation(line: 121, column: 9, scope: !3623)
+!3627 = !{!"tdh_phymem_pamt_add.c:120"}
+!3628 = !DILocalVariable(name: "pamt_node_p", scope: !3358, file: !3359, line: 124, type: !36)
+!3629 = !DILocation(line: 124, column: 28, scope: !3358)
+!3630 = !DILocation(line: 124, column: 83, scope: !3358)
+!3631 = !DILocation(line: 126, column: 27, scope: !3632)
+!3632 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 126, column: 9)
+!3633 = !DILocation(line: 126, column: 41, scope: !3632)
+!3634 = !DILocation(line: 126, column: 52, scope: !3632)
+!3635 = !{!"tdh_phymem_pamt_add.c:124"}
+!3636 = !DILocation(line: 126, column: 56, scope: !3632)
+!3637 = !DILocation(line: 126, column: 69, scope: !3632)
+!3638 = !DILocation(line: 126, column: 72, scope: !3632)
+!3639 = !DILocation(line: 126, column: 9, scope: !3358)
+!3640 = !{!"tdh_phymem_pamt_add.c:126"}
+!3641 = !DILocation(line: 129, column: 22, scope: !3642)
+!3642 = distinct !DILexicalBlock(scope: !3632, file: !3359, line: 127, column: 5)
+!3643 = !DILocation(line: 129, column: 20, scope: !3642)
+!3644 = !DILocation(line: 130, column: 9, scope: !3642)
+!3645 = !{!"tdh_phymem_pamt_add.c:129"}
+!3646 = !DILocation(line: 134, column: 19, scope: !3647)
+!3647 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 134, column: 9)
+!3648 = !DILocation(line: 134, column: 9, scope: !3647)
+!3649 = !DILocation(line: 134, column: 42, scope: !3647)
+!3650 = !DILocation(line: 134, column: 34, scope: !3647)
+!3651 = !DILocation(line: 134, column: 31, scope: !3647)
+!3652 = !DILocation(line: 134, column: 9, scope: !3358)
+!3653 = !{!"tdh_phymem_pamt_add.c:134"}
+!3654 = !DILocation(line: 136, column: 22, scope: !3655)
+!3655 = distinct !DILexicalBlock(scope: !3647, file: !3359, line: 135, column: 5)
+!3656 = !DILocation(line: 136, column: 20, scope: !3655)
+!3657 = !DILocation(line: 137, column: 13, scope: !3658)
+!3658 = distinct !DILexicalBlock(scope: !3655, file: !3359, line: 137, column: 13)
+!3659 = !DILocation(line: 137, column: 24, scope: !3658)
+!3660 = !DILocation(line: 137, column: 13, scope: !3655)
+!3661 = !{!"tdh_phymem_pamt_add.c:136"}
+!3662 = !DILocation(line: 139, column: 52, scope: !3663)
+!3663 = distinct !DILexicalBlock(scope: !3658, file: !3359, line: 138, column: 9)
+!3664 = !DILocation(line: 139, column: 26, scope: !3663)
+!3665 = !DILocation(line: 139, column: 24, scope: !3663)
+!3666 = !DILocation(line: 140, column: 13, scope: !3663)
+!3667 = !{!"tdh_phymem_pamt_add.c:139"}
+!3668 = !DILocation(line: 143, column: 31, scope: !3669)
+!3669 = distinct !DILexicalBlock(scope: !3655, file: !3359, line: 143, column: 13)
+!3670 = !DILocation(line: 143, column: 45, scope: !3669)
+!3671 = !DILocation(line: 143, column: 48, scope: !3669)
+!3672 = !DILocation(line: 143, column: 13, scope: !3655)
+!3673 = !{!"tdh_phymem_pamt_add.c:143"}
+!3674 = !DILocation(line: 146, column: 26, scope: !3675)
+!3675 = distinct !DILexicalBlock(scope: !3669, file: !3359, line: 144, column: 9)
+!3676 = !DILocation(line: 146, column: 24, scope: !3675)
+!3677 = !DILocation(line: 147, column: 13, scope: !3675)
+!3678 = !{!"tdh_phymem_pamt_add.c:146"}
+!3679 = !DILocation(line: 149, column: 5, scope: !3655)
+!3680 = !{!"tdh_phymem_pamt_add.c:149"}
+!3681 = !DILocation(line: 151, column: 19, scope: !3682)
+!3682 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 151, column: 9)
+!3683 = !DILocation(line: 151, column: 9, scope: !3682)
+!3684 = !DILocation(line: 151, column: 42, scope: !3682)
+!3685 = !DILocation(line: 151, column: 34, scope: !3682)
+!3686 = !DILocation(line: 151, column: 31, scope: !3682)
+!3687 = !DILocation(line: 151, column: 9, scope: !3358)
+!3688 = !{!"tdh_phymem_pamt_add.c:151"}
+!3689 = !DILocation(line: 153, column: 22, scope: !3690)
+!3690 = distinct !DILexicalBlock(scope: !3682, file: !3359, line: 152, column: 5)
+!3691 = !DILocation(line: 153, column: 20, scope: !3690)
+!3692 = !DILocation(line: 154, column: 13, scope: !3693)
+!3693 = distinct !DILexicalBlock(scope: !3690, file: !3359, line: 154, column: 13)
+!3694 = !DILocation(line: 154, column: 24, scope: !3693)
+!3695 = !DILocation(line: 154, column: 13, scope: !3690)
+!3696 = !{!"tdh_phymem_pamt_add.c:153"}
+!3697 = !DILocation(line: 156, column: 52, scope: !3698)
+!3698 = distinct !DILexicalBlock(scope: !3693, file: !3359, line: 155, column: 9)
+!3699 = !DILocation(line: 156, column: 26, scope: !3698)
+!3700 = !DILocation(line: 156, column: 24, scope: !3698)
+!3701 = !DILocation(line: 157, column: 13, scope: !3698)
+!3702 = !{!"tdh_phymem_pamt_add.c:156"}
+!3703 = !DILocation(line: 160, column: 31, scope: !3704)
+!3704 = distinct !DILexicalBlock(scope: !3690, file: !3359, line: 160, column: 13)
+!3705 = !DILocation(line: 160, column: 45, scope: !3704)
+!3706 = !DILocation(line: 160, column: 48, scope: !3704)
+!3707 = !DILocation(line: 160, column: 13, scope: !3690)
+!3708 = !{!"tdh_phymem_pamt_add.c:160"}
+!3709 = !DILocation(line: 163, column: 26, scope: !3710)
+!3710 = distinct !DILexicalBlock(scope: !3704, file: !3359, line: 161, column: 9)
+!3711 = !DILocation(line: 163, column: 24, scope: !3710)
+!3712 = !DILocation(line: 164, column: 13, scope: !3710)
+!3713 = !{!"tdh_phymem_pamt_add.c:163"}
+!3714 = !DILocation(line: 166, column: 5, scope: !3690)
+!3715 = !{!"tdh_phymem_pamt_add.c:166"}
+!3716 = !DILocation(line: 169, column: 61, scope: !3717)
+!3717 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 169, column: 9)
+!3718 = !DILocation(line: 169, column: 10, scope: !3717)
+!3719 = !DILocation(line: 169, column: 9, scope: !3358)
+!3720 = !{!"tdh_phymem_pamt_add.c:169"}
+!3721 = !DILocation(line: 172, column: 22, scope: !3722)
+!3722 = distinct !DILexicalBlock(scope: !3717, file: !3359, line: 170, column: 5)
+!3723 = !DILocation(line: 172, column: 20, scope: !3722)
+!3724 = !DILocation(line: 173, column: 9, scope: !3722)
+!3725 = !{!"tdh_phymem_pamt_add.c:172"}
+!3726 = !DILocation(line: 176, column: 61, scope: !3727)
+!3727 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 176, column: 9)
+!3728 = !DILocation(line: 176, column: 10, scope: !3727)
+!3729 = !DILocation(line: 176, column: 9, scope: !3358)
+!3730 = !{!"tdh_phymem_pamt_add.c:176"}
+!3731 = !DILocation(line: 178, column: 62, scope: !3732)
+!3732 = distinct !DILexicalBlock(scope: !3727, file: !3359, line: 177, column: 5)
+!3733 = !DILocation(line: 178, column: 9, scope: !3732)
+!3734 = !DILocation(line: 181, column: 22, scope: !3732)
+!3735 = !DILocation(line: 181, column: 20, scope: !3732)
+!3736 = !DILocation(line: 182, column: 9, scope: !3732)
+!3737 = !{!"tdh_phymem_pamt_add.c:178"}
+!3738 = !DILocalVariable(name: "pamt_page_la", scope: !3358, file: !3359, line: 185, type: !3739)
+!3739 = !DICompositeType(tag: DW_TAG_array_type, baseType: !3471, size: 128, elements: !103)
+!3740 = !DILocation(line: 185, column: 19, scope: !3358)
+!3741 = !DILocation(line: 187, column: 57, scope: !3358)
+!3742 = !DILocation(line: 187, column: 23, scope: !3358)
+!3743 = !DILocation(line: 187, column: 5, scope: !3358)
+!3744 = !DILocation(line: 187, column: 21, scope: !3358)
+!3745 = !DILocation(line: 188, column: 57, scope: !3358)
+!3746 = !DILocation(line: 188, column: 23, scope: !3358)
+!3747 = !DILocation(line: 188, column: 5, scope: !3358)
+!3748 = !DILocation(line: 188, column: 21, scope: !3358)
+!3749 = !DILocation(line: 190, column: 25, scope: !3358)
+!3750 = !DILocation(line: 190, column: 5, scope: !3358)
+!3751 = !DILocation(line: 191, column: 25, scope: !3358)
+!3752 = !DILocation(line: 191, column: 5, scope: !3358)
+!3753 = !DILocation(line: 193, column: 5, scope: !3358)
+!3754 = !DILocation(line: 193, column: 18, scope: !3358)
+!3755 = !DILocation(line: 193, column: 21, scope: !3358)
+!3756 = !DILocation(line: 194, column: 5, scope: !3358)
+!3757 = !DILocation(line: 194, column: 18, scope: !3358)
+!3758 = !DILocation(line: 194, column: 34, scope: !3358)
+!3759 = !DILocation(line: 195, column: 48, scope: !3358)
+!3760 = !DILocation(line: 195, column: 5, scope: !3358)
+!3761 = !DILocation(line: 195, column: 18, scope: !3358)
+!3762 = !DILocation(line: 195, column: 28, scope: !3358)
+!3763 = !DILocation(line: 196, column: 48, scope: !3358)
+!3764 = !DILocation(line: 196, column: 5, scope: !3358)
+!3765 = !DILocation(line: 196, column: 18, scope: !3358)
+!3766 = !DILocation(line: 196, column: 28, scope: !3358)
+!3767 = !DILocation(line: 198, column: 13, scope: !3358)
+!3768 = !DILocation(line: 198, column: 5, scope: !3358)
+!3769 = !DILocation(line: 199, column: 13, scope: !3358)
+!3770 = !DILocation(line: 199, column: 5, scope: !3358)
+!3771 = !{!"tdh_phymem_pamt_add.c:185"}
+!3772 = !DILabel(scope: !3358, name: "EXIT", file: !3359, line: 201)
+!3773 = !DILocation(line: 201, column: 1, scope: !3358)
+!3774 = !DILocation(line: 203, column: 27, scope: !3775)
+!3775 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 203, column: 9)
+!3776 = !DILocation(line: 203, column: 9, scope: !3775)
+!3777 = !DILocation(line: 203, column: 9, scope: !3358)
+!3778 = !{!"tdh_phymem_pamt_add.c:201"}
+!3779 = !DILocation(line: 205, column: 9, scope: !3780)
+!3780 = distinct !DILexicalBlock(scope: !3775, file: !3359, line: 204, column: 5)
+!3781 = !DILocation(line: 206, column: 5, scope: !3780)
+!3782 = !{!"tdh_phymem_pamt_add.c:205"}
+!3783 = !DILocation(line: 208, column: 27, scope: !3784)
+!3784 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 208, column: 9)
+!3785 = !DILocation(line: 208, column: 9, scope: !3784)
+!3786 = !DILocation(line: 208, column: 9, scope: !3358)
+!3787 = !{!"tdh_phymem_pamt_add.c:208"}
+!3788 = !DILocation(line: 210, column: 9, scope: !3789)
+!3789 = distinct !DILexicalBlock(scope: !3784, file: !3359, line: 209, column: 5)
+!3790 = !DILocation(line: 211, column: 5, scope: !3789)
+!3791 = !{!"tdh_phymem_pamt_add.c:210"}
+!3792 = !DILocation(line: 213, column: 26, scope: !3793)
+!3793 = distinct !DILexicalBlock(scope: !3358, file: !3359, line: 213, column: 9)
+!3794 = !DILocation(line: 213, column: 9, scope: !3793)
+!3795 = !DILocation(line: 213, column: 9, scope: !3358)
+!3796 = !{!"tdh_phymem_pamt_add.c:213"}
+!3797 = !DILocation(line: 215, column: 9, scope: !3798)
+!3798 = distinct !DILexicalBlock(scope: !3793, file: !3359, line: 214, column: 5)
+!3799 = !DILocation(line: 216, column: 5, scope: !3798)
+!3800 = !{!"tdh_phymem_pamt_add.c:215"}
+!3801 = !DILocation(line: 218, column: 12, scope: !3358)
+!3802 = !DILocation(line: 218, column: 5, scope: !3358)
+!3803 = !{!"tdh_phymem_pamt_add.c:218"}
