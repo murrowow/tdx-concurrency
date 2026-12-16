@@ -1,5 +1,5 @@
 digraph "CFG for 'tdh_mng_key_reclaimid' function" {
 	graph [rankdir=TB];
 	node [shape=box, fontname="Courier"];
-	bb0 [label="BB %1\ntdh_mng_key_reclaimid.c:39\n  %2 = alloca i64, align 8\n  store i64 %0, ptr %2, align 8\n  call void @llvm.dbg.declare(metadata ptr %2, metadata !2648, metadata !DIExpression()), !dbg !2649\n  %3 = load i64, ptr %2, align 8, !dbg !2650\n  ret i64 0, !dbg !2651, !cfg.source !2652"];
+	bb0 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT FACE="Courier">BB %1</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier">tdh_mng_key_reclaimid.c:39</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier">&#160;&#160;%2 = alloca i64, align 8</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier">&#160;&#160;store i64 %0, ptr %2, align 8</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier">&#160;&#160;call void @llvm.dbg.declare(metadata ptr %2, metadata !2648, metadata !DIExpression()), !dbg !2649</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier">&#160;&#160;%3 = load i64, ptr %2, align 8, !dbg !2650</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier" COLOR="red">&#160;&#160;(R, &lt;source unavailable&gt;)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT FACE="Courier">&#160;&#160;ret i64 0, !dbg !2651, !cfg.source !2652</FONT></TD></TR></TABLE>>];
 }

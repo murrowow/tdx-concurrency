@@ -32,16 +32,63 @@ if [ ! -f llvm-tools/function_names ]; then
   -Wl,-rpath,/usr/lib/llvm-18/lib -o llvm-tools/function_names
 fi
 
-#run get function names on ia32_accessors.h
-  ./llvm-tools/function_names src/common/accessors/ia32_accessors.h -- \
+# Build the Clang AST extractor for source-level call arguments
+if [ ! -f llvm-tools/source_call_arguments ] || \
+  [ llvm-tools/source_call_arguments.cpp -nt llvm-tools/source_call_arguments ]; then
+  clang++-18 $(llvm-config-18 --cxxflags) \
+    llvm-tools/source_call_arguments.cpp \
+    /usr/lib/llvm-18/lib/libclang-cpp.so.18.1 \
+    $(llvm-config-18 --ldflags --system-libs --link-shared --libs core) \
+    -Wl,-rpath,/usr/lib/llvm-18/lib \
+    -o llvm-tools/source_call_arguments
+fi
+
+#get all the lock function names
+  ./llvm-tools/function_names src/common/helpers/tdx_locks.h -- \
   -x c -target x86_64-linux-gnu -I. -Iinclude -Isrc -Isrc/common >> temp
 
-# Generate API names and find caller paths with the LLVM pass
+# Generate API names and backtrace all the lock function names to find call path 
 python3 scripts/list_file_names.py > api_calls
+
+# Join AST source expressions to LLVM call sites using their debug locations.
+source_arguments_file=".source_call_arguments.tsv"
+variable_accesses_file=".source_variable_accesses.tsv"
+lock_access_summary_file="lock_access_summary"
+lock_access_summary_tmp=".lock_access_summary.tmp"
+source_files=()
+while IFS= read -r -d '' source_file; do
+  source_files+=("$source_file")
+done < <(find src -type f -name '*.c' -print0)
+if [ ${#source_files[@]} -eq 0 ]; then
+  echo "No C source files found for AST analysis" >&2
+  exit 1
+fi 
+if ! ./llvm-tools/source_call_arguments \
+  --api-functions-file=api_calls \
+  --lock-access-summary-file="$lock_access_summary_tmp" \
+  --variable-accesses-file="$variable_accesses_file" \
+  "${source_files[@]}" -- \
+  -x c -target x86_64-linux-gnu -I. -Iinclude -Isrc -Isrc/common \
+  -Ilibs/ipp/cryptography-primitives-1.0.1/include -w \
+  > "$source_arguments_file"; then
+  rm -f "$source_arguments_file" "$variable_accesses_file" \
+    "$lock_access_summary_tmp"
+  echo "Failed to extract source call arguments with Clang AST" >&2
+  exit 1
+fi
+if ! mv "$lock_access_summary_tmp" "$lock_access_summary_file"; then
+  rm -f "$source_arguments_file" "$variable_accesses_file" \
+    "$lock_access_summary_tmp"
+  echo "Failed to save the lock access summary" >&2
+  exit 1
+fi
+
 if ! opt-18 -load-pass-plugin=./llvm-tools/find_callers.so \
   -passes='find-api-callers' -disable-output \
   --caller-targets-file=temp --api-functions-file=api_calls \
+  --source-call-arguments-file="$source_arguments_file" \
   bin/llvm-ir/tdx-linked.ll > direct_callers; then
+  rm -f "$source_arguments_file" "$variable_accesses_file"
   echo "Failed to find API caller paths" >&2
   exit 1
 fi
@@ -72,19 +119,26 @@ for ir_file in bin/llvm-ir/api-functions/*.ll; do
 
   if ! opt-18 -load-pass-plugin=./llvm-tools/cfg_annotations.so \
     -passes='add-source-line-metadata,print-annotated-cfg' \
-    --cfg-output-dir="bin/llvm-ir/api-functions/" -S "$ir_file" \
+    --cfg-output-dir="bin/llvm-ir/api-functions/" \
+    --lock-access-summary-file="$lock_access_summary_file" \
+    --source-call-arguments-file="$source_arguments_file" \
+    --variable-accesses-file="$variable_accesses_file" \
+    -S "$ir_file" \
     -o "$annotated_ir_file"; then
     rm -f "$annotated_ir_file"
+    rm -f "$source_arguments_file" "$variable_accesses_file"
     echo "Failed to annotate IR or create CFG for $ir_file" >&2
     exit 1
   fi
 
   if ! mv "$annotated_ir_file" "$ir_file"; then
+    rm -f "$source_arguments_file" "$variable_accesses_file"
     echo "Failed to save annotated IR to $ir_file" >&2
     exit 1
   fi
 done
 
+rm -f "$source_arguments_file" "$variable_accesses_file" "$lock_access_summary_file"
 echo "Generated CFG SVGs in bin/llvm-ir/api-functions/"
 
 #delete temp files

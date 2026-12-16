@@ -1,5 +1,6 @@
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/StringRef.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/InstrTypes.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
@@ -19,9 +20,9 @@
 #include <cctype>
 #include <fstream>
 #include <map>
-#include <optional>
 #include <set>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -37,15 +38,37 @@ cl::opt<std::string> APIFunctionsFile(
     "api-functions-file",
     cl::desc("File containing API function names"),
     cl::init("api_calls"));
+cl::opt<std::string> SourceArgumentsFile(
+    "source-call-arguments-file",
+    cl::desc("TSV file mapping source locations to source call arguments"),
+    cl::init(""));
 
 using ArgumentList = std::vector<std::string>;
-using ArgumentOptions = std::set<std::optional<ArgumentList>>;
 using FunctionPair = std::pair<std::string, std::string>;
+using SourceCallKey =
+    std::tuple<std::string, unsigned, unsigned, std::string>;
+using SourceCallLineKey = std::tuple<std::string, unsigned, std::string>;
 
-struct CallTreeNode {
-    ArgumentOptions Arguments;
-    std::map<std::string, CallTreeNode> Children;
+struct SourceCallArguments {
+    std::map<SourceCallKey, std::set<ArgumentList>> ByLocation;
+    std::map<SourceCallLineKey, std::set<ArgumentList>> ByLine;
 };
+
+using LockCallSummary =
+    std::tuple<bool, std::string, ArgumentList, std::string, ArgumentList>;
+using LockCallSummaries = std::set<LockCallSummary>;
+
+std::string normalizeSourcePath(StringRef Path) {
+    std::string Normalized = Path.str();
+    std::replace(Normalized.begin(), Normalized.end(), '\\', '/');
+    for (StringRef Marker : {"/src/", "/include/", "/libs/"}) {
+        size_t MarkerPosition = Normalized.find(Marker.str());
+        if (MarkerPosition != std::string::npos) {
+            return Normalized.substr(MarkerPosition + 1);
+        }
+    }
+    return Normalized;
+}
 
 std::string normalizedFunctionName(StringRef Name) {
     size_t SuffixStart = Name.rfind('.');
@@ -83,29 +106,161 @@ std::set<std::string> readFunctionNames(StringRef Filename) {
     return Names;
 }
 
-std::string formatArgument(const CallBase &Call, unsigned Index,
-                           ModuleSlotTracker &SlotTracker) {
-    const Value *Argument = Call.getArgOperand(Index);
+SourceCallArguments readSourceCallArguments(StringRef Filename) {
+    SourceCallArguments ArgumentsByLocation;
+    if (Filename.empty()) {
+        return ArgumentsByLocation;
+    }
+
+    std::ifstream Input(Filename.str());
+    if (!Input) {
+        errs() << "Could not read source call arguments " << Filename << '\n';
+        report_fatal_error("Failed to load source call arguments");
+    }
+
+    std::string Line;
+    while (std::getline(Input, Line)) {
+        std::vector<std::string> Fields;
+        size_t Start = 0;
+        while (true) {
+            size_t Separator = Line.find('\t', Start);
+            Fields.push_back(Line.substr(
+                Start, Separator == std::string::npos
+                           ? std::string::npos
+                           : Separator - Start));
+            if (Separator == std::string::npos) {
+                break;
+            }
+            Start = Separator + 1;
+        }
+
+        unsigned LineNumber = 0;
+        unsigned Column = 0;
+        if (Fields.size() < 4 ||
+            StringRef(Fields[1]).getAsInteger(10, LineNumber) ||
+            StringRef(Fields[2]).getAsInteger(10, Column)) {
+            errs() << "Invalid source call argument record: " << Line << '\n';
+            report_fatal_error("Failed to parse source call arguments");
+        }
+
+        ArgumentList SourceArguments(Fields.begin() + 4, Fields.end());
+        std::string Path = normalizeSourcePath(Fields[0]);
+        std::string Callee = normalizedFunctionName(Fields[3]);
+        ArgumentsByLocation.ByLocation[
+            {Path, LineNumber, Column, Callee}]
+            .insert(SourceArguments);
+        ArgumentsByLocation.ByLine[{Path, LineNumber, Callee}].insert(
+            std::move(SourceArguments));
+    }
+    if (Input.bad()) {
+        errs() << "Error while reading source call arguments " << Filename
+               << '\n';
+        report_fatal_error("Failed to load source call arguments");
+    }
+    return ArgumentsByLocation;
+}
+
+std::string sourcePath(const DIFile &File) {
+    StringRef Filename = File.getFilename();
+    StringRef Directory = File.getDirectory();
+    std::string Path;
+    if (!Filename.empty() && Filename.front() == '/') {
+        Path = Filename.str();
+    } else if (Directory.empty()) {
+        Path = Filename.str();
+    } else {
+        Path = Directory.str() + "/" + Filename.str();
+    }
+    return normalizeSourcePath(Path);
+}
+
+const ArgumentList *findSourceArguments(
+    const CallBase &Call, const Function &Callee,
+    const SourceCallArguments &ArgumentsByLocation) {
+    DebugLoc Location = Call.getDebugLoc();
+    if (!Location || !Location->getScope() ||
+        !Location->getScope()->getFile()) {
+        return nullptr;
+    }
+
+    const std::string Path = sourcePath(*Location->getScope()->getFile());
+    const std::string CalleeName = normalizedFunctionName(Callee.getName());
+    auto findUniqueMatchingArguments =
+        [&Call](const std::set<ArgumentList> &Candidates)
+        -> const ArgumentList * {
+        const ArgumentList *Match = nullptr;
+        for (const ArgumentList &Candidate : Candidates) {
+            if (Candidate.size() != Call.arg_size()) {
+                continue;
+            }
+            if (Match) {
+                return nullptr;
+            }
+            Match = &Candidate;
+        }
+        return Match;
+    };
+
+    auto Exact = ArgumentsByLocation.ByLocation.find(
+        {Path, Location->getLine(), Location->getColumn(), CalleeName});
+    if (Exact != ArgumentsByLocation.ByLocation.end()) {
+        return findUniqueMatchingArguments(Exact->second);
+    }
+
+    auto ByLine = ArgumentsByLocation.ByLine.find(
+        {Path, Location->getLine(), CalleeName});
+    if (ByLine == ArgumentsByLocation.ByLine.end()) {
+        return nullptr;
+    }
+    return findUniqueMatchingArguments(ByLine->second);
+}
+
+std::string formatArgument(const CallBase &Call, const Function &Callee,
+                           unsigned Index, ModuleSlotTracker &SlotTracker,
+                           const ArgumentList *SourceArguments) {
+    const Value *ActualArgument = Call.getArgOperand(Index);
+    const Argument *FormalArgument =
+        Index < Callee.arg_size() ? Callee.getArg(Index) : nullptr;
     std::string Text;
     raw_string_ostream Output(Text);
-    Argument->getType()->print(Output);
 
     std::string Attributes =
         Call.getAttributes().getParamAttrs(Index).getAsString();
-    if (!Attributes.empty()) {
-        Output << ' ' << Attributes;
+    if (FormalArgument) {
+        if (FormalArgument->hasName()) {
+            Output << FormalArgument->getName();
+        } else {
+            Output << "arg" << Index;
+        }
+        Output << ": ";
+        FormalArgument->getType()->print(Output);
+        Output << " <- ";
+    } else {
+        Output << "vararg" << Index - Callee.arg_size() << ": ";
+        ActualArgument->getType()->print(Output);
+        Output << " <- ";
     }
-    Output << ' ';
-    Argument->printAsOperand(Output, false, SlotTracker);
+    if (!Attributes.empty()) {
+        Output << Attributes << ' ';
+    }
+    ActualArgument->printAsOperand(Output, false, SlotTracker);
+    if (SourceArguments) {
+        Output << " [source: " << (*SourceArguments)[Index] << ']';
+    }
     return Output.str();
 }
 
 ArgumentList formatArguments(const CallBase &Call,
-                             ModuleSlotTracker &SlotTracker) {
+                             const Function &Callee,
+                             ModuleSlotTracker &SlotTracker,
+                             const SourceCallArguments &SourceArgumentsByLocation) {
     ArgumentList Arguments;
     Arguments.reserve(Call.arg_size());
+    const ArgumentList *SourceArguments =
+        findSourceArguments(Call, Callee, SourceArgumentsByLocation);
     for (unsigned Index = 0; Index < Call.arg_size(); ++Index) {
-        Arguments.push_back(formatArgument(Call, Index, SlotTracker));
+        Arguments.push_back(formatArgument(Call, Callee, Index, SlotTracker,
+                                            SourceArguments));
     }
     return Arguments;
 }
@@ -121,29 +276,8 @@ std::string join(const std::vector<std::string> &Parts, StringRef Separator) {
     return Result;
 }
 
-std::string formatCallArguments(const ArgumentOptions &Options) {
-    std::vector<std::string> FormattedOptions;
-    for (const std::optional<ArgumentList> &Arguments : Options) {
-        FormattedOptions.push_back(
-            Arguments ? join(*Arguments, ", ") : "arguments unavailable");
-    }
-    if (FormattedOptions.empty()) {
-        return "(arguments unavailable)";
-    }
-    if (FormattedOptions.size() == 1) {
-        return "(" + FormattedOptions.front() + ")";
-    }
-
-    std::vector<std::string> BracketedOptions;
-    BracketedOptions.reserve(FormattedOptions.size());
-    for (const std::string &Option : FormattedOptions) {
-        BracketedOptions.push_back("[" + Option + "]");
-    }
-    return "(" + join(BracketedOptions, " | ") + ")";
-}
-
-void addCallPath(
-    std::map<std::string, CallTreeNode> &CallTrees,
+void addCallSummary(
+    std::map<std::string, LockCallSummaries> &SummariesByAPI,
     const std::vector<const Function *> &Path,
     const std::map<FunctionPair, std::set<ArgumentList>> &ArgumentsByPair) {
     if (Path.size() < 2) {
@@ -151,43 +285,29 @@ void addCallPath(
     }
 
     std::string APIFunction = normalizedFunctionName(Path.front()->getName());
-    CallTreeNode *Node = &CallTrees[APIFunction];
-    for (size_t Index = 0; Index + 1 < Path.size(); ++Index) {
-        std::string CallerName =
-            normalizedFunctionName(Path[Index]->getName());
-        std::string CalleeName =
-            normalizedFunctionName(Path[Index + 1]->getName());
-        CallTreeNode &Child = Node->Children[CalleeName];
+    std::string LockFunction = normalizedFunctionName(Path.back()->getName());
+    std::string LockCaller =
+        normalizedFunctionName(Path[Path.size() - 2]->getName());
+    const std::set<ArgumentList> &LockArguments =
+        ArgumentsByPair.at({LockCaller, LockFunction});
 
-        auto Arguments =
-            ArgumentsByPair.find({CallerName, CalleeName});
-        if (Arguments == ArgumentsByPair.end()) {
-            Child.Arguments.insert(std::nullopt);
-        } else {
-            for (const ArgumentList &ArgumentList : Arguments->second) {
-                Child.Arguments.insert(ArgumentList);
-            }
+    LockCallSummaries &Summaries = SummariesByAPI[APIFunction];
+    if (Path.size() == 2) {
+        for (const ArgumentList &Arguments : LockArguments) {
+            Summaries.emplace(true, "", ArgumentList{}, LockFunction,
+                              Arguments);
         }
-        Node = &Child;
+        return;
     }
-}
 
-void printCallTree(
-    const std::map<std::string, CallTreeNode> &Tree,
-    std::vector<std::string> &Path) {
-    for (const auto &[FunctionName, Node] : Tree) {
-        std::string CallName = FunctionName;
-        if (!Path.empty()) {
-            CallName += formatCallArguments(Node.Arguments);
+    std::string EntryFunction = normalizedFunctionName(Path[1]->getName());
+    const std::set<ArgumentList> &EntryArguments =
+        ArgumentsByPair.at({APIFunction, EntryFunction});
+    for (const ArgumentList &EntryCallArguments : EntryArguments) {
+        for (const ArgumentList &LockCallArguments : LockArguments) {
+            Summaries.emplace(false, EntryFunction, EntryCallArguments,
+                              LockFunction, LockCallArguments);
         }
-        Path.push_back(std::move(CallName));
-
-        if (Node.Children.empty()) {
-            outs() << join(Path, " --> ") << '\n';
-        } else {
-            printCallTree(Node.Children, Path);
-        }
-        Path.pop_back();
     }
 }
 
@@ -198,6 +318,8 @@ public:
             readFunctionNames(CallerTargetsFile);
         const std::set<std::string> APIFunctions =
             readFunctionNames(APIFunctionsFile);
+        const SourceCallArguments SourceArgumentsByLocation =
+            readSourceCallArguments(SourceArgumentsFile);
 
         std::map<const Function *, std::set<const Function *>> CallersByCallee;
         std::map<FunctionPair, std::set<ArgumentList>> ArgumentsByPair;
@@ -221,11 +343,12 @@ public:
                     normalizedFunctionName(Callee->getName());
                 CallersByCallee[Callee].insert(&Caller);
                 ArgumentsByPair[{CallerName, CalleeName}].insert(
-                    formatArguments(*Call, SlotTracker));
+                    formatArguments(*Call, *Callee, SlotTracker,
+                                    SourceArgumentsByLocation));
             }
         }
 
-        std::map<std::string, CallTreeNode> CallTrees;
+        std::map<std::string, LockCallSummaries> SummariesByAPI;
         for (const std::string &Target : Targets) {
             for (Function &TargetFunction : M) {
                 if (normalizedFunctionName(TargetFunction.getName()) != Target) {
@@ -260,7 +383,8 @@ public:
                             std::vector<const Function *> CallPath{Caller};
                             CallPath.insert(CallPath.end(), State.Path.rbegin(),
                                             State.Path.rend());
-                            addCallPath(CallTrees, CallPath, ArgumentsByPair);
+                            addCallSummary(SummariesByAPI, CallPath,
+                                           ArgumentsByPair);
                             continue;
                         }
 
@@ -274,15 +398,23 @@ public:
             }
         }
 
-        if (CallTrees.empty()) {
+        if (SummariesByAPI.empty()) {
             outs() << "No API caller paths found\n";
             return PreservedAnalyses::all();
         }
 
-        for (const auto &[APIFunction, Tree] : CallTrees) {
+        for (const auto &[APIFunction, Summaries] : SummariesByAPI) {
             outs() << APIFunction << ":\n";
-            std::vector<std::string> Path{APIFunction};
-            printCallTree(Tree.Children, Path);
+            for (const auto &[DirectLockCall, EntryFunction, EntryArguments,
+                              LockFunction, LockArguments] : Summaries) {
+                outs() << APIFunction << " -> ";
+                if (!DirectLockCall) {
+                    outs() << EntryFunction << '('
+                           << join(EntryArguments, ", ") << ") -> ";
+                }
+                outs() << LockFunction << '('
+                       << join(LockArguments, ", ") << ")\n";
+            }
         }
         return PreservedAnalyses::all();
     }

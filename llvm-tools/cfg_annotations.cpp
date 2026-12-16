@@ -20,6 +20,15 @@
 #include "llvm/Support/Program.h"
 #include "llvm/Support/raw_ostream.h"
 
+#include <algorithm>
+#include <fstream>
+#include <map>
+#include <set>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <vector>
+
 using namespace llvm;
 
 namespace {
@@ -29,8 +38,403 @@ cl::opt<std::string> CFGOutputDirectory(
     cl::init("."));
 cl::opt<std::string> CFGDotProgram(
     "cfg-dot-program", cl::desc("Graphviz dot executable"), cl::init("dot"));
+cl::opt<std::string> LockAccessSummaryFile(
+    "lock-access-summary-file",
+    cl::desc("Summary file containing API lock access effects"),
+    cl::init(""));
+cl::opt<std::string> SourceCallArgumentsFile(
+    "source-call-arguments-file",
+    cl::desc("TSV file mapping source call locations to argument expressions"),
+    cl::init(""));
+cl::opt<std::string> VariableAccessesFile(
+    "variable-accesses-file",
+    cl::desc("TSV file mapping source lines to variable reads and writes"),
+    cl::init(""));
 
 constexpr StringLiteral SourceMetadataKind = "cfg.source";
+using CFGCallKey =
+    std::tuple<std::string, std::string, unsigned, unsigned, std::string>;
+using CFGLineKey =
+    std::tuple<std::string, std::string, unsigned, std::string>;
+using SourceArgumentList = std::vector<std::string>;
+using SourceCallKey =
+    std::tuple<std::string, unsigned, unsigned, std::string>;
+using SourceCallLineKey = std::tuple<std::string, unsigned, std::string>;
+using VariableAccessLineKey = std::tuple<std::string, unsigned>;
+
+struct CFGAccessSummaries {
+    std::map<CFGCallKey, std::set<std::string>> ByLocation;
+    std::map<CFGLineKey, std::map<unsigned, std::set<std::string>>> ByLine;
+};
+
+struct CFGSourceArguments {
+    std::map<SourceCallKey, std::set<SourceArgumentList>> ByLocation;
+    std::map<SourceCallLineKey, std::set<SourceArgumentList>> ByLine;
+};
+
+struct CFGVariableAccesses {
+    std::map<VariableAccessLineKey, std::set<std::string>> ByLine;
+};
+
+std::string normalizeSourcePath(StringRef Path) {
+    std::string Normalized = Path.str();
+    std::replace(Normalized.begin(), Normalized.end(), '\\', '/');
+    for (StringRef Marker : {"/src/", "/include/", "/libs/"}) {
+        size_t MarkerPosition = Normalized.find(Marker.str());
+        if (MarkerPosition != std::string::npos) {
+            return Normalized.substr(MarkerPosition + 1);
+        }
+    }
+    return Normalized;
+}
+
+std::string sourcePath(const DIFile &File) {
+    StringRef Filename = File.getFilename();
+    StringRef Directory = File.getDirectory();
+    std::string Path;
+    if (!Filename.empty() && Filename.front() == '/') {
+        Path = Filename.str();
+    } else if (Directory.empty()) {
+        Path = Filename.str();
+    } else {
+        Path = Directory.str() + "/" + Filename.str();
+    }
+    return normalizeSourcePath(Path);
+}
+
+std::string normalizedFunctionName(StringRef Name) {
+    size_t SuffixStart = Name.rfind('.');
+    if (SuffixStart == StringRef::npos || SuffixStart + 1 == Name.size()) {
+        return Name.str();
+    }
+    for (char Character : Name.drop_front(SuffixStart + 1)) {
+        if (Character < '0' || Character > '9') {
+            return Name.str();
+        }
+    }
+    return Name.take_front(SuffixStart).str();
+}
+
+CFGAccessSummaries readCFGAccessSummaries(StringRef Filename) {
+    CFGAccessSummaries Summaries;
+    if (Filename.empty()) {
+        return Summaries;
+    }
+
+    std::ifstream Input(Filename.str());
+    if (!Input) {
+        errs() << "Could not read lock access summary " << Filename << '\n';
+        report_fatal_error("Failed to load CFG lock access summaries");
+    }
+
+    std::string CurrentAPI;
+    std::string Line;
+    while (std::getline(Input, Line)) {
+        StringRef Record(Line);
+        StringRef Trimmed = Record.trim();
+        if (Trimmed.empty()) {
+            continue;
+        }
+        if (!Record.empty() && Record.front() != ' ' &&
+            Trimmed.back() == ':') {
+            CurrentAPI = Trimmed.drop_back().str();
+            continue;
+        }
+
+        constexpr StringLiteral TriggerMarker = " [cfg-call: ";
+        size_t TriggerPosition = Record.rfind(TriggerMarker);
+        if (TriggerPosition == StringRef::npos) {
+            if (Record.find(" via ") != StringRef::npos) {
+                errs() << "Lock summary entry is missing its CFG call site: "
+                       << Line << '\n';
+                report_fatal_error("Malformed CFG lock access summary");
+            }
+            continue;
+        }
+        if (CurrentAPI.empty()) {
+            errs() << "Lock summary entry appears before an API heading: "
+                   << Line << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+
+        StringRef Effect = Record.take_front(TriggerPosition).trim();
+        size_t ViaPosition = Effect.find(" via ");
+        if (ViaPosition == StringRef::npos) {
+            errs() << "Malformed lock effect in summary: " << Line << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+        Effect = Effect.take_front(ViaPosition).trim();
+        size_t ModeSeparator = Effect.find(' ');
+        if (ModeSeparator == StringRef::npos) {
+            errs() << "Malformed lock effect mode in summary: " << Line
+                   << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+        StringRef Mode = Effect.take_front(ModeSeparator);
+        StringRef Expression = Effect.drop_front(ModeSeparator + 1).trim();
+        if ((Mode != "R" && Mode != "W" && Mode != "R/W") ||
+            Expression.empty()) {
+            errs() << "Invalid lock effect in summary: " << Line << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+
+        StringRef Trigger = Record.drop_front(TriggerPosition +
+                                               TriggerMarker.size());
+        if (Trigger.empty() || Trigger.back() != ']') {
+            errs() << "Malformed CFG call location in summary: " << Line
+                   << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+        Trigger = Trigger.drop_back();
+        size_t AtPosition = Trigger.find('@');
+        if (AtPosition == StringRef::npos) {
+            errs() << "Malformed CFG call target in summary: " << Line << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+
+        StringRef Callee = Trigger.take_front(AtPosition);
+        StringRef Location = Trigger.drop_front(AtPosition + 1);
+        size_t ColumnSeparator = Location.rfind(':');
+        size_t LineSeparator =
+            ColumnSeparator == StringRef::npos
+                ? StringRef::npos
+                : Location.take_front(ColumnSeparator).rfind(':');
+        unsigned LineNumber = 0;
+        unsigned Column = 0;
+        if (Callee.empty() || LineSeparator == StringRef::npos ||
+            Location.drop_front(ColumnSeparator + 1)
+                .getAsInteger(10, Column) ||
+            Location.slice(LineSeparator + 1, ColumnSeparator)
+                .getAsInteger(10, LineNumber)) {
+            errs() << "Invalid CFG call location in summary: " << Line << '\n';
+            report_fatal_error("Malformed CFG lock access summary");
+        }
+
+        std::string Path = normalizeSourcePath(
+            Location.take_front(LineSeparator));
+        std::string CalleeName = normalizedFunctionName(Callee);
+        std::string EffectText = "(";
+        EffectText += Mode.str();
+        EffectText += ", ";
+        EffectText += Expression.str();
+        EffectText += ")";
+        Summaries.ByLocation[{CurrentAPI, Path, LineNumber, Column,
+                              CalleeName}]
+            .insert(EffectText);
+        Summaries.ByLine[{CurrentAPI, Path, LineNumber, CalleeName}][Column]
+            .insert(std::move(EffectText));
+    }
+    if (Input.bad()) {
+        errs() << "Error while reading lock access summary " << Filename
+               << '\n';
+        report_fatal_error("Failed to load CFG lock access summaries");
+    }
+    return Summaries;
+}
+
+CFGSourceArguments readCFGSourceArguments(StringRef Filename) {
+    CFGSourceArguments ArgumentsByLocation;
+    if (Filename.empty()) {
+        return ArgumentsByLocation;
+    }
+
+    std::ifstream Input(Filename.str());
+    if (!Input) {
+        errs() << "Could not read source call arguments " << Filename << '\n';
+        report_fatal_error("Failed to load CFG source call arguments");
+    }
+
+    std::string Line;
+    while (std::getline(Input, Line)) {
+        std::vector<std::string> Fields;
+        size_t Start = 0;
+        while (true) {
+            size_t Separator = Line.find('\t', Start);
+            Fields.push_back(Line.substr(
+                Start, Separator == std::string::npos
+                           ? std::string::npos
+                           : Separator - Start));
+            if (Separator == std::string::npos) {
+                break;
+            }
+            Start = Separator + 1;
+        }
+
+        unsigned LineNumber = 0;
+        unsigned Column = 0;
+        if (Fields.size() < 4 ||
+            StringRef(Fields[1]).getAsInteger(10, LineNumber) ||
+            StringRef(Fields[2]).getAsInteger(10, Column)) {
+            errs() << "Invalid source call argument record: " << Line << '\n';
+            report_fatal_error("Malformed CFG source call arguments");
+        }
+
+        SourceArgumentList SourceArguments(Fields.begin() + 4, Fields.end());
+        std::string Path = normalizeSourcePath(Fields[0]);
+        std::string Callee = normalizedFunctionName(Fields[3]);
+        ArgumentsByLocation.ByLocation[
+            {Path, LineNumber, Column, Callee}]
+            .insert(SourceArguments);
+        ArgumentsByLocation.ByLine[{Path, LineNumber, Callee}].insert(
+            std::move(SourceArguments));
+    }
+    if (Input.bad()) {
+        errs() << "Error while reading source call arguments " << Filename
+               << '\n';
+        report_fatal_error("Failed to load CFG source call arguments");
+    }
+    return ArgumentsByLocation;
+}
+
+CFGVariableAccesses readCFGVariableAccesses(StringRef Filename) {
+    CFGVariableAccesses AccessesByLine;
+    if (Filename.empty()) {
+        return AccessesByLine;
+    }
+
+    std::ifstream Input(Filename.str());
+    if (!Input) {
+        errs() << "Could not read variable accesses " << Filename << '\n';
+        report_fatal_error("Failed to load CFG variable accesses");
+    }
+
+    std::string Line;
+    while (std::getline(Input, Line)) {
+        std::vector<std::string> Fields;
+        size_t Start = 0;
+        while (true) {
+            size_t Separator = Line.find('\t', Start);
+            Fields.push_back(Line.substr(
+                Start, Separator == std::string::npos
+                           ? std::string::npos
+                           : Separator - Start));
+            if (Separator == std::string::npos) {
+                break;
+            }
+            Start = Separator + 1;
+        }
+
+        unsigned LineNumber = 0;
+        unsigned Column = 0;
+        if (Fields.size() != 5 ||
+            StringRef(Fields[1]).getAsInteger(10, LineNumber) ||
+            StringRef(Fields[2]).getAsInteger(10, Column) ||
+            (Fields[3] != "R" && Fields[3] != "W" && Fields[3] != "R/W")) {
+            errs() << "Invalid source variable access record: " << Line
+                   << '\n';
+            report_fatal_error("Malformed CFG variable accesses");
+        }
+        (void)Column;
+        std::string Path = normalizeSourcePath(Fields[0]);
+        std::string Access = "(";
+        Access += Fields[3];
+        Access += ", ";
+        Access += Fields[4];
+        Access += ")";
+        AccessesByLine.ByLine[{Path, LineNumber}].insert(std::move(Access));
+    }
+    if (Input.bad()) {
+        errs() << "Error while reading variable accesses " << Filename << '\n';
+        report_fatal_error("Failed to load CFG variable accesses");
+    }
+    return AccessesByLine;
+}
+
+const SourceArgumentList *findSourceArguments(
+    const CallBase &Call, const Function &Callee,
+    const CFGSourceArguments &ArgumentsByLocation) {
+    DebugLoc Location = Call.getDebugLoc();
+    if (!Location || !Location->getScope() ||
+        !Location->getScope()->getFile()) {
+        return nullptr;
+    }
+
+    const std::string Path = sourcePath(*Location->getScope()->getFile());
+    const std::string CalleeName =
+        normalizedFunctionName(Callee.getName());
+    auto FindUniqueMatchingArguments =
+        [&Call](const std::set<SourceArgumentList> &Candidates)
+        -> const SourceArgumentList * {
+        const SourceArgumentList *Match = nullptr;
+        for (const SourceArgumentList &Candidate : Candidates) {
+            if (Candidate.size() != Call.arg_size()) {
+                continue;
+            }
+            if (Match) {
+                return nullptr;
+            }
+            Match = &Candidate;
+        }
+        return Match;
+    };
+
+    auto Exact = ArgumentsByLocation.ByLocation.find(
+        {Path, Location->getLine(), Location->getColumn(), CalleeName});
+    if (Exact != ArgumentsByLocation.ByLocation.end()) {
+        return FindUniqueMatchingArguments(Exact->second);
+    }
+
+    auto ByLine = ArgumentsByLocation.ByLine.find(
+        {Path, Location->getLine(), CalleeName});
+    if (ByLine == ArgumentsByLocation.ByLine.end()) {
+        return nullptr;
+    }
+    return FindUniqueMatchingArguments(ByLine->second);
+}
+
+std::string formatSourceCall(StringRef Callee,
+                             const SourceArgumentList &Arguments) {
+    std::string Formatted = Callee.str() + "(";
+    for (size_t Index = 0; Index < Arguments.size(); ++Index) {
+        if (Index != 0) {
+            Formatted += ", ";
+        }
+        Formatted += Arguments[Index];
+    }
+    Formatted += ")";
+    return Formatted;
+}
+
+std::vector<std::string> lockAccessesForCall(
+    const Function &API, const Instruction &Instruction,
+    const CFGAccessSummaries &Summaries) {
+    const auto *Call = dyn_cast<CallBase>(&Instruction);
+    const Function *Callee = Call ? Call->getCalledFunction() : nullptr;
+    DebugLoc Location = Call ? Call->getDebugLoc() : DebugLoc();
+    if (!Callee || !Location || !Location->getScope() ||
+        !Location->getScope()->getFile()) {
+        return {};
+    }
+
+    const std::string APIName = normalizedFunctionName(API.getName());
+    const std::string Path =
+        sourcePath(*Location->getScope()->getFile());
+    const std::string CalleeName =
+        normalizedFunctionName(Callee->getName());
+    auto Exact = Summaries.ByLocation.find(
+        {APIName, Path, Location->getLine(), Location->getColumn(),
+         CalleeName});
+    if (Exact != Summaries.ByLocation.end()) {
+        return std::vector<std::string>(Exact->second.begin(),
+                                        Exact->second.end());
+    }
+
+    auto ByLine = Summaries.ByLine.find(
+        {APIName, Path, Location->getLine(), CalleeName});
+    if (ByLine == Summaries.ByLine.end() || ByLine->second.empty()) {
+        return {};
+    }
+    const std::set<std::string> *UniqueEffects = nullptr;
+    for (const auto &[Column, Effects] : ByLine->second) {
+        (void)Column;
+        if (UniqueEffects && *UniqueEffects != Effects) {
+            return {};
+        }
+        UniqueEffects = &Effects;
+    }
+    return std::vector<std::string>(UniqueEffects->begin(),
+                                    UniqueEffects->end());
+}
 
 std::string escapeDot(StringRef Text) {
     std::string Escaped;
@@ -54,6 +458,76 @@ std::string escapeDot(StringRef Text) {
         }
     }
     return Escaped;
+}
+
+std::string escapeHTML(StringRef Text) {
+    std::string Escaped;
+    Escaped.reserve(Text.size());
+    for (char Character : Text) {
+        switch (Character) {
+        case '&':
+            Escaped += "&amp;";
+            break;
+        case '<':
+            Escaped += "&lt;";
+            break;
+        case '>':
+            Escaped += "&gt;";
+            break;
+        case '"':
+            Escaped += "&quot;";
+            break;
+        default:
+            Escaped += Character;
+            break;
+        }
+    }
+    return Escaped;
+}
+
+std::string htmlCFGLabel(StringRef Label) {
+    std::string HTML =
+        "<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"1\">";
+    size_t Start = 0;
+    while (Start <= Label.size()) {
+        size_t End = Label.find('\n', Start);
+        if (End == StringRef::npos) {
+            End = Label.size();
+        }
+        StringRef Line = Label.slice(Start, End);
+        StringRef Content = Line.trim();
+        if (!Content.empty()) {
+            bool IsSourceCall =
+                Content.take_front(12) == "source call:";
+            bool IsAccessTuple =
+                Content.take_front(4) == "(R, " ||
+                Content.take_front(4) == "(W, " ||
+                Content.take_front(5) == "(R/W,";
+            bool IsIndented = Line.take_front(2) == "  ";
+            if (IsIndented) {
+                Line = Line.drop_front(2);
+            }
+
+            HTML += "<TR><TD ALIGN=\"LEFT\"><FONT FACE=\"Courier\"";
+            if (IsSourceCall) {
+                HTML += " COLOR=\"blue\"";
+            } else if (IsAccessTuple) {
+                HTML += " COLOR=\"red\"";
+            }
+            HTML += ">";
+            if (IsIndented) {
+                HTML += "&#160;&#160;";
+            }
+            HTML += escapeHTML(Line);
+            HTML += "</FONT></TD></TR>";
+        }
+        if (End == Label.size()) {
+            break;
+        }
+        Start = End + 1;
+    }
+    HTML += "</TABLE>";
+    return HTML;
 }
 
 std::string blockName(const BasicBlock &BB) {
@@ -128,7 +602,10 @@ public:
 };
 
 class PrintAnnotatedCFGPass : public PassInfoMixin<PrintAnnotatedCFGPass> {
-    bool writeCFG(Function &F, StringRef DotExecutable) {
+    bool writeCFG(Function &F, StringRef DotExecutable,
+                  const CFGAccessSummaries &AccessSummaries,
+                  const CFGSourceArguments &SourceArgumentsByLocation,
+                  const CFGVariableAccesses &VariableAccessesByLine) {
         SmallString<256> DotPath(CFGOutputDirectory);
         sys::path::append(DotPath, F.getName() + ".dot");
         SmallString<256> SVGPath(CFGOutputDirectory);
@@ -161,16 +638,55 @@ class PrintAnnotatedCFGPass : public PassInfoMixin<PrintAnnotatedCFGPass> {
                 Label += "\n";
                 Label += Annotation.str();
             }
+            std::set<std::string> BlockVariableAccesses;
             for (const Instruction &I : BB) {
+                if (DebugLoc Location = I.getDebugLoc();
+                    Location && Location->getScope() &&
+                    Location->getScope()->getFile()) {
+                    auto Accesses = VariableAccessesByLine.ByLine.find(
+                        {sourcePath(*Location->getScope()->getFile()),
+                         Location->getLine()});
+                    if (Accesses != VariableAccessesByLine.ByLine.end()) {
+                        BlockVariableAccesses.insert(Accesses->second.begin(),
+                                                     Accesses->second.end());
+                    }
+                }
+                if (&I == BB.getTerminator()) {
+                    for (const std::string &Access : BlockVariableAccesses) {
+                        Label += "\n  ";
+                        Label += Access;
+                    }
+                }
+
+                const auto *Call = dyn_cast<CallBase>(&I);
+                const Function *Callee =
+                    Call ? Call->getCalledFunction() : nullptr;
+                const SourceArgumentList *SourceArguments =
+                    Call && Callee
+                        ? findSourceArguments(*Call, *Callee,
+                                              SourceArgumentsByLocation)
+                        : nullptr;
+                std::vector<std::string> LockAccesses =
+                    lockAccessesForCall(F, I, AccessSummaries);
                 std::string InstructionText;
                 raw_string_ostream InstructionOutput(InstructionText);
                 I.print(InstructionOutput);
                 Label += "\n";
                 Label += InstructionOutput.str();
+                if (SourceArguments) {
+                    Label += "\n  source call: ";
+                    Label += formatSourceCall(
+                        normalizedFunctionName(Callee->getName()),
+                        *SourceArguments);
+                }
+                for (const std::string &Access : LockAccesses) {
+                    Label += "\n  ";
+                    Label += Access;
+                }
             }
 
-            Output << "\tbb" << BlockIndex << " [label=\""
-                   << escapeDot(Label) << "\"];\n";
+            Output << "\tbb" << BlockIndex << " [label=<"
+                   << htmlCFGLabel(Label) << ">];\n";
         }
 
         for (const BasicBlock &BB : F) {
@@ -229,10 +745,18 @@ public:
             report_fatal_error("Could not locate Graphviz dot");
         }
 
+        const CFGAccessSummaries AccessSummaries =
+            readCFGAccessSummaries(LockAccessSummaryFile);
+        const CFGSourceArguments SourceArgumentsByLocation =
+            readCFGSourceArguments(SourceCallArgumentsFile);
+        const CFGVariableAccesses VariableAccessesByLine =
+            readCFGVariableAccesses(VariableAccessesFile);
         bool Success = true;
         for (Function &F : M) {
             if (!F.isDeclaration()) {
-                Success &= writeCFG(F, *DotExecutable);
+                Success &= writeCFG(F, *DotExecutable, AccessSummaries,
+                                    SourceArgumentsByLocation,
+                                    VariableAccessesByLine);
             }
         }
         if (!Success) {

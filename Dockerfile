@@ -45,6 +45,7 @@ RUN if [ -f /etc/apt/sources.list ]; then sed -i 's|http://ports.ubuntu.com/ubun
     g++ \
     git \
     clang \
+    libclang-18-dev \
     lld \
     llvm \
     llvm-18-dev \
