@@ -142,5 +142,5 @@ rm -f "$source_arguments_file" "$variable_accesses_file" "$lock_access_summary_f
 echo "Generated CFG SVGs in bin/llvm-ir/api-functions/"
 
 #delete temp files
-rm -f temp api_calls 
+rm -f temp api_calls direct
 #open bin/llvm-ir/api-functions/tdh_mng_create.svg
