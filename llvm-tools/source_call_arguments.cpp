@@ -240,6 +240,10 @@ public:
         Record += '\t' + std::to_string(Presumed.getLine());
         Record += '\t' + std::to_string(Presumed.getColumn());
         Record += '\t' + Callee->getNameAsString();
+        bool IsStaticInline =
+            Callee->getStorageClass() == SC_Static &&
+            Callee->isInlineSpecified();
+        Record += '\t' + std::string(IsStaticInline ? "1" : "0");
         for (const Expr *Argument : Call->arguments()) {
             bool Invalid = false;
             llvm::StringRef Text = Lexer::getSourceText(

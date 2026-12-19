@@ -136,14 +136,14 @@ SourceCallArguments readSourceCallArguments(StringRef Filename) {
 
         unsigned LineNumber = 0;
         unsigned Column = 0;
-        if (Fields.size() < 4 ||
+        if (Fields.size() < 5 ||
             StringRef(Fields[1]).getAsInteger(10, LineNumber) ||
             StringRef(Fields[2]).getAsInteger(10, Column)) {
             errs() << "Invalid source call argument record: " << Line << '\n';
             report_fatal_error("Failed to parse source call arguments");
         }
 
-        ArgumentList SourceArguments(Fields.begin() + 4, Fields.end());
+        ArgumentList SourceArguments(Fields.begin() + 5, Fields.end());
         std::string Path = normalizeSourcePath(Fields[0]);
         std::string Callee = normalizedFunctionName(Fields[3]);
         ArgumentsByLocation.ByLocation[

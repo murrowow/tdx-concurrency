@@ -70,6 +70,8 @@ struct CFGAccessSummaries {
 struct CFGSourceArguments {
     std::map<SourceCallKey, std::set<SourceArgumentList>> ByLocation;
     std::map<SourceCallLineKey, std::set<SourceArgumentList>> ByLine;
+    std::map<SourceCallLineKey, std::set<SourceArgumentList>>
+        StaticInlineByLine;
 };
 
 struct CFGVariableAccesses {
@@ -262,21 +264,27 @@ CFGSourceArguments readCFGSourceArguments(StringRef Filename) {
 
         unsigned LineNumber = 0;
         unsigned Column = 0;
-        if (Fields.size() < 4 ||
+        if (Fields.size() < 5 ||
             StringRef(Fields[1]).getAsInteger(10, LineNumber) ||
-            StringRef(Fields[2]).getAsInteger(10, Column)) {
+            StringRef(Fields[2]).getAsInteger(10, Column) ||
+            (Fields[4] != "0" && Fields[4] != "1")) {
             errs() << "Invalid source call argument record: " << Line << '\n';
             report_fatal_error("Malformed CFG source call arguments");
         }
 
-        SourceArgumentList SourceArguments(Fields.begin() + 4, Fields.end());
+        SourceArgumentList SourceArguments(Fields.begin() + 5, Fields.end());
         std::string Path = normalizeSourcePath(Fields[0]);
         std::string Callee = normalizedFunctionName(Fields[3]);
         ArgumentsByLocation.ByLocation[
             {Path, LineNumber, Column, Callee}]
             .insert(SourceArguments);
         ArgumentsByLocation.ByLine[{Path, LineNumber, Callee}].insert(
-            std::move(SourceArguments));
+            SourceArguments);
+        if (Fields[4] == "1") {
+            ArgumentsByLocation.StaticInlineByLine[
+                {Path, LineNumber, Callee}]
+                .insert(SourceArguments);
+        }
     }
     if (Input.bad()) {
         errs() << "Error while reading source call arguments " << Filename
@@ -395,6 +403,23 @@ std::string formatSourceCall(StringRef Callee,
     return Formatted;
 }
 
+std::vector<std::string> staticInlineCallsForLocation(
+    const std::string &Path, unsigned Line,
+    const CFGSourceArguments &ArgumentsByLocation) {
+    std::set<std::string> Calls;
+    for (const auto &[Key, ArgumentSets] :
+         ArgumentsByLocation.StaticInlineByLine) {
+        const auto &[CallPath, CallLine, Callee] = Key;
+        if (CallPath != Path || CallLine != Line) {
+            continue;
+        }
+        for (const SourceArgumentList &Arguments : ArgumentSets) {
+            Calls.insert(formatSourceCall(Callee, Arguments));
+        }
+    }
+    return std::vector<std::string>(Calls.begin(), Calls.end());
+}
+
 std::vector<std::string> lockAccessesForCall(
     const Function &API, const Instruction &Instruction,
     const CFGAccessSummaries &Summaries) {
@@ -499,6 +524,8 @@ std::string htmlCFGLabel(StringRef Label) {
         if (!Content.empty()) {
             bool IsSourceCall =
                 Content.take_front(12) == "source call:";
+            bool IsStaticInlineCall =
+                Content.take_front(19) == "static inline call:";
             bool IsAccessTuple =
                 Content.take_front(4) == "(R, " ||
                 Content.take_front(4) == "(W, " ||
@@ -511,6 +538,8 @@ std::string htmlCFGLabel(StringRef Label) {
             HTML += "<TR><TD ALIGN=\"LEFT\"><FONT FACE=\"Courier\"";
             if (IsSourceCall) {
                 HTML += " COLOR=\"blue\"";
+            } else if (IsStaticInlineCall) {
+                HTML += " COLOR=\"green\"";
             } else if (IsAccessTuple) {
                 HTML += " COLOR=\"red\"";
             }
@@ -639,16 +668,24 @@ class PrintAnnotatedCFGPass : public PassInfoMixin<PrintAnnotatedCFGPass> {
                 Label += Annotation.str();
             }
             std::set<std::string> BlockVariableAccesses;
+            std::set<std::string> BlockStaticInlineCalls;
             for (const Instruction &I : BB) {
                 if (DebugLoc Location = I.getDebugLoc();
                     Location && Location->getScope() &&
                     Location->getScope()->getFile()) {
+                    std::string LocationPath =
+                        sourcePath(*Location->getScope()->getFile());
                     auto Accesses = VariableAccessesByLine.ByLine.find(
-                        {sourcePath(*Location->getScope()->getFile()),
-                         Location->getLine()});
+                        {LocationPath, Location->getLine()});
                     if (Accesses != VariableAccessesByLine.ByLine.end()) {
                         BlockVariableAccesses.insert(Accesses->second.begin(),
                                                      Accesses->second.end());
+                    }
+                    for (const std::string &Call :
+                         staticInlineCallsForLocation(
+                             LocationPath, Location->getLine(),
+                             SourceArgumentsByLocation)) {
+                        BlockStaticInlineCalls.insert(Call);
                     }
                 }
                 if (&I == BB.getTerminator()) {
@@ -683,6 +720,10 @@ class PrintAnnotatedCFGPass : public PassInfoMixin<PrintAnnotatedCFGPass> {
                     Label += "\n  ";
                     Label += Access;
                 }
+            }
+            for (const std::string &Call : BlockStaticInlineCalls) {
+                Label += "\n  static inline call: ";
+                Label += Call;
             }
 
             Output << "\tbb" << BlockIndex << " [label=<"
